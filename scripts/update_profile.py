@@ -479,12 +479,62 @@ def render_bento_top_svg(
 '''
 
 
+def build_snake_loop(weeks: list[list[int]], cols: int = 22, rows: int = 7) -> list[tuple[int, int]]:
+    """Build a smooth closed orthogonal path visiting active contribution cells."""
+    # Collect active cells prioritizing higher-level contributions, spread cleanly across columns
+    active = [
+        (c, r)
+        for c in range(cols)
+        for r in range(rows)
+        if weeks[c][r] > 0
+    ]
+
+    # Pick waypoints: sweep left->right across active cells (or scenic mid-band if sparse)
+    waypoints: list[tuple[int, int]] = [(0, 2)]
+    if active:
+        # Sort by column then alternating row direction (boustrophedon) for smooth gliding
+        by_col: dict[int, list[int]] = {}
+        for c, r in active:
+            by_col.setdefault(c, []).append(r)
+        flip = False
+        for c in sorted(by_col.keys()):
+            rs = sorted(by_col[c], reverse=flip)
+            # Take up to 2 points per column to keep loop brisk & snappy (~75-95 steps)
+            chosen = rs if len(rs) <= 2 else [rs[0], rs[-1]]
+            for r in chosen:
+                waypoints.append((c, r))
+            flip = not flip
+    else:
+        waypoints.extend([(5, 2), (10, 4), (16, 1), (20, 4), (12, 5), (4, 4)])
+
+    # Add return waypoints along bottom/top edge so the loop closes smoothly without jumping
+    waypoints.append((cols - 1, 0))
+    waypoints.append((0, 0))
+    waypoints.append((0, 2))
+
+    # Connect consecutive waypoints via orthogonal 1-cell steps
+    path: list[tuple[int, int]] = [waypoints[0]]
+    for tc, tr in waypoints[1:]:
+        cc, cr = path[-1]
+        while cc != tc:
+            cc += 1 if tc > cc else -1
+            path.append((cc, cr))
+        while cr != tr:
+            cr += 1 if tr > cr else -1
+            path.append((cc, cr))
+
+    # Drop duplicate closing endpoint so path[0] is adjacent to path[-1]
+    if len(path) > 1 and path[-1] == path[0]:
+        path.pop()
+    return path
+
+
 def render_bento_bottom_svg(
     theme: dict[str, Any],
     stats: dict[str, Any],
     now_hkt: dt.datetime,
 ) -> str:
-    """Render Row 2: Two separate rounded Bento cards (Tech Stack 4x2 + Contribution Snake)."""
+    """Render Row 2: Two separate rounded Bento cards (Tech Stack 4x2 + Animated Contribution Snake)."""
     p = theme["palette"]
     grid_palette = p["grid"]
     weeks = stats["weeks"]
@@ -504,52 +554,94 @@ def render_bento_bottom_svg(
             f'<text x="{tx + 42}" y="{ty + 71}" text-anchor="middle" class="sans muted" font-size="11">{html.escape(label)}</text>'
         )
 
-    # Build Right Card: Real 22x7 Contribution Grid + Glowing Snake Path (card x=433..999)
-    # Grid area: x=458..976 (22 cols * 23.5px -> cell 17px, pitch 23.5px => 21*23.5 + 17 = 510.5px!)
-    gx0 = 462
-    gy0 = 56
+    # Build Right Card: Real 22x7 Contribution Grid + Live CSS-Animated Crawling & Eating Snake
+    gx0 = 462.0
+    gy0 = 56.0
     pitch_x = 23.4
     pitch_y = 22.5
     cell = 16.5
 
-    # Scenic winding snake path across the right-center of the real contribution grid
-    snake_coords = [
-        (4, 2), (5, 2), (6, 2), (7, 2), (8, 2),
-        (8, 3), (9, 3), (10, 3), (11, 3),
-        (11, 2), (12, 2), (13, 2), (13, 1), (14, 1), (15, 1),
-        (15, 2), (15, 3), (16, 3), (17, 3),
-    ]
-    snake_index = {coord: i for i, coord in enumerate(snake_coords)}
-    snake_len = len(snake_coords)
+    path = build_snake_loop(weeks, 22, 7)
+    n_steps = max(1, len(path))
+    duration_s = max(12.0, round(n_steps * 0.16, 1))
 
-    cells_svg = []
+    # First step at which the snake head eats each visited cell
+    eaten_at: dict[tuple[int, int], int] = {}
+    for step_idx, coord in enumerate(path):
+        if coord not in eaten_at:
+            eaten_at[coord] = step_idx
+
+    # Cell rects + CSS eat animations for active cells on the snake path
+    eat_css_rules: list[str] = []
+    cells_svg: list[str] = []
     for c in range(22):
         for r in range(7):
             x = gx0 + c * pitch_x
             y = gy0 + r * pitch_y
             lvl = weeks[c][r] if c < len(weeks) and r < len(weeks[c]) else 0
-            s_idx = snake_index.get((c, r))
-            if s_idx is not None:
-                if s_idx == snake_len - 1:
-                    fill = p["snake_head"]
-                    cells_svg.append(
-                        f'<rect x="{x:.1f}" y="{y:.1f}" width="{cell}" height="{cell}" rx="4.5" fill="{fill}" class="snake-head"/>'
-                        f'<circle cx="{x + 12.2:.1f}" cy="{y + 5.5:.1f}" r="1.8" fill="#ffffff"/>'
-                        f'<circle cx="{x + 12.2:.1f}" cy="{y + 11.0:.1f}" r="1.8" fill="#ffffff"/>'
-                    )
-                else:
-                    opacity = 0.45 + 0.55 * (s_idx / (snake_len - 1))
-                    fill = p["snake_body"] if s_idx > snake_len - 6 else grid_palette[4]
-                    cells_svg.append(
-                        f'<rect x="{x:.1f}" y="{y:.1f}" width="{cell}" height="{cell}" rx="4.5" fill="{fill}" opacity="{opacity:.2f}"/>'
-                    )
-            else:
-                fill = grid_palette[lvl]
-                cells_svg.append(
-                    f'<rect x="{x:.1f}" y="{y:.1f}" width="{cell}" height="{cell}" rx="4.5" fill="{fill}"/>'
+            fill = grid_palette[lvl]
+            cls = ""
+            if lvl > 0 and (c, r) in eaten_at:
+                step = eaten_at[(c, r)]
+                t_hit = (step / n_steps) * 100.0
+                t_before = max(0.0, t_hit - 0.6)
+                t_after = min(97.5, t_hit + 0.6)
+                cname = f"ce_{c}_{r}"
+                cls = f' class="{cname}"'
+                eat_css_rules.append(
+                    f".{cname}{{animation:k_{cname} {duration_s}s linear infinite;}}"
+                    f"@keyframes k_{cname}{{"
+                    f"0%,{t_before:.2f}%{{fill:{fill};}}"
+                    f"{t_after:.2f}%,97.8%{{fill:{grid_palette[0]};}}"
+                    f"100%{{fill:{fill};}}}}"
                 )
+            cells_svg.append(
+                f'<rect x="{x:.1f}" y="{y:.1f}" width="{cell}" height="{cell}" rx="4.5" fill="{fill}"{cls}/>'
+            )
 
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="416" viewBox="0 0 1000 260" role="img" aria-label="Xiangju Zhu Tech Stack &amp; Contribution Snake Bento">
+    # Build 7-segment gliding snake (s0 = head with eyes, s1..s6 = tapering glowing tail)
+    snake_len = 7
+    snake_css_rules: list[str] = []
+    snake_svg: list[str] = []
+
+    # Shared path keyframes using CSS animation-delay per segment so CSS stays super compact!
+    kf_frames = []
+    for i, (c, r) in enumerate(path):
+        pct = (i / n_steps) * 100.0
+        tx = gx0 + c * pitch_x
+        ty = gy0 + r * pitch_y
+        kf_frames.append(f"{pct:.2f}%{{transform:translate({tx:.1f}px,{ty:.1f}px)}}")
+    c0, r0 = path[0]
+    kf_frames.append(f"100%{{transform:translate({gx0 + c0 * pitch_x:.1f}px,{gy0 + r0 * pitch_y:.1f}px)}}")
+    snake_css_rules.append(f"@keyframes snakeMove{{{''.join(kf_frames)}}}")
+
+    step_time = duration_s / n_steps
+    # Draw tail first so head always renders on top
+    for seg in range(snake_len - 1, -1, -1):
+        delay = -(duration_s - seg * step_time)
+        snake_css_rules.append(
+            f".s{seg}{{animation:snakeMove {duration_s}s linear {delay:.3f}s infinite;}}"
+        )
+        if seg == 0:
+            snake_svg.append(
+                f'<g class="s0">'
+                f'<rect x="0" y="0" width="{cell}" height="{cell}" rx="5" fill="{p["snake_head"]}"/>'
+                f'<circle cx="11.5" cy="5.5" r="1.8" fill="#ffffff"/>'
+                f'<circle cx="11.5" cy="11.0" r="1.8" fill="#ffffff"/>'
+                f'</g>'
+            )
+        else:
+            inset = min(2.4, seg * 0.36)
+            size = cell - inset * 2
+            opacity = max(0.38, 0.96 - seg * 0.09)
+            fill = p["snake_body"] if seg <= 3 else grid_palette[4]
+            snake_svg.append(
+                f'<g class="s{seg}">'
+                f'<rect x="{inset:.2f}" y="{inset:.2f}" width="{size:.2f}" height="{size:.2f}" rx="4.2" fill="{fill}" opacity="{opacity:.2f}"/>'
+                f'</g>'
+            )
+
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="416" viewBox="0 0 1000 260" role="img" aria-label="Xiangju Zhu Tech Stack &amp; Animated Contribution Snake Bento">
   <defs>
     <style>
       .mono {{ font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", monospace; }}
@@ -558,11 +650,8 @@ def render_bento_bottom_svg(
       .muted {{ fill: {p["muted"]}; }}
       .pri {{ fill: {p["primary"]}; }}
       .sec {{ fill: {p["secondary"]}; }}
-      @keyframes pulseHead {{
-        0%, 100% {{ opacity: 1; }}
-        50% {{ opacity: 0.72; }}
-      }}
-      .snake-head {{ animation: pulseHead 1.8s ease-in-out infinite; }}
+      {"".join(eat_css_rules)}
+      {"".join(snake_css_rules)}
     </style>
   </defs>
 
@@ -577,6 +666,7 @@ def render_bento_bottom_svg(
   <text x="974" y="34" text-anchor="end" class="mono muted" font-size="11">Live · Last 22 Weeks</text>
 
   {"".join(cells_svg)}
+  {"".join(snake_svg)}
 
   <text x="462" y="238" class="sans muted" font-size="11.5">真实 GitHub 贡献日历 · 暗/亮模式自动同步配色</text>
   <text x="974" y="238" text-anchor="end" class="mono pri" font-size="11">Synced {sync_stamp}</text>
