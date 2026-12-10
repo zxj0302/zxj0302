@@ -297,8 +297,8 @@ def render_terminal_svg(
             f'<rect x="{sx}" y="220" width="18" height="10" rx="2.5" fill="{col_hex}" stroke="{p["divider"]}" stroke-width="0.6"/>'
         )
 
-    pill_text = f'{theme["seal"]} · {theme["en_name"]} · {theme["edition"]}'
-    pill_w = 224
+    pill_text = "✦ HKU · CS · LIVE"
+    pill_w = 152
 
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="464" viewBox="0 0 1000 290" role="img" aria-label="Xiangju Zhu Guofeng Terminal">
   <defs>
@@ -347,7 +347,7 @@ def render_terminal_svg(
   <text x="30" y="66" class="mono" font-size="12.5">
     <tspan class="sec" font-weight="700">&#10095;</tspan>
     <tspan class="pri" font-weight="600"> neofetch</tspan>
-    <tspan class="muted"> --realm {theme["id"]} --sync live</tspan>
+    <tspan class="muted"> --user zxj0302</tspan>
   </text>
 
   <rect x="30" y="78" width="564" height="1.5" fill="url(#accentLine)"/>
@@ -370,7 +370,7 @@ def render_terminal_svg(
 
   <!-- Palette Swatches -->
   {"".join(swatch_svg)}
-  <text x="136" y="229" class="mono muted" font-size="11.5">theme: {theme["id"]}-guofeng</text>
+  <text x="136" y="229" class="mono muted" font-size="11.5">Hong Kong SAR · UTC+8</text>
 
   <!-- Bottom Prompt Line -->
   <text x="30" y="264" class="mono" font-size="12.5">
@@ -506,15 +506,15 @@ def render_readme(dark_theme: dict[str, Any], light_theme: dict[str, Any]) -> st
 </div>
 
 <details>
-<summary><sub>✦ Adaptive Guofeng Editions — <b>Dark: Xuanye (`玄夜`)</b> · <b>Light ({light_theme["en_name"]} `{light_theme["seal"]}`)</b> · expand to view all three</sub></summary>
+<summary><sub>✦ Preview all three adaptive banner editions (Dark · Daylight · Twilight)</sub></summary>
 
 <br/>
 
-| Edition | Mode &amp; Schedule (HKT) | Palette | Preview |
-| :--- | :--- | :--- | :---: |
-| **Xuanye · Midnight** (`玄夜`) | GitHub **Dark** Mode | Obsidian Indigo · Antique Gold | <img src="./assets/banners/banner-xuanye.jpg" width="240" alt="Xuanye Midnight" /> |
-| **Qionghua · Daylight** (`琼华`) | GitHub **Light** (`06:00–18:00`) | Celestial Jade · Moonlight Silver | <img src="./assets/banners/banner-qionghua.jpg" width="240" alt="Qionghua Daylight" /> |
-| **Zilan · Twilight** (`紫兰`) | GitHub **Light** (`18:00–06:00`) | Orchid Purple · Peach Blossom | <img src="./assets/banners/banner-zilan.jpg" width="240" alt="Zilan Twilight" /> |
+| Mode | Schedule (HKT) | Preview |
+| :--- | :--- | :---: |
+| **Dark Mode** | Always active in GitHub Dark | <img src="./assets/banners/banner-xuanye.jpg" width="240" alt="Dark Edition" /> |
+| **Light · Daylight** | `06:00 – 18:00` | <img src="./assets/banners/banner-qionghua.jpg" width="240" alt="Daylight Edition" /> |
+| **Light · Twilight** | `18:00 – 06:00` | <img src="./assets/banners/banner-zilan.jpg" width="240" alt="Twilight Edition" /> |
 
 </details>
 '''

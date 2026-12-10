@@ -99,14 +99,14 @@
 </div>
 
 <details>
-<summary><sub>✦ Adaptive Guofeng Editions — <b>Dark: Xuanye (`玄夜`)</b> · <b>Light (ZILAN `紫兰`)</b> · expand to view all three</sub></summary>
+<summary><sub>✦ Preview all three adaptive banner editions (Dark · Daylight · Twilight)</sub></summary>
 
 <br/>
 
-| Edition | Mode &amp; Schedule (HKT) | Palette | Preview |
-| :--- | :--- | :--- | :---: |
-| **Xuanye · Midnight** (`玄夜`) | GitHub **Dark** Mode | Obsidian Indigo · Antique Gold | <img src="./assets/banners/banner-xuanye.jpg" width="240" alt="Xuanye Midnight" /> |
-| **Qionghua · Daylight** (`琼华`) | GitHub **Light** (`06:00–18:00`) | Celestial Jade · Moonlight Silver | <img src="./assets/banners/banner-qionghua.jpg" width="240" alt="Qionghua Daylight" /> |
-| **Zilan · Twilight** (`紫兰`) | GitHub **Light** (`18:00–06:00`) | Orchid Purple · Peach Blossom | <img src="./assets/banners/banner-zilan.jpg" width="240" alt="Zilan Twilight" /> |
+| Mode | Schedule (HKT) | Preview |
+| :--- | :--- | :---: |
+| **Dark Mode** | Always active in GitHub Dark | <img src="./assets/banners/banner-xuanye.jpg" width="240" alt="Dark Edition" /> |
+| **Light · Daylight** | `06:00 – 18:00` | <img src="./assets/banners/banner-qionghua.jpg" width="240" alt="Daylight Edition" /> |
+| **Light · Twilight** | `18:00 – 06:00` | <img src="./assets/banners/banner-zilan.jpg" width="240" alt="Twilight Edition" /> |
 
 </details>
