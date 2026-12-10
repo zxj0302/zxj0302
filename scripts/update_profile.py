@@ -433,7 +433,7 @@ def adaptive_badge(href: str, alt: str, label: str, message: str, logo_param: st
     )
 
 
-def render_readme(dark_theme: dict[str, Any], light_theme: dict[str, Any]) -> str:
+def render_readme(dark_theme: dict[str, Any], light_theme: dict[str, Any], cache_ver: str) -> str:
     d_id = dark_theme["id"]
     l_id = light_theme["id"]
     d_hex = dark_theme["badge_hex"]
@@ -454,22 +454,22 @@ def render_readme(dark_theme: dict[str, Any], light_theme: dict[str, Any]) -> st
 
     return f'''<div align="center">
 
-<!-- Adaptive Guofeng Hero Banner: Dark -> Xuanye | Light -> Qionghua (Day) / Zilan (Evening) -->
+<!-- Adaptive Guofeng Hero Banner: Dark -> Midnight | Light -> Daylight / Twilight -->
 <a href="https://xiangjuzhu.com/cv">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/banners/banner-{d_id}.jpg" />
-    <source media="(prefers-color-scheme: light)" srcset="./assets/banners/banner-{l_id}.jpg" />
-    <img src="./assets/banners/banner-{d_id}.jpg" alt="Xiangju Zhu — Guofeng Profile Banner" width="100%" />
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/banners/banner-{d_id}.jpg?v={cache_ver}" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/banners/banner-{l_id}.jpg?v={cache_ver}" />
+    <img src="./assets/banners/banner-{d_id}.jpg?v={cache_ver}" alt="Xiangju Zhu — Guofeng Profile Banner" width="100%" />
   </picture>
 </a>
 
 <br/>
 
-<!-- Pure 100% Full-Width Guofeng Neofetch Terminal (Synced to Dark/Light Edition) -->
+<!-- Full-Width Guofeng Neofetch + Live Metrics Terminal (Synced to Dark/Light Edition) -->
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/terminal-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="./assets/terminal-light.svg" />
-  <img alt="zxj0302 Pure Guofeng Neofetch Terminal" src="./assets/terminal-dark.svg" width="100%" />
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/terminal-dark.svg?v={cache_ver}" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/terminal-light.svg?v={cache_ver}" />
+  <img alt="zxj0302 Live Terminal &amp; Metrics" src="./assets/terminal-dark.svg?v={cache_ver}" width="100%" />
 </picture>
 
 <br/><br/>
@@ -535,7 +535,8 @@ def main() -> None:
     (assets_dir / "terminal-light.svg").write_text(
         render_terminal_svg(light_theme, stats, now_hkt), encoding="utf-8"
     )
-    (ROOT / "README.md").write_text(render_readme(dark_theme, light_theme), encoding="utf-8")
+    cache_ver = now_hkt.strftime("%Y%m%d%H%M")
+    (ROOT / "README.md").write_text(render_readme(dark_theme, light_theme, cache_ver), encoding="utf-8")
 
     print(
         f"Updated profile for {USERNAME}: dark={dark_theme['id']}, light={light_theme['id']} "

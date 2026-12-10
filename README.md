@@ -1,21 +1,21 @@
 <div align="center">
 
-<!-- Adaptive Guofeng Hero Banner: Dark -> Xuanye | Light -> Qionghua (Day) / Zilan (Evening) -->
+<!-- Adaptive Guofeng Hero Banner: Dark -> Midnight | Light -> Daylight / Twilight -->
 <a href="https://xiangjuzhu.com/cv">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/banners/banner-xuanye.jpg" />
-    <source media="(prefers-color-scheme: light)" srcset="./assets/banners/banner-zilan.jpg" />
-    <img src="./assets/banners/banner-xuanye.jpg" alt="Xiangju Zhu — Guofeng Profile Banner" width="100%" />
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/banners/banner-xuanye.jpg?v=202612110218" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/banners/banner-zilan.jpg?v=202612110218" />
+    <img src="./assets/banners/banner-xuanye.jpg?v=202612110218" alt="Xiangju Zhu — Guofeng Profile Banner" width="100%" />
   </picture>
 </a>
 
 <br/>
 
-<!-- Pure 100% Full-Width Guofeng Neofetch Terminal (Synced to Dark/Light Edition) -->
+<!-- Full-Width Guofeng Neofetch + Live Metrics Terminal (Synced to Dark/Light Edition) -->
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/terminal-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="./assets/terminal-light.svg" />
-  <img alt="zxj0302 Pure Guofeng Neofetch Terminal" src="./assets/terminal-dark.svg" width="100%" />
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/terminal-dark.svg?v=202612110218" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/terminal-light.svg?v=202612110218" />
+  <img alt="zxj0302 Live Terminal &amp; Metrics" src="./assets/terminal-dark.svg?v=202612110218" width="100%" />
 </picture>
 
 <br/><br/>
