@@ -37,6 +37,7 @@ THEMES: dict[str, dict[str, Any]] = {
         "palette": {
             "bg": "#0b0f1b",
             "header_bg": "#13192b",
+            "card_bg": "#111626",
             "border": "#6b4f1d",
             "divider": "#2c293d",
             "fg": "#f5efe6",
@@ -45,7 +46,6 @@ THEMES: dict[str, dict[str, Any]] = {
             "secondary": "#f87171",
             "tertiary": "#fde68a",
             "pill_bg": "#2c2015",
-            "seal_bg": "#5c1129",
             "lang_colors": ["#eab308", "#f87171", "#fb923c", "#94a3b8"],
         },
     },
@@ -59,6 +59,7 @@ THEMES: dict[str, dict[str, Any]] = {
         "palette": {
             "bg": "#f6fcfb",
             "header_bg": "#e4f5f2",
+            "card_bg": "#ffffff",
             "border": "#7ac8be",
             "divider": "#c2e6e0",
             "fg": "#0f292e",
@@ -67,7 +68,6 @@ THEMES: dict[str, dict[str, Any]] = {
             "secondary": "#0284c7",
             "tertiary": "#115e59",
             "pill_bg": "#d6f2ed",
-            "seal_bg": "#0f766e",
             "lang_colors": ["#0f766e", "#0284c7", "#14b8a6", "#64748b"],
         },
     },
@@ -81,6 +81,7 @@ THEMES: dict[str, dict[str, Any]] = {
         "palette": {
             "bg": "#fcf8ff",
             "header_bg": "#f2e6ff",
+            "card_bg": "#ffffff",
             "border": "#c99cf5",
             "divider": "#e5d0fb",
             "fg": "#24113b",
@@ -89,7 +90,6 @@ THEMES: dict[str, dict[str, Any]] = {
             "secondary": "#db2777",
             "tertiary": "#b45309",
             "pill_bg": "#ede0ff",
-            "seal_bg": "#7e22ce",
             "lang_colors": ["#7e22ce", "#db2777", "#d97706", "#64748b"],
         },
     },
@@ -238,8 +238,14 @@ def fetch_github_stats(username: str, token: str) -> dict[str, Any]:
         return fallback
 
 
-def short_lang(name: str) -> str:
-    return {"TypeScript": "TS", "JavaScript": "JS"}.get(name, name)
+def compute_rank(contributions: int) -> str:
+    if contributions >= 1000:
+        return "RANK S+"
+    if contributions >= 500:
+        return "RANK S"
+    if contributions >= 250:
+        return "RANK A+"
+    return "RANK A"
 
 
 def render_terminal_svg(
@@ -251,47 +257,62 @@ def render_terminal_svg(
     swatches = theme["swatches"]
     lang_colors = p["lang_colors"]
     langs = stats["languages"]
+    rank = compute_rank(stats["contributions"])
     sync_stamp = now_hkt.strftime("%Y-%m-%d %H:%M HKT")
 
-    # Pure terminal ASCII block progress bar (32 block chars total across top languages)
-    total_blocks = 30
+    bar_x = 648
+    bar_y = 208
+    bar_w = 324
+    bar_h = 9
+    seg_svg = []
+    cur_x = float(bar_x)
     total_pct = sum(pct for _, pct in langs) or 100.0
-    block_counts = [max(1, round((pct / total_pct) * total_blocks)) for _, pct in langs]
-    diff = total_blocks - sum(block_counts)
-    block_counts[0] = max(1, block_counts[0] + diff)
-
-    bar_tspans = []
-    legend_tspans = []
-    for idx, ((lname, pct), count) in enumerate(zip(langs, block_counts)):
+    for idx, (lname, pct) in enumerate(langs):
+        seg_w = (pct / total_pct) * bar_w
+        if idx == len(langs) - 1:
+            seg_w = max(2.0, (bar_x + bar_w) - cur_x)
         color = lang_colors[idx % len(lang_colors)]
-        bar_tspans.append(f'<tspan fill="{color}">{"█" * count}</tspan>')
-        dot_dx = ' dx="12"' if idx > 0 else ""
-        legend_tspans.append(
-            f'<tspan fill="{color}"{dot_dx}>●</tspan>'
-            f'<tspan fill="{p["fg"]}" dx="4">{html.escape(short_lang(lname))}</tspan>'
-            f'<tspan fill="{p["muted"]}" dx="4">{pct:.0f}%</tspan>'
+        seg_svg.append(
+            f'<rect x="{cur_x:.1f}" y="{bar_y}" width="{seg_w:.1f}" height="{bar_h}" fill="{color}"/>'
+        )
+        cur_x += seg_w
+
+    legend_svg = []
+    for idx, (lname, pct) in enumerate(langs[:4]):
+        col = idx % 2
+        row = idx // 2
+        lx = 648 + col * 166
+        ly = 234 + row * 19
+        color = lang_colors[idx % len(lang_colors)]
+        legend_svg.append(
+            f'<circle cx="{lx + 4}" cy="{ly - 4}" r="3.6" fill="{color}"/>'
+            f'<text x="{lx + 14}" y="{ly}" class="mono muted" font-size="11.5">{html.escape(lname)}</text>'
+            f'<text x="{lx + 154}" y="{ly}" text-anchor="end" class="mono fg" font-size="11.5">{pct:.1f}%</text>'
         )
 
     swatch_svg = []
     for idx, col_hex in enumerate(swatches):
-        sx = 318 + idx * 24
+        sx = 30 + idx * 24
         swatch_svg.append(
-            f'<rect x="{sx}" y="232" width="18" height="10" rx="2.5" fill="{col_hex}" stroke="{p["divider"]}" stroke-width="0.6"/>'
+            f'<rect x="{sx}" y="220" width="18" height="10" rx="2.5" fill="{col_hex}" stroke="{p["divider"]}" stroke-width="0.6"/>'
         )
 
     pill_text = f'{theme["seal"]} · {theme["en_name"]} · {theme["edition"]}'
     pill_w = 224
 
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="464" viewBox="0 0 1000 290" role="img" aria-label="Xiangju Zhu Pure Guofeng Neofetch Terminal">
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="464" viewBox="0 0 1000 290" role="img" aria-label="Xiangju Zhu Guofeng Terminal">
   <defs>
+    <clipPath id="langBarClip">
+      <rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="{bar_h}" rx="4.5"/>
+    </clipPath>
     <linearGradient id="accentLine" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0%" stop-color="{p["primary"]}" stop-opacity="0.95"/>
-      <stop offset="72%" stop-color="{p["secondary"]}" stop-opacity="0.72"/>
+      <stop offset="65%" stop-color="{p["secondary"]}" stop-opacity="0.75"/>
       <stop offset="100%" stop-color="{p["secondary"]}" stop-opacity="0"/>
     </linearGradient>
     <style>
       .mono {{ font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace; }}
-      .serif {{ font-family: "Songti SC", "STSong", "Noto Serif CJK SC", Georgia, serif; }}
+      .sans {{ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }}
       .fg {{ fill: {p["fg"]}; }}
       .muted {{ fill: {p["muted"]}; }}
       .pri {{ fill: {p["primary"]}; }}
@@ -305,7 +326,7 @@ def render_terminal_svg(
     </style>
   </defs>
 
-  <!-- Outer Pure Full-Width Terminal Window (intrinsic 1600px matches banner width) -->
+  <!-- Outer Terminal Window (intrinsic 1600px width matches hero banner edge-to-edge) -->
   <rect x="1" y="1" width="998" height="288" rx="14" fill="{p["bg"]}" stroke="{p["border"]}" stroke-width="1.5"/>
 
   <!-- Top Titlebar -->
@@ -322,97 +343,78 @@ def render_terminal_svg(
   <rect x="{982 - pill_w}" y="9" width="{pill_w}" height="21" rx="10.5" fill="{p["pill_bg"]}" stroke="{p["border"]}" stroke-width="0.9"/>
   <text x="{982 - pill_w / 2:.1f}" y="23.5" text-anchor="middle" class="mono pri" font-size="11" font-weight="600">{html.escape(pill_text)}</text>
 
-  <!-- LEFT COLUMN: GUOFENG CONSTELLATION & SEAL ASCII EMBLEM -->
-  <g>
-    <!-- Subtle outer octagonal Guofeng lattice + graph constellation lines -->
-    <polygon points="154,58 232,96 246,164 198,218 110,218 62,164 76,96" fill="none" stroke="{p["divider"]}" stroke-width="1" stroke-dasharray="4 3"/>
-    <!-- Constellation graph edges -->
-    <g stroke="{p["primary"]}" stroke-width="1" opacity="0.55">
-      <line x1="68" y1="84" x2="112" y2="72"/>
-      <line x1="112" y1="72" x2="154" y2="58"/>
-      <line x1="154" y1="58" x2="206" y2="76"/>
-      <line x1="206" y1="76" x2="242" y2="108"/>
-      <line x1="62" y1="164" x2="98" y2="204"/>
-      <line x1="98" y1="204" x2="154" y2="226"/>
-      <line x1="154" y1="226" x2="210" y2="204"/>
-      <line x1="210" y1="204" x2="246" y2="164"/>
-    </g>
-    <!-- Graph constellation nodes -->
-    <circle cx="68" cy="84" r="2.6" fill="{p["secondary"]}"/>
-    <circle cx="112" cy="72" r="2.2" fill="{p["primary"]}"/>
-    <circle cx="154" cy="58" r="3" fill="{p["primary"]}"/>
-    <circle cx="206" cy="76" r="2.2" fill="{p["secondary"]}"/>
-    <circle cx="242" cy="108" r="2.6" fill="{p["primary"]}"/>
-    <circle cx="62" cy="164" r="2.4" fill="{p["primary"]}"/>
-    <circle cx="98" cy="204" r="2.6" fill="{p["secondary"]}"/>
-    <circle cx="154" cy="226" r="3" fill="{p["primary"]}"/>
-    <circle cx="210" cy="204" r="2.6" fill="{p["secondary"]}"/>
-    <circle cx="246" cy="164" r="2.4" fill="{p["primary"]}"/>
-
-    <!-- ASCII Decorative Frame Around Central Seal -->
-    <text x="154" y="96" text-anchor="middle" class="mono pri" font-size="12" opacity="0.85">✦  ╭───────────╮  ✧</text>
-    <text x="154" y="114" text-anchor="middle" class="mono muted" font-size="12">╭──┤  ┌─────┐  ├──╮</text>
-    <text x="154" y="176" text-anchor="middle" class="mono muted" font-size="12">╰──┤  └─────┘  ├──╯</text>
-    <text x="154" y="194" text-anchor="middle" class="mono sec" font-size="12" opacity="0.85">✧  ╰───────────╯  ✦</text>
-
-    <!-- Central Carved Guofeng Seal -->
-    <rect x="122" y="119" width="64" height="44" rx="7" fill="{p["seal_bg"]}" stroke="{p["primary"]}" stroke-width="1.5"/>
-    <text x="154" y="149" text-anchor="middle" class="serif" font-size="22" font-weight="700" fill="#fffaf0">{theme["seal"]}</text>
-
-    <!-- Bottom ASCII Caption -->
-    <text x="154" y="252" text-anchor="middle" class="mono pri" font-size="11.5" letter-spacing="2">GRAPH · MEMORY</text>
-    <text x="154" y="269" text-anchor="middle" class="mono muted" font-size="10.5">HKU · CS · {theme["en_name"]}</text>
-  </g>
-
-  <!-- SUBTLE TERMINAL DIVIDER -->
-  <line x1="292" y1="54" x2="292" y2="274" stroke="{p["divider"]}" stroke-width="1" stroke-dasharray="3 3"/>
-
-  <!-- RIGHT COLUMN: 100% PURE NEOFETCH TERMINAL OUTPUT -->
-  <text x="318" y="66" class="mono" font-size="13">
+  <!-- LEFT COLUMN: NEOFETCH TERMINAL -->
+  <text x="30" y="66" class="mono" font-size="12.5">
     <tspan class="sec" font-weight="700">&#10095;</tspan>
     <tspan class="pri" font-weight="600"> neofetch</tspan>
     <tspan class="muted"> --realm {theme["id"]} --sync live</tspan>
   </text>
 
-  <rect x="318" y="77" width="652" height="1.5" fill="url(#accentLine)"/>
+  <rect x="30" y="78" width="564" height="1.5" fill="url(#accentLine)"/>
 
-  <text x="318" y="102" class="mono pri" font-size="12.5" font-weight="600">Advisor</text>
-  <text x="400" y="102" class="mono pri" font-size="12.5" font-weight="600">:</text>
-  <text x="415" y="102" class="mono fg" font-size="12.5">Prof. Reynold Cheng (Department of Computer Science, HKU)</text>
+  <text x="30" y="106" class="mono pri" font-size="12.5" font-weight="600">Advisor</text>
+  <text x="104" y="106" class="mono pri" font-size="12.5" font-weight="600">:</text>
+  <text x="118" y="106" class="mono fg" font-size="12.5">Prof. Reynold Cheng (Department of CS, HKU)</text>
 
-  <text x="318" y="124" class="mono pri" font-size="12.5" font-weight="600">Lab</text>
-  <text x="400" y="124" class="mono pri" font-size="12.5" font-weight="600">:</text>
-  <text x="415" y="124" class="mono fg" font-size="12.5">AI Framework and Data Lab (Supervisor: Prof. Gao Cong)</text>
+  <text x="30" y="131" class="mono pri" font-size="12.5" font-weight="600">Lab</text>
+  <text x="104" y="131" class="mono pri" font-size="12.5" font-weight="600">:</text>
+  <text x="118" y="131" class="mono fg" font-size="12.5">AI Framework and Data Lab (Prof. Gao Cong)</text>
 
-  <text x="318" y="146" class="mono pri" font-size="12.5" font-weight="600">Research</text>
-  <text x="400" y="146" class="mono pri" font-size="12.5" font-weight="600">:</text>
-  <text x="415" y="146" class="mono fg" font-size="12.5">Dense &amp; Signed Subgraph Discovery · Social Echo Chambers</text>
+  <text x="30" y="156" class="mono pri" font-size="12.5" font-weight="600">Research</text>
+  <text x="104" y="156" class="mono pri" font-size="12.5" font-weight="600">:</text>
+  <text x="118" y="156" class="mono fg" font-size="12.5">Dense &amp; Signed Subgraph Discovery · Echo Chambers</text>
 
-  <text x="318" y="168" class="mono pri" font-size="12.5" font-weight="600">Systems</text>
-  <text x="400" y="168" class="mono pri" font-size="12.5" font-weight="600">:</text>
-  <text x="415" y="168" class="mono fg" font-size="12.5">Agent Memory Compilers · Multi-Agent Swarm · Developer Tools</text>
+  <text x="30" y="181" class="mono pri" font-size="12.5" font-weight="600">Systems</text>
+  <text x="104" y="181" class="mono pri" font-size="12.5" font-weight="600">:</text>
+  <text x="118" y="181" class="mono fg" font-size="12.5">Agent Memory Compilers · Multi-Agent Swarm · Tools</text>
 
-  <text x="318" y="190" class="mono pri" font-size="12.5" font-weight="600">Stats</text>
-  <text x="400" y="190" class="mono pri" font-size="12.5" font-weight="600">:</text>
-  <text x="415" y="190" class="mono fg" font-size="12.5">{stats["public_repos"]} public repos · {stats["prs"]} PRs (1Y) · {stats["contributions"]:,} contributions · {stats["years"]}+ yrs</text>
-
-  <text x="318" y="212" class="mono pri" font-size="12.5" font-weight="600">Langs</text>
-  <text x="400" y="212" class="mono pri" font-size="12.5" font-weight="600">:</text>
-  <text x="415" y="212" class="mono" font-size="12">{"".join(bar_tspans)}</text>
-  <text x="646" y="212" class="mono" font-size="11.5">{"".join(legend_tspans)}</text>
-
-  <!-- Palette Swatches & Sync Timestamp -->
+  <!-- Palette Swatches -->
   {"".join(swatch_svg)}
-  <text x="424" y="241" class="mono muted" font-size="11.5">theme: {theme["id"]}-guofeng</text>
-  <text x="970" y="241" text-anchor="end" class="mono muted" font-size="11">synced {sync_stamp}</text>
+  <text x="136" y="229" class="mono muted" font-size="11.5">theme: {theme["id"]}-guofeng</text>
 
   <!-- Bottom Prompt Line -->
-  <text x="318" y="269" class="mono" font-size="12.5">
+  <text x="30" y="264" class="mono" font-size="12.5">
     <tspan class="sec" font-weight="700">&#10095;</tspan>
     <tspan class="muted"> ls ~/projects/ </tspan>
-    <tspan class="pri">agent-memory-audit/  Ludus/  dropguard/  PADS/  NDS/</tspan>
+    <tspan class="pri">agent-memory-audit/ Ludus/ dropguard/ PADS/</tspan>
   </text>
-  <rect x="810" y="256" width="7.5" height="15" rx="1.5" fill="{p["primary"]}" class="cursor"/>
+  <rect x="488" y="251" width="7.5" height="15" rx="1.5" fill="{p["primary"]}" class="cursor"/>
+
+  <!-- VERTICAL DIVIDER -->
+  <line x1="622" y1="54" x2="622" y2="274" stroke="{p["divider"]}" stroke-width="1" stroke-dasharray="3 3"/>
+
+  <!-- RIGHT COLUMN: LIVE BENTO METRICS -->
+  <text x="648" y="66" class="mono pri" font-size="12" font-weight="700">&#10022; LIVE METRICS</text>
+  <rect x="900" y="52" width="72" height="20" rx="10" fill="{p["pill_bg"]}" stroke="{p["border"]}" stroke-width="0.8"/>
+  <text x="936" y="65.5" text-anchor="middle" class="mono sec" font-size="11" font-weight="700">{rank}</text>
+
+  <!-- 2x2 Stat Tiles -->
+  <rect x="648" y="80" width="156" height="50" rx="9" fill="{p["card_bg"]}" stroke="{p["divider"]}" stroke-width="1"/>
+  <text x="660" y="98" class="sans muted" font-size="11">Public Repos</text>
+  <text x="660" y="120" class="mono fg" font-size="17" font-weight="700">{stats["public_repos"]}</text>
+
+  <rect x="816" y="80" width="156" height="50" rx="9" fill="{p["card_bg"]}" stroke="{p["divider"]}" stroke-width="1"/>
+  <text x="828" y="98" class="sans muted" font-size="11">Pull Requests (1Y)</text>
+  <text x="828" y="120" class="mono fg" font-size="17" font-weight="700">{stats["prs"]}</text>
+
+  <rect x="648" y="138" width="156" height="50" rx="9" fill="{p["card_bg"]}" stroke="{p["divider"]}" stroke-width="1"/>
+  <text x="660" y="156" class="sans muted" font-size="11">Contributions (1Y)</text>
+  <text x="660" y="178" class="mono fg" font-size="17" font-weight="700">{stats["contributions"]:,}</text>
+
+  <rect x="816" y="138" width="156" height="50" rx="9" fill="{p["card_bg"]}" stroke="{p["divider"]}" stroke-width="1"/>
+  <text x="828" y="156" class="sans muted" font-size="11">GitHub Tenure</text>
+  <text x="828" y="178" class="mono pri" font-size="17" font-weight="700">{stats["years"]}+ yrs</text>
+
+  <!-- Languages Distribution -->
+  <text x="648" y="201" class="mono muted" font-size="11">Top Languages</text>
+  <rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="{bar_h}" rx="4.5" fill="{p["divider"]}"/>
+  <g clip-path="url(#langBarClip)">
+    {"".join(seg_svg)}
+  </g>
+  {"".join(legend_svg)}
+
+  <!-- Sync Footer -->
+  <text x="972" y="274" text-anchor="end" class="mono muted" font-size="10.5">Synced {sync_stamp}</text>
 </svg>
 '''
 
