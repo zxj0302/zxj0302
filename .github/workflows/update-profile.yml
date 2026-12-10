@@ -2,24 +2,22 @@ name: Update Guofeng Profile
 
 on:
   schedule:
-    # Auto-rotate by Beijing / Hong Kong Time (UTC+8):
-    # 22:00 UTC = 06:00 HKT -> Qionghua (Daylight)
-    # 10:00 UTC = 18:00 HKT -> Zilan    (Twilight)
-    # 14:00 UTC = 22:00 HKT -> Xuanye   (Midnight)
+    # Dark mode always uses Xuanye (玄夜鎏金).
+    # Light mode rotates by Beijing / Hong Kong Time (UTC+8):
+    #   22:05 UTC = 06:05 HKT -> Light = Qionghua (Daylight)
+    #   10:05 UTC = 18:05 HKT -> Light = Zilan    (Twilight)
     - cron: "5 22 * * *"
     - cron: "5 10 * * *"
-    - cron: "5 14 * * *"
   workflow_dispatch:
     inputs:
-      theme_override:
-        description: "Optional manual theme override (leave blank for automatic HKT time-of-day)"
+      light_theme_override:
+        description: "Optional Light-mode theme override (Dark mode is always Xuanye)"
         required: false
         type: choice
         options:
           - ""
           - "qionghua"
           - "zilan"
-          - "xuanye"
 
 permissions:
   contents: write
@@ -36,18 +34,15 @@ jobs:
         with:
           github_user_name: ${{ github.repository_owner }}
           outputs: |
-            assets/snakes/snake-qionghua-dark.svg?palette=github-dark&color_snake=2dd4bf&color_dots=#161b22,#134e4a,#0f766e,#14b8a6,#5eead4
-            assets/snakes/snake-qionghua-light.svg?palette=github-light&color_snake=0f766e&color_dots=#ebedf0,#ccfbf1,#5eead4,#14b8a6,#0f766e
-            assets/snakes/snake-zilan-dark.svg?palette=github-dark&color_snake=f472b6&color_dots=#161b22,#3b0764,#6b21a8,#a855f7,#f472b6
-            assets/snakes/snake-zilan-light.svg?palette=github-light&color_snake=db2777&color_dots=#ebedf0,#f3e8ff,#d8b4fe,#a855f7,#db2777
             assets/snakes/snake-xuanye-dark.svg?palette=github-dark&color_snake=ef4444&color_dots=#161b22,#451a03,#9a3412,#d97706,#facc15
-            assets/snakes/snake-xuanye-light.svg?palette=github-light&color_snake=b91c1c&color_dots=#ebedf0,#fde68a,#f59e0b,#d97706,#b91c1c
+            assets/snakes/snake-qionghua-light.svg?palette=github-light&color_snake=0f766e&color_dots=#ebedf0,#ccfbf1,#5eead4,#14b8a6,#0f766e
+            assets/snakes/snake-zilan-light.svg?palette=github-light&color_snake=db2777&color_dots=#ebedf0,#f3e8ff,#d8b4fe,#a855f7,#db2777
 
-      - name: Render full-width Guofeng terminal SVG and README
+      - name: Render pure full-width Guofeng Neofetch SVGs and README
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_USERNAME: ${{ github.repository_owner }}
-          THEME_OVERRIDE: ${{ inputs.theme_override }}
+          LIGHT_THEME_OVERRIDE: ${{ inputs.light_theme_override }}
         run: python3 scripts/update_profile.py
 
       - name: Commit and push updated profile assets
@@ -58,6 +53,6 @@ jobs:
           if git diff --cached --quiet; then
             echo "No changes to commit."
           else
-            git commit -m "chore: sync Guofeng profile theme & live metrics"
+            git commit -m "chore: sync adaptive Guofeng profile & live metrics"
             git push
           fi

@@ -1,37 +1,61 @@
 <div align="center">
 
-<!-- Guofeng Anime Hero Banner (Auto-rotates by HKT Time of Day) -->
+<!-- Adaptive Guofeng Hero Banner: Dark -> Xuanye | Light -> Qionghua (Day) / Zilan (Evening) -->
 <a href="https://xiangjuzhu.com/cv">
-  <img src="./assets/banners/banner-xuanye.jpg" alt="Xiangju Zhu — XUANYE MIDNIGHT Edition" width="100%" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/banners/banner-xuanye.jpg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/banners/banner-zilan.jpg" />
+    <img src="./assets/banners/banner-xuanye.jpg" alt="Xiangju Zhu — Guofeng Profile Banner" width="100%" />
+  </picture>
 </a>
 
 <br/>
 
-<!-- Full-Width Guofeng Neofetch + Live Bento Metrics Terminal -->
+<!-- Pure 100% Full-Width Guofeng Neofetch Terminal (Synced to Dark/Light Edition) -->
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/terminal-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="./assets/terminal-light.svg" />
-  <img alt="zxj0302 Live Terminal &amp; Metrics" src="./assets/terminal-dark.svg" width="100%" />
+  <img alt="zxj0302 Pure Guofeng Neofetch Terminal" src="./assets/terminal-dark.svg" width="100%" />
 </picture>
 
 <br/><br/>
 
-<!-- Quick Links (Color-synced to Active Guofeng Theme, Verified Logos) -->
+<!-- Quick Links (Color-synced to Active Dark/Light Guofeng Theme) -->
 <p>
   <a href="https://xiangjuzhu.com/cv">
-    <img src="https://img.shields.io/badge/Homepage_%26_CV-xiangjuzhu.com-B45309?style=for-the-badge&logo=safari&logoColor=white" alt="Homepage & CV" />
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/Homepage_%26_CV-xiangjuzhu.com-B45309?style=for-the-badge&logo=safari&logoColor=white" />
+      <source media="(prefers-color-scheme: light)" srcset="https://img.shields.io/badge/Homepage_%26_CV-xiangjuzhu.com-7E22CE?style=for-the-badge&logo=safari&logoColor=white" />
+      <img src="https://img.shields.io/badge/Homepage_%26_CV-xiangjuzhu.com-B45309?style=for-the-badge&logo=safari&logoColor=white" alt="Homepage & CV" />
+    </picture>
   </a>
   <a href="https://scholar.google.com/citations?hl=en&user=5hF0Dc8AAAAJ">
-    <img src="https://img.shields.io/badge/Google_Scholar-Profile-B45309?style=for-the-badge&logo=googlescholar&logoColor=white" alt="Google Scholar" />
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/Google_Scholar-Profile-B45309?style=for-the-badge&logo=googlescholar&logoColor=white" />
+      <source media="(prefers-color-scheme: light)" srcset="https://img.shields.io/badge/Google_Scholar-Profile-7E22CE?style=for-the-badge&logo=googlescholar&logoColor=white" />
+      <img src="https://img.shields.io/badge/Google_Scholar-Profile-B45309?style=for-the-badge&logo=googlescholar&logoColor=white" alt="Google Scholar" />
+    </picture>
   </a>
   <a href="https://www.linkedin.com/in/xiangju-zhu-027891307">
-    <img src="https://img.shields.io/badge/LinkedIn-Xiangju_Zhu-B45309?style=for-the-badge&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0id2hpdGUiPjxwYXRoIGQ9Ik0xOSAzYTIgMiAwIDAgMSAyIDJ2MTRhMiAyIDAgMCAxLTIgMkg1YTIgMiAwIDAgMS0yLTJWNWEyIDIgMCAwIDEgMi0yaDE0bS0uNSAxNS41di01LjNhMy4yNiAzLjI2IDAgMCAwLTMuMjYtMy4yNmMtLjg1IDAtMS44NC41Mi0yLjI4IDEuM3YtMS4xMWgtMi43OXY4LjM3aDIuNzl2LTQuOTNjMC0uNzcuNjItMS40IDEuMzktMS40YTEuNCAxLjQgMCAwIDEgMS40IDEuNHY0LjkzaDIuNzVNNi44OCA4LjU2YTEuNjggMS42OCAwIDAgMCAxLjY4LTEuNjhjMC0uOTMtLjc1LTEuNjktMS42OC0xLjY5YTEuNjkgMS42OSAwIDAgMC0xLjY5IDEuNjljMCAuOTMuNzYgMS42OCAxLjY5IDEuNjhtMS4zOSA5Ljk0di04LjM3SDUuNXY4LjM3aDIuNzd6Ii8%2BPC9zdmc%2B" alt="LinkedIn" />
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/LinkedIn-Xiangju_Zhu-B45309?style=for-the-badge&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0id2hpdGUiPjxwYXRoIGQ9Ik0xOSAzYTIgMiAwIDAgMSAyIDJ2MTRhMiAyIDAgMCAxLTIgMkg1YTIgMiAwIDAgMS0yLTJWNWEyIDIgMCAwIDEgMi0yaDE0bS0uNSAxNS41di01LjNhMy4yNiAzLjI2IDAgMCAwLTMuMjYtMy4yNmMtLjg1IDAtMS44NC41Mi0yLjI4IDEuM3YtMS4xMWgtMi43OXY4LjM3aDIuNzl2LTQuOTNjMC0uNzcuNjItMS40IDEuMzktMS40YTEuNCAxLjQgMCAwIDEgMS40IDEuNHY0LjkzaDIuNzVNNi44OCA4LjU2YTEuNjggMS42OCAwIDAgMCAxLjY4LTEuNjhjMC0uOTMtLjc1LTEuNjktMS42OC0xLjY5YTEuNjkgMS42OSAwIDAgMC0xLjY5IDEuNjljMCAuOTMuNzYgMS42OCAxLjY5IDEuNjhtMS4zOSA5Ljk0di04LjM3SDUuNXY4LjM3aDIuNzd6Ii8%2BPC9zdmc%2B" />
+      <source media="(prefers-color-scheme: light)" srcset="https://img.shields.io/badge/LinkedIn-Xiangju_Zhu-7E22CE?style=for-the-badge&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0id2hpdGUiPjxwYXRoIGQ9Ik0xOSAzYTIgMiAwIDAgMSAyIDJ2MTRhMiAyIDAgMCAxLTIgMkg1YTIgMiAwIDAgMS0yLTJWNWEyIDIgMCAwIDEgMi0yaDE0bS0uNSAxNS41di01LjNhMy4yNiAzLjI2IDAgMCAwLTMuMjYtMy4yNmMtLjg1IDAtMS44NC41Mi0yLjI4IDEuM3YtMS4xMWgtMi43OXY4LjM3aDIuNzl2LTQuOTNjMC0uNzcuNjItMS40IDEuMzktMS40YTEuNCAxLjQgMCAwIDEgMS40IDEuNHY0LjkzaDIuNzVNNi44OCA4LjU2YTEuNjggMS42OCAwIDAgMCAxLjY4LTEuNjhjMC0uOTMtLjc1LTEuNjktMS42OC0xLjY5YTEuNjkgMS42OSAwIDAgMC0xLjY5IDEuNjljMCAuOTMuNzYgMS42OCAxLjY5IDEuNjhtMS4zOSA5Ljk0di04LjM3SDUuNXY4LjM3aDIuNzd6Ii8%2BPC9zdmc%2B" />
+      <img src="https://img.shields.io/badge/LinkedIn-Xiangju_Zhu-B45309?style=for-the-badge&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0id2hpdGUiPjxwYXRoIGQ9Ik0xOSAzYTIgMiAwIDAgMSAyIDJ2MTRhMiAyIDAgMCAxLTIgMkg1YTIgMiAwIDAgMS0yLTJWNWEyIDIgMCAwIDEgMi0yaDE0bS0uNSAxNS41di01LjNhMy4yNiAzLjI2IDAgMCAwLTMuMjYtMy4yNmMtLjg1IDAtMS44NC41Mi0yLjI4IDEuM3YtMS4xMWgtMi43OXY4LjM3aDIuNzl2LTQuOTNjMC0uNzcuNjItMS40IDEuMzktMS40YTEuNCAxLjQgMCAwIDEgMS40IDEuNHY0LjkzaDIuNzVNNi44OCA4LjU2YTEuNjggMS42OCAwIDAgMCAxLjY4LTEuNjhjMC0uOTMtLjc1LTEuNjktMS42OC0xLjY5YTEuNjkgMS42OSAwIDAgMC0xLjY5IDEuNjljMCAuOTMuNzYgMS42OCAxLjY5IDEuNjhtMS4zOSA5Ljk0di04LjM3SDUuNXY4LjM3aDIuNzd6Ii8%2BPC9zdmc%2B" alt="LinkedIn" />
+    </picture>
   </a>
   <a href="https://xiangjuzhu.com/Resume.pdf">
-    <img src="https://img.shields.io/badge/Resume-PDF-B45309?style=for-the-badge&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0id2hpdGUiPjxwYXRoIGQ9Ik0xNCAySDZhMiAyIDAgMCAwLTIgMnYxNmEyIDIgMCAwIDAgMiAyaDEyYTIgMiAwIDAgMCAyLTJWOGwtNi02em0tMSAybDUgNWgtNVY0ek04IDEzaDh2MS41SDhWMTN6bTAgM2g4djEuNUg4VjE2em0wLTZoM3YxLjVIOFYxMHoiLz48L3N2Zz4%3D" alt="Resume PDF" />
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/Resume-PDF-B45309?style=for-the-badge&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0id2hpdGUiPjxwYXRoIGQ9Ik0xNCAySDZhMiAyIDAgMCAwLTIgMnYxNmEyIDIgMCAwIDAgMiAyaDEyYTIgMiAwIDAgMCAyLTJWOGwtNi02em0tMSAybDUgNWgtNVY0ek04IDEzaDh2MS41SDhWMTN6bTAgM2g4djEuNUg4VjE2em0wLTZoM3YxLjVIOFYxMHoiLz48L3N2Zz4%3D" />
+      <source media="(prefers-color-scheme: light)" srcset="https://img.shields.io/badge/Resume-PDF-7E22CE?style=for-the-badge&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0id2hpdGUiPjxwYXRoIGQ9Ik0xNCAySDZhMiAyIDAgMCAwLTIgMnYxNmEyIDIgMCAwIDAgMiAyaDEyYTIgMiAwIDAgMCAyLTJWOGwtNi02em0tMSAybDUgNWgtNVY0ek04IDEzaDh2MS41SDhWMTN6bTAgM2g4djEuNUg4VjE2em0wLTZoM3YxLjVIOFYxMHoiLz48L3N2Zz4%3D" />
+      <img src="https://img.shields.io/badge/Resume-PDF-B45309?style=for-the-badge&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0id2hpdGUiPjxwYXRoIGQ9Ik0xNCAySDZhMiAyIDAgMCAwLTIgMnYxNmEyIDIgMCAwIDAgMiAyaDEyYTIgMiAwIDAgMCAyLTJWOGwtNi02em0tMSAybDUgNWgtNVY0ek04IDEzaDh2MS41SDhWMTN6bTAgM2g4djEuNUg4VjE2em0wLTZoM3YxLjVIOFYxMHoiLz48L3N2Zz4%3D" alt="Resume PDF" />
+    </picture>
   </a>
   <a href="mailto:hi@xiangjuzhu.com">
-    <img src="https://img.shields.io/badge/Email-hi%40xiangjuzhu.com-B45309?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" />
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/Email-hi%40xiangjuzhu.com-B45309?style=for-the-badge&logo=gmail&logoColor=white" />
+      <source media="(prefers-color-scheme: light)" srcset="https://img.shields.io/badge/Email-hi%40xiangjuzhu.com-7E22CE?style=for-the-badge&logo=gmail&logoColor=white" />
+      <img src="https://img.shields.io/badge/Email-hi%40xiangjuzhu.com-B45309?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" />
+    </picture>
   </a>
 </p>
 
@@ -68,21 +92,21 @@
 <!-- Theme-Matched Contribution Snake Animation -->
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/snakes/snake-xuanye-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="./assets/snakes/snake-xuanye-light.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/snakes/snake-zilan-light.svg" />
   <img alt="Contribution Snake Animation" src="./assets/snakes/snake-xuanye-dark.svg" width="100%" />
 </picture>
 
 </div>
 
 <details>
-<summary><sub>✦ Currently displaying <b>XUANYE · MIDNIGHT</b> (22:00–06:00 HKT) — expand to preview all three time-of-day Guofeng editions</sub></summary>
+<summary><sub>✦ Adaptive Guofeng Editions — <b>Dark: Xuanye (`玄夜`)</b> · <b>Light (ZILAN `紫兰`)</b> · expand to view all three</sub></summary>
 
 <br/>
 
-| Edition | Active Hours (UTC+8 / HKT) | Palette | Preview |
+| Edition | Mode &amp; Schedule (HKT) | Palette | Preview |
 | :--- | :--- | :--- | :---: |
-| **Qionghua · Daylight** (`琼华`) | `06:00 – 18:00` | Celestial Jade · Moonlight Silver | <img src="./assets/banners/banner-qionghua.jpg" width="240" alt="Qionghua Daylight" /> |
-| **Zilan · Twilight** (`紫兰`) | `18:00 – 22:00` | Orchid Purple · Peach Blossom | <img src="./assets/banners/banner-zilan.jpg" width="240" alt="Zilan Twilight" /> |
-| **Xuanye · Midnight** (`玄夜`) | `22:00 – 06:00` | Obsidian Indigo · Antique Gold | <img src="./assets/banners/banner-xuanye.jpg" width="240" alt="Xuanye Midnight" /> |
+| **Xuanye · Midnight** (`玄夜`) | GitHub **Dark** Mode | Obsidian Indigo · Antique Gold | <img src="./assets/banners/banner-xuanye.jpg" width="240" alt="Xuanye Midnight" /> |
+| **Qionghua · Daylight** (`琼华`) | GitHub **Light** (`06:00–18:00`) | Celestial Jade · Moonlight Silver | <img src="./assets/banners/banner-qionghua.jpg" width="240" alt="Qionghua Daylight" /> |
+| **Zilan · Twilight** (`紫兰`) | GitHub **Light** (`18:00–06:00`) | Orchid Purple · Peach Blossom | <img src="./assets/banners/banner-zilan.jpg" width="240" alt="Zilan Twilight" /> |
 
 </details>
