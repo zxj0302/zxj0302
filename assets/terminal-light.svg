@@ -62,11 +62,11 @@
 
   <text x="28" y="164" class="mono pri" font-size="12" font-weight="600">Research</text>
   <text x="96" y="164" class="mono pri" font-size="12" font-weight="600">:</text>
-  <text x="110" y="164" class="mono fg" font-size="12">Graph Mining · Subgraph Counting · Echo Chambers</text>
+  <text x="110" y="164" class="mono fg" font-size="12">Graph Mining · Dense &amp; Signed Subgraph Discovery</text>
 
-  <text x="28" y="185" class="mono pri" font-size="12" font-weight="600">Venues</text>
+  <text x="28" y="185" class="mono pri" font-size="12" font-weight="600">Building</text>
   <text x="96" y="185" class="mono pri" font-size="12" font-weight="600">:</text>
-  <text x="110" y="185" class="mono fg" font-size="12">ICDE '26 · IEEE DEB '25 · PACMMOD '23 · PC: WWW/WSDM</text>
+  <text x="110" y="185" class="mono fg" font-size="12">Agent Memory Systems · Multi-Agent Swarm · SaaS</text>
 
   <text x="28" y="206" class="mono pri" font-size="12" font-weight="600">Home</text>
   <text x="96" y="206" class="mono pri" font-size="12" font-weight="600">:</text>
@@ -79,10 +79,10 @@
   <!-- Bottom Prompt Line -->
   <text x="28" y="268" class="mono" font-size="12">
     <tspan class="sec" font-weight="700">&#10095;</tspan>
-    <tspan class="muted"> ls ~/selected/ </tspan>
-    <tspan class="pri">BEACON/ PADS/ agent-memory-audit/ Ludus/</tspan>
+    <tspan class="muted"> ls ~/projects/ </tspan>
+    <tspan class="pri">agent-memory-audit/ Ludus/ dropguard/ PADS/</tspan>
   </text>
-  <rect x="448" y="256" width="7.5" height="14" rx="1.5" fill="#b45309" class="cursor"/>
+  <rect x="466" y="256" width="7.5" height="14" rx="1.5" fill="#b45309" class="cursor"/>
 
   <!-- VERTICAL DIVIDER -->
   <line x1="556" y1="54" x2="556" y2="278" stroke="#f1dfb4" stroke-width="1" stroke-dasharray="3 3"/>
@@ -95,7 +95,7 @@
   <!-- 2x2 Stat Tiles -->
   <rect x="582" y="82" width="146" height="50" rx="9" fill="#ffffff" stroke="#f1dfb4" stroke-width="1"/>
   <text x="594" y="100" class="sans muted" font-size="11">Contributions (1Y)</text>
-  <text x="594" y="122" class="mono fg" font-size="17" font-weight="700">619</text>
+  <text x="594" y="122" class="mono fg" font-size="17" font-weight="700">620</text>
 
   <rect x="740" y="82" width="146" height="50" rx="9" fill="#ffffff" stroke="#f1dfb4" stroke-width="1"/>
   <text x="752" y="100" class="sans muted" font-size="11">Public Repos</text>
@@ -113,10 +113,10 @@
   <text x="582" y="205" class="mono muted" font-size="11">Top Languages</text>
   <rect x="582" y="212" width="304" height="9" rx="4.5" fill="#f1dfb4"/>
   <g clip-path="url(#langBarClip)">
-    <rect x="582.0" y="212" width="107.9" height="9" fill="#b45309"/><rect x="689.9" y="212" width="88.2" height="9" fill="#be123c"/><rect x="778.1" y="212" width="63.2" height="9" fill="#d97706"/><rect x="841.3" y="212" width="44.7" height="9" fill="#64748b"/>
+    <rect x="582.0" y="212" width="136.2" height="9" fill="#b45309"/><rect x="718.2" y="212" width="102.1" height="9" fill="#be123c"/><rect x="820.3" y="212" width="26.8" height="9" fill="#d97706"/><rect x="847.1" y="212" width="38.9" height="9" fill="#64748b"/>
   </g>
-  <circle cx="586" cy="234" r="3.6" fill="#b45309"/><text x="596" y="238" class="mono muted" font-size="11.5">C</text><text x="724" y="238" text-anchor="end" class="mono fg" font-size="11.5">35.5%</text><circle cx="742" cy="234" r="3.6" fill="#be123c"/><text x="752" y="238" class="mono muted" font-size="11.5">Python</text><text x="880" y="238" text-anchor="end" class="mono fg" font-size="11.5">29.0%</text><circle cx="586" cy="253" r="3.6" fill="#d97706"/><text x="596" y="257" class="mono muted" font-size="11.5">C++</text><text x="724" y="257" text-anchor="end" class="mono fg" font-size="11.5">20.8%</text><circle cx="742" cy="253" r="3.6" fill="#64748b"/><text x="752" y="257" class="mono muted" font-size="11.5">Other</text><text x="880" y="257" text-anchor="end" class="mono fg" font-size="11.5">14.7%</text>
+  <circle cx="586" cy="234" r="3.6" fill="#b45309"/><text x="596" y="238" class="mono muted" font-size="11.5">Python</text><text x="724" y="238" text-anchor="end" class="mono fg" font-size="11.5">44.8%</text><circle cx="742" cy="234" r="3.6" fill="#be123c"/><text x="752" y="238" class="mono muted" font-size="11.5">TypeScript</text><text x="880" y="238" text-anchor="end" class="mono fg" font-size="11.5">33.6%</text><circle cx="586" cy="253" r="3.6" fill="#d97706"/><text x="596" y="257" class="mono muted" font-size="11.5">C++</text><text x="724" y="257" text-anchor="end" class="mono fg" font-size="11.5">8.8%</text><circle cx="742" cy="253" r="3.6" fill="#64748b"/><text x="752" y="257" class="mono muted" font-size="11.5">Other</text><text x="880" y="257" text-anchor="end" class="mono fg" font-size="11.5">12.8%</text>
 
   <!-- Sync Footer -->
-  <text x="886" y="276" text-anchor="end" class="mono muted" font-size="10.5">Synced 2026-12-11 01:41 HKT</text>
+  <text x="886" y="276" text-anchor="end" class="mono muted" font-size="10.5">Synced 2026-12-11 01:53 HKT</text>
 </svg>

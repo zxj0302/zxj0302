@@ -187,6 +187,7 @@ def fetch_github_stats(username: str, token: str) -> dict[str, Any]:
         }
         repositories(first: 100, privacy: PUBLIC, ownerAffiliations: OWNER, isFork: false) {
           nodes {
+            name
             stargazerCount
             languages(first: 8, orderBy: {field: SIZE, direction: DESC}) {
               edges {
@@ -230,11 +231,14 @@ def fetch_github_stats(username: str, token: str) -> dict[str, Any]:
         stars = sum(int(n["stargazerCount"]) for n in repos_data["nodes"])
 
         lang_bytes: dict[str, int] = {}
-        ignored = {"HTML", "CSS", "SCSS", "Makefile", "Shell", "Jupyter Notebook", "TeX"}
+        ignored_langs = {"HTML", "CSS", "SCSS", "Makefile", "Shell", "Jupyter Notebook", "TeX"}
+        ignored_repos = {"MLSC", "RWDataset", "zxj0302"}
         for repo in repos_data["nodes"]:
+            if repo.get("name") in ignored_repos:
+                continue
             for edge in repo["languages"]["edges"]:
                 lname = edge["node"]["name"]
-                if lname in ignored:
+                if lname in ignored_langs:
                     continue
                 lang_bytes[lname] = lang_bytes.get(lname, 0) + int(edge["size"])
 
@@ -396,11 +400,11 @@ def render_terminal_svg(
 
   <text x="28" y="164" class="mono pri" font-size="12" font-weight="600">Research</text>
   <text x="96" y="164" class="mono pri" font-size="12" font-weight="600">:</text>
-  <text x="110" y="164" class="mono fg" font-size="12">Graph Mining · Subgraph Counting · Echo Chambers</text>
+  <text x="110" y="164" class="mono fg" font-size="12">Graph Mining · Dense &amp; Signed Subgraph Discovery</text>
 
-  <text x="28" y="185" class="mono pri" font-size="12" font-weight="600">Venues</text>
+  <text x="28" y="185" class="mono pri" font-size="12" font-weight="600">Building</text>
   <text x="96" y="185" class="mono pri" font-size="12" font-weight="600">:</text>
-  <text x="110" y="185" class="mono fg" font-size="12">ICDE '26 · IEEE DEB '25 · PACMMOD '23 · PC: WWW/WSDM</text>
+  <text x="110" y="185" class="mono fg" font-size="12">Agent Memory Systems · Multi-Agent Swarm · SaaS</text>
 
   <text x="28" y="206" class="mono pri" font-size="12" font-weight="600">Home</text>
   <text x="96" y="206" class="mono pri" font-size="12" font-weight="600">:</text>
@@ -413,10 +417,10 @@ def render_terminal_svg(
   <!-- Bottom Prompt Line -->
   <text x="28" y="268" class="mono" font-size="12">
     <tspan class="sec" font-weight="700">&#10095;</tspan>
-    <tspan class="muted"> ls ~/selected/ </tspan>
-    <tspan class="pri">BEACON/ PADS/ agent-memory-audit/ Ludus/</tspan>
+    <tspan class="muted"> ls ~/projects/ </tspan>
+    <tspan class="pri">agent-memory-audit/ Ludus/ dropguard/ PADS/</tspan>
   </text>
-  <rect x="448" y="256" width="7.5" height="14" rx="1.5" fill="{p["primary"]}" class="cursor"/>
+  <rect x="466" y="256" width="7.5" height="14" rx="1.5" fill="{p["primary"]}" class="cursor"/>
 
   <!-- VERTICAL DIVIDER -->
   <line x1="556" y1="54" x2="556" y2="278" stroke="{p["divider"]}" stroke-width="1" stroke-dasharray="3 3"/>
@@ -457,9 +461,38 @@ def render_terminal_svg(
 '''
 
 
+LINKEDIN_LOGO = (
+    "data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0id2hpdGUiPjxwYXRoIGQ9Ik0xOSAzYTIgMiAwIDAgMSAyIDJ2MTRhMiAyIDAgMCAxLTIgMkg1YTIgMiAwIDAgMS0yLTJWNWEyIDIgMCAwIDEgMi0yaDE0bS0uNSAxNS41di01LjNhMy4yNiAzLjI2IDAgMCAwLTMuMjYtMy4yNmMtLjg1IDAtMS44NC41Mi0yLjI4IDEuM3YtMS4xMWgtMi43OXY4LjM3aDIuNzl2LTQuOTNjMC0uNzcuNjItMS40IDEuMzktMS40YTEuNCAxLjQgMCAwIDEgMS40IDEuNHY0LjkzaDIuNzVNNi44OCA4LjU2YTEuNjggMS42OCAwIDAgMCAxLjY4LTEuNjhjMC0uOTMtLjc1LTEuNjktMS42OC0xLjY5YTEuNjkgMS42OSAwIDAgMC0xLjY5IDEuNjljMCAuOTMuNzYgMS42OCAxLjY5IDEuNjhtMS4zOSA5Ljk0di04LjM3SDUuNXY4LjM3aDIuNzd6Ii8%2BPC9zdmc%2B"
+)
+PDF_LOGO = (
+    "data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0id2hpdGUiPjxwYXRoIGQ9Ik0xNCAySDZhMiAyIDAgMCAwLTIgMnYxNmEyIDIgMCAwIDAgMiAyaDEyYTIgMiAwIDAgMCAyLTJWOGwtNi02em0tMSAybDUgNWgtNVY0ek04IDEzaDh2MS41SDhWMTN6bTAgM2g4djEuNUg4VjE2em0wLTZoM3YxLjVIOFYxMHoiLz48L3N2Zz4%3D"
+)
+DEVICON_BASE = "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons"
+SKILL_ICONS = [
+    ("C++", f"{DEVICON_BASE}/cplusplus/cplusplus-original.svg"),
+    ("C", f"{DEVICON_BASE}/c/c-original.svg"),
+    ("Python", f"{DEVICON_BASE}/python/python-original.svg"),
+    ("TypeScript", f"{DEVICON_BASE}/typescript/typescript-original.svg"),
+    ("JavaScript", f"{DEVICON_BASE}/javascript/javascript-original.svg"),
+    ("Go", f"{DEVICON_BASE}/go/go-original-wordmark.svg"),
+    ("Java", f"{DEVICON_BASE}/java/java-original.svg"),
+    ("PostgreSQL", f"{DEVICON_BASE}/postgresql/postgresql-original.svg"),
+    ("PyTorch", f"{DEVICON_BASE}/pytorch/pytorch-original.svg"),
+    ("React", f"{DEVICON_BASE}/react/react-original.svg"),
+    ("Cloudflare", f"{DEVICON_BASE}/cloudflare/cloudflare-original.svg"),
+    ("Docker", f"{DEVICON_BASE}/docker/docker-original.svg"),
+    ("CMake", f"{DEVICON_BASE}/cmake/cmake-original.svg"),
+    ("Git", f"{DEVICON_BASE}/git/git-original.svg"),
+]
+
+
 def render_readme(theme: dict[str, Any]) -> str:
     tid = theme["id"]
     badge = theme["badge_hex"]
+    skills_html = "\n  ".join(
+        f'<img src="{url}" alt="{name}" title="{name}" width="36" height="36" />&nbsp;&nbsp;'
+        for name, url in SKILL_ICONS
+    )
     return f'''<div align="center">
 
 <!-- Guofeng Anime Hero Banner (Auto-rotates by HKT Time of Day) -->
@@ -478,57 +511,31 @@ def render_readme(theme: dict[str, Any]) -> str:
 
 <br/><br/>
 
-<!-- Quick Links (Color-synced to Active Guofeng Theme) -->
+<!-- Quick Links (Color-synced to Active Guofeng Theme, Verified Logos) -->
 <p>
   <a href="https://xiangjuzhu.com/cv">
     <img src="https://img.shields.io/badge/Homepage_%26_CV-xiangjuzhu.com-{badge}?style=for-the-badge&logo=safari&logoColor=white" alt="Homepage & CV" />
   </a>
   <a href="https://scholar.google.com/citations?hl=en&user=5hF0Dc8AAAAJ">
-    <img src="https://img.shields.io/badge/Google_Scholar-Publications-{badge}?style=for-the-badge&logo=googlescholar&logoColor=white" alt="Google Scholar" />
+    <img src="https://img.shields.io/badge/Google_Scholar-Profile-{badge}?style=for-the-badge&logo=googlescholar&logoColor=white" alt="Google Scholar" />
   </a>
   <a href="https://www.linkedin.com/in/xiangju-zhu-027891307">
-    <img src="https://img.shields.io/badge/LinkedIn-Xiangju_Zhu-{badge}?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" />
+    <img src="https://img.shields.io/badge/LinkedIn-Xiangju_Zhu-{badge}?style=for-the-badge&logo={LINKEDIN_LOGO}" alt="LinkedIn" />
   </a>
   <a href="https://xiangjuzhu.com/Resume.pdf">
-    <img src="https://img.shields.io/badge/Resume-PDF-{badge}?style=for-the-badge&logo=adobeacrobatreader&logoColor=white" alt="Resume PDF" />
+    <img src="https://img.shields.io/badge/Resume-PDF-{badge}?style=for-the-badge&logo={PDF_LOGO}" alt="Resume PDF" />
   </a>
   <a href="mailto:hi@xiangjuzhu.com">
     <img src="https://img.shields.io/badge/Email-hi%40xiangjuzhu.com-{badge}?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" />
   </a>
 </p>
 
-<!-- Tech Stack -->
+<!-- Tech Stack (ProfileMe-style Individual Colored Devicon SVGs) -->
 <p>
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=cpp,py,ts,go,java,postgres,pytorch,react,cloudflare,tauri,docker,git&theme=dark" />
-    <source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=cpp,py,ts,go,java,postgres,pytorch,react,cloudflare,tauri,docker,git&theme=light" />
-    <img src="https://skillicons.dev/icons?i=cpp,py,ts,go,java,postgres,pytorch,react,cloudflare,tauri,docker,git&theme=dark" alt="Tech Stack" />
-  </picture>
+  {skills_html}
 </p>
 
-</div>
-
----
-
-### Selected Publications
-
-| Venue | Paper | Links |
-| :--- | :--- | :---: |
-| **ICDE 2026** | **BEACON**: A Benchmark for Efficient and Accurate Counting of Subgraphs | [PDF](https://xiangjuzhu.com/papers/BEACON.pdf) · [DOI](https://doi.org/10.1109/icde65706.2026.00200) |
-| **IEEE DEB 2025** | Detection, Measurement, and Mitigation of Echo Chambers in Social Networks: A Survey | [PDF](https://xiangjuzhu.com/papers/Echo-Chambers-Survey.pdf) |
-| **PACMMOD 2023** | **HR-Index**: An Effective Index Method for Historical Reachability Queries over Evolving Graphs | [PDF](https://xiangjuzhu.com/papers/HR-Index.pdf) · [DOI](https://doi.org/10.1145/3589272) |
-
-### Featured Research & Engineering
-
-- **[Agent Memory Benchmark Audit](https://github.com/zxj0302/agent-memory-benchmark-audit)** — Systematic semantic, temporal & evaluator audit across 6 LLM agent memory benchmarks (LoCoMo, BEAM, LongMemEval, MemoryAgentBench, MemBench, PerLTQA; 43.4K+ QAs).
-- **[JiuwenSwarm](https://github.com/openJiuwen-ai/jiuwenswarm)** *(Open-Source Contributor)* — Multi-agent framework & OTLP-based Swarm Replay Stage visualizer with live topology, swimlane, and Mermaid sequence playback.
-- **[PADS](https://github.com/zxj0302/PADS)** & **[NDS](https://github.com/zxj0302/NDS)** — Purity-Aware Densest Subgraph discovery for echo chamber core detection and negative-weight dense subgraph algorithms.
-- **[DropGuard](https://github.com/zxj0302/dropguard)** — Shopify storefront intelligence Chrome extension & Cloudflare Workers API with 100K+ USPTO/TRO IP screening ([Live](https://dropguard.pages.dev/)).
-- **[Ludus](https://github.com/zxj0302/Ludus)** — Cross-platform Web + Tauri 2 algorithmic game suite featuring 14 combinatorial puzzle engines (GF(2), DLX, Sprague–Grundy, A*, Alpha-Beta).
-
----
-
-<div align="center">
+<br/>
 
 <!-- Theme-Matched Contribution Snake Animation -->
 <picture>
