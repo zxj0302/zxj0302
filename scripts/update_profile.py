@@ -388,23 +388,23 @@ def render_terminal_svg(
 
   <text x="28" y="122" class="mono pri" font-size="12" font-weight="600">Role</text>
   <text x="96" y="122" class="mono pri" font-size="12" font-weight="600">:</text>
-  <text x="110" y="122" class="mono fg" font-size="12">CS PhD Candidate (Advised by Prof. Reynold Cheng)</text>
+  <text x="110" y="122" class="mono fg" font-size="12">CS PhD @ HKU (Advisor: Prof. Reynold Cheng)</text>
 
-  <text x="28" y="143" class="mono pri" font-size="12" font-weight="600">Research</text>
+  <text x="28" y="143" class="mono pri" font-size="12" font-weight="600">Intern</text>
   <text x="96" y="143" class="mono pri" font-size="12" font-weight="600">:</text>
-  <text x="110" y="143" class="mono fg" font-size="12">Graph Mining · Dense &amp; Signed Subgraph Discovery</text>
+  <text x="110" y="143" class="mono fg" font-size="12">Agent Memory @ Huawei 2012 Labs (Prof. Gao Cong)</text>
 
-  <text x="28" y="164" class="mono pri" font-size="12" font-weight="600">Memory</text>
+  <text x="28" y="164" class="mono pri" font-size="12" font-weight="600">Research</text>
   <text x="96" y="164" class="mono pri" font-size="12" font-weight="600">:</text>
-  <text x="110" y="164" class="mono fg" font-size="12">Echo Chambers · Long-Horizon Agent Memory Audit</text>
+  <text x="110" y="164" class="mono fg" font-size="12">Graph Mining · Subgraph Counting · Echo Chambers</text>
 
-  <text x="28" y="185" class="mono pri" font-size="12" font-weight="600">Building</text>
+  <text x="28" y="185" class="mono pri" font-size="12" font-weight="600">Venues</text>
   <text x="96" y="185" class="mono pri" font-size="12" font-weight="600">:</text>
-  <text x="110" y="185" class="mono fg" font-size="12">AI Agents · Cloudflare Workers · E-Commerce SaaS</text>
+  <text x="110" y="185" class="mono fg" font-size="12">ICDE '26 · IEEE DEB '25 · PACMMOD '23 · PC: WWW/WSDM</text>
 
-  <text x="28" y="206" class="mono pri" font-size="12" font-weight="600">Location</text>
+  <text x="28" y="206" class="mono pri" font-size="12" font-weight="600">Home</text>
   <text x="96" y="206" class="mono pri" font-size="12" font-weight="600">:</text>
-  <text x="110" y="206" class="mono" font-size="12"><tspan class="fg">Pokfulam, Hong Kong SAR</tspan><tspan class="muted">&#160;·&#160;{theme["window"]}</tspan></text>
+  <text x="110" y="206" class="mono" font-size="12"><tspan class="fg">xiangjuzhu.com</tspan><tspan class="muted" dx="6">· Hong Kong SAR · {theme["window"]}</tspan></text>
 
   <!-- Palette Swatches -->
   {"".join(swatch_svg)}
@@ -413,10 +413,10 @@ def render_terminal_svg(
   <!-- Bottom Prompt Line -->
   <text x="28" y="268" class="mono" font-size="12">
     <tspan class="sec" font-weight="700">&#10095;</tspan>
-    <tspan class="muted"> ls ~/featured/ </tspan>
-    <tspan class="pri">agent-memory-audit/ dropguard/ PADS/</tspan>
+    <tspan class="muted"> ls ~/selected/ </tspan>
+    <tspan class="pri">BEACON/ PADS/ agent-memory-audit/ Ludus/</tspan>
   </text>
-  <rect x="415" y="256" width="7.5" height="14" rx="1.5" fill="{p["primary"]}" class="cursor"/>
+  <rect x="448" y="256" width="7.5" height="14" rx="1.5" fill="{p["primary"]}" class="cursor"/>
 
   <!-- VERTICAL DIVIDER -->
   <line x1="556" y1="54" x2="556" y2="278" stroke="{p["divider"]}" stroke-width="1" stroke-dasharray="3 3"/>
@@ -463,7 +463,7 @@ def render_readme(theme: dict[str, Any]) -> str:
     return f'''<div align="center">
 
 <!-- Guofeng Anime Hero Banner (Auto-rotates by HKT Time of Day) -->
-<a href="https://zxj0302.github.io">
+<a href="https://xiangjuzhu.com/cv">
   <img src="./assets/banners/banner-{tid}.jpg" alt="Xiangju Zhu — {theme["en_name"]} {theme["edition"]} Edition" width="100%" />
 </a>
 
@@ -480,27 +480,55 @@ def render_readme(theme: dict[str, Any]) -> str:
 
 <!-- Quick Links (Color-synced to Active Guofeng Theme) -->
 <p>
-  <a href="https://zxj0302.github.io">
-    <img src="https://img.shields.io/badge/Academic_Homepage-zxj0302.github.io-{badge}?style=for-the-badge&logo=googlescholar&logoColor=white" alt="Academic Homepage" />
+  <a href="https://xiangjuzhu.com/cv">
+    <img src="https://img.shields.io/badge/Homepage_%26_CV-xiangjuzhu.com-{badge}?style=for-the-badge&logo=safari&logoColor=white" alt="Homepage & CV" />
   </a>
-  <a href="https://cbec.app">
-    <img src="https://img.shields.io/badge/Cross--Border_AI-cbec.app-{badge}?style=for-the-badge&logo=cloudflare&logoColor=white" alt="cbec.app" />
+  <a href="https://scholar.google.com/citations?hl=en&user=5hF0Dc8AAAAJ">
+    <img src="https://img.shields.io/badge/Google_Scholar-Publications-{badge}?style=for-the-badge&logo=googlescholar&logoColor=white" alt="Google Scholar" />
   </a>
-  <a href="https://dropguard.pages.dev/">
-    <img src="https://img.shields.io/badge/Project-DropGuard-{badge}?style=for-the-badge&logo=googlechrome&logoColor=white" alt="DropGuard" />
+  <a href="https://www.linkedin.com/in/xiangju-zhu-027891307">
+    <img src="https://img.shields.io/badge/LinkedIn-Xiangju_Zhu-{badge}?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" />
+  </a>
+  <a href="https://xiangjuzhu.com/Resume.pdf">
+    <img src="https://img.shields.io/badge/Resume-PDF-{badge}?style=for-the-badge&logo=adobeacrobatreader&logoColor=white" alt="Resume PDF" />
+  </a>
+  <a href="mailto:hi@xiangjuzhu.com">
+    <img src="https://img.shields.io/badge/Email-hi%40xiangjuzhu.com-{badge}?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" />
   </a>
 </p>
 
 <!-- Tech Stack -->
 <p>
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=py,ts,cpp,js,pytorch,react,astro,cloudflare,docker,git&theme=dark" />
-    <source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=py,ts,cpp,js,pytorch,react,astro,cloudflare,docker,git&theme=light" />
-    <img src="https://skillicons.dev/icons?i=py,ts,cpp,js,pytorch,react,astro,cloudflare,docker,git&theme=dark" alt="Tech Stack" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=cpp,py,ts,go,java,postgres,pytorch,react,cloudflare,tauri,docker,git&theme=dark" />
+    <source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=cpp,py,ts,go,java,postgres,pytorch,react,cloudflare,tauri,docker,git&theme=light" />
+    <img src="https://skillicons.dev/icons?i=cpp,py,ts,go,java,postgres,pytorch,react,cloudflare,tauri,docker,git&theme=dark" alt="Tech Stack" />
   </picture>
 </p>
 
-<br/>
+</div>
+
+---
+
+### Selected Publications
+
+| Venue | Paper | Links |
+| :--- | :--- | :---: |
+| **ICDE 2026** | **BEACON**: A Benchmark for Efficient and Accurate Counting of Subgraphs | [PDF](https://xiangjuzhu.com/papers/BEACON.pdf) · [DOI](https://doi.org/10.1109/icde65706.2026.00200) |
+| **IEEE DEB 2025** | Detection, Measurement, and Mitigation of Echo Chambers in Social Networks: A Survey | [PDF](https://xiangjuzhu.com/papers/Echo-Chambers-Survey.pdf) |
+| **PACMMOD 2023** | **HR-Index**: An Effective Index Method for Historical Reachability Queries over Evolving Graphs | [PDF](https://xiangjuzhu.com/papers/HR-Index.pdf) · [DOI](https://doi.org/10.1145/3589272) |
+
+### Featured Research & Engineering
+
+- **[Agent Memory Benchmark Audit](https://github.com/zxj0302/agent-memory-benchmark-audit)** — Systematic semantic, temporal & evaluator audit across 6 LLM agent memory benchmarks (LoCoMo, BEAM, LongMemEval, MemoryAgentBench, MemBench, PerLTQA; 43.4K+ QAs).
+- **[JiuwenSwarm](https://github.com/openJiuwen-ai/jiuwenswarm)** *(Open-Source Contributor)* — Multi-agent framework & OTLP-based Swarm Replay Stage visualizer with live topology, swimlane, and Mermaid sequence playback.
+- **[PADS](https://github.com/zxj0302/PADS)** & **[NDS](https://github.com/zxj0302/NDS)** — Purity-Aware Densest Subgraph discovery for echo chamber core detection and negative-weight dense subgraph algorithms.
+- **[DropGuard](https://github.com/zxj0302/dropguard)** — Shopify storefront intelligence Chrome extension & Cloudflare Workers API with 100K+ USPTO/TRO IP screening ([Live](https://dropguard.pages.dev/)).
+- **[Ludus](https://github.com/zxj0302/Ludus)** — Cross-platform Web + Tauri 2 algorithmic game suite featuring 14 combinatorial puzzle engines (GF(2), DLX, Sprague–Grundy, A*, Alpha-Beta).
+
+---
+
+<div align="center">
 
 <!-- Theme-Matched Contribution Snake Animation -->
 <picture>
