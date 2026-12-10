@@ -66,7 +66,7 @@
 
   <text x="26" y="221" class="mono tpri" font-size="12" font-weight="600">战绩 · Stats</text>
   <text x="136" y="221" class="mono tpri" font-size="12" font-weight="600">:</text>
-  <text x="150" y="221" class="mono tfg" font-size="12">627 commits/yr · 16 repos · 29 PRs</text>
+  <text x="150" y="221" class="mono tfg" font-size="12">628 commits/yr · 16 repos · 29 PRs</text>
 
   <rect x="26" y="246" width="18" height="10" rx="2.5" fill="#3b0764" stroke="#312352" stroke-width="0.6"/><rect x="50" y="246" width="18" height="10" rx="2.5" fill="#7e22ce" stroke="#312352" stroke-width="0.6"/><rect x="74" y="246" width="18" height="10" rx="2.5" fill="#db2777" stroke="#312352" stroke-width="0.6"/><rect x="98" y="246" width="18" height="10" rx="2.5" fill="#d97706" stroke="#312352" stroke-width="0.6"/>
   <text x="132" y="255" class="mono tmuted" font-size="11.5">Hong Kong SAR · UTC+8</text>
@@ -88,7 +88,7 @@
   <!-- 2 Big Stat Boxes -->
   <rect x="628" y="54" width="166" height="66" rx="10" fill="#ffffff" stroke="#e8d5fc" stroke-width="1"/>
   <text x="642" y="75" class="sans muted" font-size="11.5">年度贡献 · 1Y</text>
-  <text x="642" y="106" class="mono fg" font-size="23" font-weight="700">627</text>
+  <text x="642" y="106" class="mono fg" font-size="23" font-weight="700">628</text>
 
   <rect x="806" y="54" width="166" height="66" rx="10" fill="#ffffff" stroke="#e8d5fc" stroke-width="1"/>
   <text x="820" y="75" class="sans muted" font-size="11.5">公开项目 · Repos</text>

@@ -11,6 +11,7 @@ Adaptive Pairing:
 
 from __future__ import annotations
 
+import base64
 import datetime as dt
 import html
 import json
@@ -118,14 +119,14 @@ PDF_LOGO = (
 )
 
 BENTO_SKILLS = [
-    ("C++", "C++", "#00599c"),
-    ("Py", "Python", "#3776ab"),
-    ("TS", "TypeScript", "#3178c6"),
-    ("Go", "Go", "#00add8"),
-    ("PT", "PyTorch", "#ee4c2c"),
-    ("Re", "React", "#0891b2"),
-    ("CF", "Cloudflare", "#f38020"),
-    ("Dk", "Docker", "#2496ed"),
+    ("cpp", "C++"),
+    ("python", "Python"),
+    ("typescript", "TypeScript"),
+    ("go", "Go"),
+    ("pytorch", "PyTorch"),
+    ("react", "React"),
+    ("cloudflare", "Cloudflare"),
+    ("docker", "Docker"),
 ]
 
 LEVEL_MAP = {
@@ -540,17 +541,19 @@ def render_bento_bottom_svg(
     weeks = stats["weeks"]
     sync_stamp = now_hkt.strftime("%Y-%m-%d %H:%M HKT")
 
-    # Build Left Card: 4x2 Tech Stack Tiles (card x=1..415, inner x=24..392)
+    # Build Left Card: 4x2 Official Colored Devicon Tech Stack Tiles (card x=1..415, inner x=24..392)
+    icons_dir = ROOT / "assets" / "icons"
     tiles_svg = []
-    for idx, (abbr, label, color) in enumerate(BENTO_SKILLS):
+    for idx, (slug, label) in enumerate(BENTO_SKILLS):
         col = idx % 4
         row = idx // 4
         tx = 24 + col * 94
         ty = 56 + row * 94
+        svg_bytes = (icons_dir / f"{slug}.svg").read_bytes()
+        b64_uri = "data:image/svg+xml;base64," + base64.b64encode(svg_bytes).decode("ascii")
         tiles_svg.append(
             f'<rect x="{tx}" y="{ty}" width="84" height="84" rx="11" fill="{p["tile_bg"]}" stroke="{p["divider"]}" stroke-width="1"/>'
-            f'<rect x="{tx + 23}" y="{ty + 13}" width="38" height="38" rx="9" fill="{color}"/>'
-            f'<text x="{tx + 42}" y="{ty + 37}" text-anchor="middle" class="mono" font-size="13.5" font-weight="700" fill="#ffffff">{html.escape(abbr)}</text>'
+            f'<image href="{b64_uri}" x="{tx + 23}" y="{ty + 13}" width="38" height="38"/>'
             f'<text x="{tx + 42}" y="{ty + 71}" text-anchor="middle" class="sans muted" font-size="11">{html.escape(label)}</text>'
         )
 
@@ -619,12 +622,15 @@ def render_bento_bottom_svg(
     # Draw tail first so head always renders on top
     for seg in range(snake_len - 1, -1, -1):
         delay = -(duration_s - seg * step_time)
+        init_c, init_r = path[(-seg) % n_steps]
+        init_x = gx0 + init_c * pitch_x
+        init_y = gy0 + init_r * pitch_y
         snake_css_rules.append(
             f".s{seg}{{animation:snakeMove {duration_s}s linear {delay:.3f}s infinite;}}"
         )
         if seg == 0:
             snake_svg.append(
-                f'<g class="s0">'
+                f'<g class="s0" transform="translate({init_x:.1f},{init_y:.1f})">'
                 f'<rect x="0" y="0" width="{cell}" height="{cell}" rx="5" fill="{p["snake_head"]}"/>'
                 f'<circle cx="11.5" cy="5.5" r="1.8" fill="#ffffff"/>'
                 f'<circle cx="11.5" cy="11.0" r="1.8" fill="#ffffff"/>'
@@ -636,7 +642,7 @@ def render_bento_bottom_svg(
             opacity = max(0.38, 0.96 - seg * 0.09)
             fill = p["snake_body"] if seg <= 3 else grid_palette[4]
             snake_svg.append(
-                f'<g class="s{seg}">'
+                f'<g class="s{seg}" transform="translate({init_x:.1f},{init_y:.1f})">'
                 f'<rect x="{inset:.2f}" y="{inset:.2f}" width="{size:.2f}" height="{size:.2f}" rx="4.2" fill="{fill}" opacity="{opacity:.2f}"/>'
                 f'</g>'
             )
@@ -668,7 +674,14 @@ def render_bento_bottom_svg(
   {"".join(cells_svg)}
   {"".join(snake_svg)}
 
-  <text x="462" y="238" class="sans muted" font-size="11.5">真实 GitHub 贡献日历 · 暗/亮模式自动同步配色</text>
+  <!-- Minimal Intensity Legend (Less -> More) -->
+  <text x="462" y="238" class="mono muted" font-size="11">Less</text>
+  <rect x="496" y="228" width="11" height="11" rx="2.5" fill="{grid_palette[0]}"/>
+  <rect x="511" y="228" width="11" height="11" rx="2.5" fill="{grid_palette[1]}"/>
+  <rect x="526" y="228" width="11" height="11" rx="2.5" fill="{grid_palette[2]}"/>
+  <rect x="541" y="228" width="11" height="11" rx="2.5" fill="{grid_palette[3]}"/>
+  <rect x="556" y="228" width="11" height="11" rx="2.5" fill="{grid_palette[4]}"/>
+  <text x="574" y="238" class="mono muted" font-size="11">More</text>
   <text x="974" y="238" text-anchor="end" class="mono pri" font-size="11">Synced {sync_stamp}</text>
 </svg>
 '''
