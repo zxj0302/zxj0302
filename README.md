@@ -3,19 +3,28 @@
 <!-- Adaptive Guofeng Hero Banner: Dark -> Midnight | Light -> Daylight / Twilight -->
 <a href="https://xiangjuzhu.com/cv">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/banners/banner-xuanye.jpg?v=202612110218" />
-    <source media="(prefers-color-scheme: light)" srcset="./assets/banners/banner-zilan.jpg?v=202612110218" />
-    <img src="./assets/banners/banner-xuanye.jpg?v=202612110218" alt="Xiangju Zhu — Guofeng Profile Banner" width="100%" />
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/banners/banner-xuanye.jpg?v=202612110228" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/banners/banner-zilan.jpg?v=202612110228" />
+    <img src="./assets/banners/banner-xuanye.jpg?v=202612110228" alt="Xiangju Zhu — Guofeng Profile Banner" width="100%" />
   </picture>
 </a>
 
 <br/>
 
-<!-- Full-Width Guofeng Neofetch + Live Metrics Terminal (Synced to Dark/Light Edition) -->
+<!-- Bento Row 1: Neofetch Terminal + 修行档案 Profile -->
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/terminal-dark.svg?v=202612110218" />
-  <source media="(prefers-color-scheme: light)" srcset="./assets/terminal-light.svg?v=202612110218" />
-  <img alt="zxj0302 Live Terminal &amp; Metrics" src="./assets/terminal-dark.svg?v=202612110218" width="100%" />
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/bento-top-dark.svg?v=202612110228" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/bento-top-light.svg?v=202612110228" />
+  <img alt="Neofetch Terminal &amp; Profile Bento" src="./assets/bento-top-dark.svg?v=202612110228" width="100%" />
+</picture>
+
+<br/>
+
+<!-- Bento Row 2: 法器阁 Tech Stack + 灵蛇逐星 Contribution Snake -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/bento-bottom-dark.svg?v=202612110228" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/bento-bottom-light.svg?v=202612110228" />
+  <img alt="Tech Stack &amp; Contribution Snake Bento" src="./assets/bento-bottom-dark.svg?v=202612110228" width="100%" />
 </picture>
 
 <br/><br/>
@@ -69,33 +78,6 @@
   </a>
 </p>
 
-<!-- Tech Stack (ProfileMe-style Individual Colored Devicon SVGs) -->
-<p>
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/cplusplus/cplusplus-original.svg" alt="C++" title="C++" width="36" height="36" />&nbsp;&nbsp;
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/c/c-original.svg" alt="C" title="C" width="36" height="36" />&nbsp;&nbsp;
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" alt="Python" title="Python" width="36" height="36" />&nbsp;&nbsp;
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg" alt="TypeScript" title="TypeScript" width="36" height="36" />&nbsp;&nbsp;
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg" alt="JavaScript" title="JavaScript" width="36" height="36" />&nbsp;&nbsp;
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/go/go-original-wordmark.svg" alt="Go" title="Go" width="36" height="36" />&nbsp;&nbsp;
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg" alt="Java" title="Java" width="36" height="36" />&nbsp;&nbsp;
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postgresql/postgresql-original.svg" alt="PostgreSQL" title="PostgreSQL" width="36" height="36" />&nbsp;&nbsp;
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/pytorch/pytorch-original.svg" alt="PyTorch" title="PyTorch" width="36" height="36" />&nbsp;&nbsp;
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg" alt="React" title="React" width="36" height="36" />&nbsp;&nbsp;
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/cloudflare/cloudflare-original.svg" alt="Cloudflare" title="Cloudflare" width="36" height="36" />&nbsp;&nbsp;
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-original.svg" alt="Docker" title="Docker" width="36" height="36" />&nbsp;&nbsp;
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/cmake/cmake-original.svg" alt="CMake" title="CMake" width="36" height="36" />&nbsp;&nbsp;
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg" alt="Git" title="Git" width="36" height="36" />&nbsp;&nbsp;
-</p>
-
-<br/>
-
-<!-- Theme-Matched Contribution Snake Animation -->
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/snakes/snake-xuanye-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="./assets/snakes/snake-zilan-light.svg" />
-  <img alt="Contribution Snake Animation" src="./assets/snakes/snake-xuanye-dark.svg" width="100%" />
-</picture>
-
 </div>
 
 <details>
@@ -105,8 +87,8 @@
 
 | Mode | Schedule (HKT) | Preview |
 | :--- | :--- | :---: |
-| **Dark Mode** | Always active in GitHub Dark | <img src="./assets/banners/banner-xuanye.jpg" width="240" alt="Dark Edition" /> |
-| **Light · Daylight** | `06:00 – 18:00` | <img src="./assets/banners/banner-qionghua.jpg" width="240" alt="Daylight Edition" /> |
-| **Light · Twilight** | `18:00 – 06:00` | <img src="./assets/banners/banner-zilan.jpg" width="240" alt="Twilight Edition" /> |
+| **Dark Mode** | Always active in GitHub Dark | <img src="./assets/banners/banner-xuanye.jpg?v=202612110228" width="240" alt="Dark Edition" /> |
+| **Light · Daylight** | `06:00 – 18:00` | <img src="./assets/banners/banner-qionghua.jpg?v=202612110228" width="240" alt="Daylight Edition" /> |
+| **Light · Twilight** | `18:00 – 06:00` | <img src="./assets/banners/banner-zilan.jpg?v=202612110228" width="240" alt="Twilight Edition" /> |
 
 </details>

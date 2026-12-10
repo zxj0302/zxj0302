@@ -2,16 +2,16 @@ name: Update Guofeng Profile
 
 on:
   schedule:
-    # Dark mode always uses Xuanye (玄夜鎏金).
+    # Dark mode always uses Midnight Gold & Crimson.
     # Light mode rotates by Beijing / Hong Kong Time (UTC+8):
-    #   22:05 UTC = 06:05 HKT -> Light = Qionghua (Daylight)
-    #   10:05 UTC = 18:05 HKT -> Light = Zilan    (Twilight)
+    #   22:05 UTC = 06:05 HKT -> Light = Daylight Jade
+    #   10:05 UTC = 18:05 HKT -> Light = Twilight Orchid
     - cron: "5 22 * * *"
     - cron: "5 10 * * *"
   workflow_dispatch:
     inputs:
       light_theme_override:
-        description: "Optional Light-mode theme override (Dark mode is always Xuanye)"
+        description: "Optional Light-mode theme override (Dark mode is always Midnight)"
         required: false
         type: choice
         options:
@@ -29,16 +29,7 @@ jobs:
       - name: Checkout profile repository
         uses: actions/checkout@v4
 
-      - name: Generate theme-matched contribution snakes
-        uses: Platane/snk/svg-only@v3
-        with:
-          github_user_name: ${{ github.repository_owner }}
-          outputs: |
-            assets/snakes/snake-xuanye-dark.svg?palette=github-dark&color_snake=ef4444&color_dots=#161b22,#451a03,#9a3412,#d97706,#facc15
-            assets/snakes/snake-qionghua-light.svg?palette=github-light&color_snake=0f766e&color_dots=#ebedf0,#ccfbf1,#5eead4,#14b8a6,#0f766e
-            assets/snakes/snake-zilan-light.svg?palette=github-light&color_snake=db2777&color_dots=#ebedf0,#f3e8ff,#d8b4fe,#a855f7,#db2777
-
-      - name: Render pure full-width Guofeng Neofetch SVGs and README
+      - name: Render 4-card Guofeng Bento SVGs and README
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_USERNAME: ${{ github.repository_owner }}
@@ -49,10 +40,10 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add README.md assets/terminal-dark.svg assets/terminal-light.svg assets/snakes/
+          git add README.md assets/bento-top-dark.svg assets/bento-top-light.svg assets/bento-bottom-dark.svg assets/bento-bottom-light.svg
           if git diff --cached --quiet; then
             echo "No changes to commit."
           else
-            git commit -m "chore: sync adaptive Guofeng profile & live metrics"
+            git commit -m "chore: sync 4-card Guofeng Bento profile & live metrics"
             git push
           fi
