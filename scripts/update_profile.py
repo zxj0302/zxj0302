@@ -293,10 +293,10 @@ def render_terminal_svg(
     rank = compute_rank(stats["contributions"])
     sync_stamp = now_hkt.strftime("%Y-%m-%d %H:%M HKT")
 
-    # Build segmented language bar (total width 304)
-    bar_x = 582
-    bar_y = 212
-    bar_w = 304
+    # Build segmented language bar (total width 324)
+    bar_x = 648
+    bar_y = 208
+    bar_w = 324
     bar_h = 9
     seg_svg = []
     cur_x = float(bar_x)
@@ -316,27 +316,27 @@ def render_terminal_svg(
     for idx, (lname, pct) in enumerate(langs[:4]):
         col = idx % 2
         row = idx // 2
-        lx = 582 + col * 156
-        ly = 238 + row * 19
+        lx = 648 + col * 166
+        ly = 234 + row * 19
         color = lang_colors[idx % len(lang_colors)]
         legend_svg.append(
             f'<circle cx="{lx + 4}" cy="{ly - 4}" r="3.6" fill="{color}"/>'
             f'<text x="{lx + 14}" y="{ly}" class="mono muted" font-size="11.5">{html.escape(lname)}</text>'
-            f'<text x="{lx + 142}" y="{ly}" text-anchor="end" class="mono fg" font-size="11.5">{pct:.1f}%</text>'
+            f'<text x="{lx + 154}" y="{ly}" text-anchor="end" class="mono fg" font-size="11.5">{pct:.1f}%</text>'
         )
 
     # Color swatches on left neofetch footer
     swatch_svg = []
     for idx, col_hex in enumerate(swatches):
-        sx = 28 + idx * 24
+        sx = 30 + idx * 24
         swatch_svg.append(
-            f'<rect x="{sx}" y="226" width="18" height="10" rx="2.5" fill="{col_hex}" stroke="{p["divider"]}" stroke-width="0.6"/>'
+            f'<rect x="{sx}" y="220" width="18" height="10" rx="2.5" fill="{col_hex}" stroke="{p["divider"]}" stroke-width="0.6"/>'
         )
 
     pill_text = f'{theme["seal"]} · {theme["en_name"]} · {theme["edition"]}'
-    pill_w = 186
+    pill_w = 190
 
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="920" height="296" viewBox="0 0 920 296" role="img" aria-label="Xiangju Zhu Guofeng Terminal">
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="464" viewBox="0 0 1000 290" role="img" aria-label="Xiangju Zhu Guofeng Terminal">
   <defs>
     <clipPath id="langBarClip">
       <rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="{bar_h}" rx="4.5"/>
@@ -362,12 +362,12 @@ def render_terminal_svg(
     </style>
   </defs>
 
-  <!-- Outer Terminal Window -->
-  <rect x="1" y="1" width="918" height="294" rx="14" fill="{p["bg"]}" stroke="{p["border"]}" stroke-width="1.5"/>
+  <!-- Outer Terminal Window (intrinsic 1600px width matches hero banner edge-to-edge) -->
+  <rect x="1" y="1" width="998" height="288" rx="14" fill="{p["bg"]}" stroke="{p["border"]}" stroke-width="1.5"/>
 
   <!-- Top Titlebar -->
-  <path d="M15 1.75 H905 A13.25 13.25 0 0 1 918.25 15 V38 H1.75 V15 A13.25 13.25 0 0 1 15 1.75 Z" fill="{p["header_bg"]}"/>
-  <line x1="1" y1="38" x2="919" y2="38" stroke="{p["divider"]}" stroke-width="1"/>
+  <path d="M15 1.75 H985 A13.25 13.25 0 0 1 998.25 15 V38 H1.75 V15 A13.25 13.25 0 0 1 15 1.75 Z" fill="{p["header_bg"]}"/>
+  <line x1="1" y1="38" x2="999" y2="38" stroke="{p["divider"]}" stroke-width="1"/>
 
   <!-- Window Traffic Lights -->
   <circle cx="24" cy="20" r="5.5" fill="#fb7185"/>
@@ -376,79 +376,73 @@ def render_terminal_svg(
   <text x="80" y="24" class="mono pri" font-size="12.5" font-weight="600">zxj0302@hku-cs:~</text>
 
   <!-- Right Titlebar Edition Pill -->
-  <rect x="{902 - pill_w}" y="9" width="{pill_w}" height="21" rx="10.5" fill="{p["pill_bg"]}" stroke="{p["border"]}" stroke-width="0.9"/>
-  <text x="{902 - pill_w / 2:.1f}" y="23.5" text-anchor="middle" class="mono pri" font-size="11" font-weight="600">{html.escape(pill_text)}</text>
+  <rect x="{982 - pill_w}" y="9" width="{pill_w}" height="21" rx="10.5" fill="{p["pill_bg"]}" stroke="{p["border"]}" stroke-width="0.9"/>
+  <text x="{982 - pill_w / 2:.1f}" y="23.5" text-anchor="middle" class="mono pri" font-size="11" font-weight="600">{html.escape(pill_text)}</text>
 
-  <!-- LEFT COLUMN: NEOFETCH TERMINAL -->
-  <text x="28" y="66" class="mono" font-size="12.5">
+  <!-- LEFT COLUMN: NEOFETCH TERMINAL (Zero-redundancy structured profile) -->
+  <text x="30" y="66" class="mono" font-size="12.5">
     <tspan class="sec" font-weight="700">&#10095;</tspan>
     <tspan class="pri" font-weight="600"> neofetch</tspan>
-    <tspan class="muted"> --realm {theme["id"]} --sync live</tspan>
+    <tspan class="muted"> --realm {theme["id"]} --window {theme["window"]}</tspan>
   </text>
 
-  <text x="28" y="90" class="sans fg" font-size="14" font-weight="700">Xiangju Zhu</text>
-  <text x="122" y="90" class="mono muted" font-size="12">// HKU Department of Computer Science</text>
-  <rect x="28" y="98" width="496" height="1.5" fill="url(#accentLine)"/>
+  <rect x="30" y="78" width="564" height="1.5" fill="url(#accentLine)"/>
 
-  <text x="28" y="122" class="mono pri" font-size="12" font-weight="600">Role</text>
-  <text x="96" y="122" class="mono pri" font-size="12" font-weight="600">:</text>
-  <text x="110" y="122" class="mono fg" font-size="12">CS PhD @ HKU (Advisor: Prof. Reynold Cheng)</text>
+  <text x="30" y="106" class="mono pri" font-size="12.5" font-weight="600">Advisor</text>
+  <text x="104" y="106" class="mono pri" font-size="12.5" font-weight="600">:</text>
+  <text x="118" y="106" class="mono fg" font-size="12.5">Prof. Reynold Cheng (Department of CS, HKU)</text>
 
-  <text x="28" y="143" class="mono pri" font-size="12" font-weight="600">Intern</text>
-  <text x="96" y="143" class="mono pri" font-size="12" font-weight="600">:</text>
-  <text x="110" y="143" class="mono fg" font-size="12">Agent Memory @ Huawei 2012 Labs (Prof. Gao Cong)</text>
+  <text x="30" y="131" class="mono pri" font-size="12.5" font-weight="600">Lab</text>
+  <text x="104" y="131" class="mono pri" font-size="12.5" font-weight="600">:</text>
+  <text x="118" y="131" class="mono fg" font-size="12.5">AI Framework and Data Lab (Prof. Gao Cong)</text>
 
-  <text x="28" y="164" class="mono pri" font-size="12" font-weight="600">Research</text>
-  <text x="96" y="164" class="mono pri" font-size="12" font-weight="600">:</text>
-  <text x="110" y="164" class="mono fg" font-size="12">Graph Mining · Dense &amp; Signed Subgraph Discovery</text>
+  <text x="30" y="156" class="mono pri" font-size="12.5" font-weight="600">Research</text>
+  <text x="104" y="156" class="mono pri" font-size="12.5" font-weight="600">:</text>
+  <text x="118" y="156" class="mono fg" font-size="12.5">Dense &amp; Signed Subgraph Discovery · Echo Chambers</text>
 
-  <text x="28" y="185" class="mono pri" font-size="12" font-weight="600">Building</text>
-  <text x="96" y="185" class="mono pri" font-size="12" font-weight="600">:</text>
-  <text x="110" y="185" class="mono fg" font-size="12">Agent Memory Systems · Multi-Agent Swarm · SaaS</text>
-
-  <text x="28" y="206" class="mono pri" font-size="12" font-weight="600">Home</text>
-  <text x="96" y="206" class="mono pri" font-size="12" font-weight="600">:</text>
-  <text x="110" y="206" class="mono" font-size="12"><tspan class="fg">xiangjuzhu.com</tspan><tspan class="muted" dx="6">· Hong Kong SAR · {theme["window"]}</tspan></text>
+  <text x="30" y="181" class="mono pri" font-size="12.5" font-weight="600">Systems</text>
+  <text x="104" y="181" class="mono pri" font-size="12.5" font-weight="600">:</text>
+  <text x="118" y="181" class="mono fg" font-size="12.5">Agent Memory Compilers · Multi-Agent Swarm · Tools</text>
 
   <!-- Palette Swatches -->
   {"".join(swatch_svg)}
-  <text x="134" y="235" class="mono muted" font-size="11.5">palette: {theme["id"]}-guofeng</text>
+  <text x="136" y="229" class="mono muted" font-size="11.5">theme: {theme["id"]}-guofeng</text>
 
   <!-- Bottom Prompt Line -->
-  <text x="28" y="268" class="mono" font-size="12">
+  <text x="30" y="264" class="mono" font-size="12.5">
     <tspan class="sec" font-weight="700">&#10095;</tspan>
     <tspan class="muted"> ls ~/projects/ </tspan>
     <tspan class="pri">agent-memory-audit/ Ludus/ dropguard/ PADS/</tspan>
   </text>
-  <rect x="466" y="256" width="7.5" height="14" rx="1.5" fill="{p["primary"]}" class="cursor"/>
+  <rect x="488" y="251" width="7.5" height="15" rx="1.5" fill="{p["primary"]}" class="cursor"/>
 
   <!-- VERTICAL DIVIDER -->
-  <line x1="556" y1="54" x2="556" y2="278" stroke="{p["divider"]}" stroke-width="1" stroke-dasharray="3 3"/>
+  <line x1="622" y1="54" x2="622" y2="274" stroke="{p["divider"]}" stroke-width="1" stroke-dasharray="3 3"/>
 
   <!-- RIGHT COLUMN: LIVE BENTO METRICS -->
-  <text x="582" y="66" class="mono pri" font-size="12" font-weight="700">&#10022; LIVE METRICS</text>
-  <rect x="814" y="52" width="72" height="20" rx="10" fill="{p["pill_bg"]}" stroke="{p["border"]}" stroke-width="0.8"/>
-  <text x="850" y="65.5" text-anchor="middle" class="mono sec" font-size="11" font-weight="700">{rank}</text>
+  <text x="648" y="66" class="mono pri" font-size="12" font-weight="700">&#10022; LIVE METRICS</text>
+  <rect x="900" y="52" width="72" height="20" rx="10" fill="{p["pill_bg"]}" stroke="{p["border"]}" stroke-width="0.8"/>
+  <text x="936" y="65.5" text-anchor="middle" class="mono sec" font-size="11" font-weight="700">{rank}</text>
 
   <!-- 2x2 Stat Tiles -->
-  <rect x="582" y="82" width="146" height="50" rx="9" fill="{p["card_bg"]}" stroke="{p["divider"]}" stroke-width="1"/>
-  <text x="594" y="100" class="sans muted" font-size="11">Contributions (1Y)</text>
-  <text x="594" y="122" class="mono fg" font-size="17" font-weight="700">{stats["contributions"]:,}</text>
+  <rect x="648" y="80" width="156" height="50" rx="9" fill="{p["card_bg"]}" stroke="{p["divider"]}" stroke-width="1"/>
+  <text x="660" y="98" class="sans muted" font-size="11">Public Repos</text>
+  <text x="660" y="120" class="mono fg" font-size="17" font-weight="700">{stats["public_repos"]}</text>
 
-  <rect x="740" y="82" width="146" height="50" rx="9" fill="{p["card_bg"]}" stroke="{p["divider"]}" stroke-width="1"/>
-  <text x="752" y="100" class="sans muted" font-size="11">Public Repos</text>
-  <text x="752" y="122" class="mono fg" font-size="17" font-weight="700">{stats["public_repos"]}</text>
+  <rect x="816" y="80" width="156" height="50" rx="9" fill="{p["card_bg"]}" stroke="{p["divider"]}" stroke-width="1"/>
+  <text x="828" y="98" class="sans muted" font-size="11">Pull Requests (1Y)</text>
+  <text x="828" y="120" class="mono fg" font-size="17" font-weight="700">{stats["prs"]}</text>
 
-  <rect x="582" y="140" width="146" height="50" rx="9" fill="{p["card_bg"]}" stroke="{p["divider"]}" stroke-width="1"/>
-  <text x="594" y="158" class="sans muted" font-size="11">Pull Requests (1Y)</text>
-  <text x="594" y="180" class="mono fg" font-size="17" font-weight="700">{stats["prs"]}</text>
+  <rect x="648" y="138" width="156" height="50" rx="9" fill="{p["card_bg"]}" stroke="{p["divider"]}" stroke-width="1"/>
+  <text x="660" y="156" class="sans muted" font-size="11">Contributions (1Y)</text>
+  <text x="660" y="178" class="mono fg" font-size="17" font-weight="700">{stats["contributions"]:,}</text>
 
-  <rect x="740" y="140" width="146" height="50" rx="9" fill="{p["card_bg"]}" stroke="{p["divider"]}" stroke-width="1"/>
-  <text x="752" y="158" class="sans muted" font-size="11">GitHub Tenure</text>
-  <text x="752" y="180" class="mono pri" font-size="17" font-weight="700">{stats["years"]}+ yrs</text>
+  <rect x="816" y="138" width="156" height="50" rx="9" fill="{p["card_bg"]}" stroke="{p["divider"]}" stroke-width="1"/>
+  <text x="828" y="156" class="sans muted" font-size="11">GitHub Tenure</text>
+  <text x="828" y="178" class="mono pri" font-size="17" font-weight="700">{stats["years"]}+ yrs</text>
 
   <!-- Languages Distribution -->
-  <text x="582" y="205" class="mono muted" font-size="11">Top Languages</text>
+  <text x="648" y="201" class="mono muted" font-size="11">Top Languages</text>
   <rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="{bar_h}" rx="4.5" fill="{p["divider"]}"/>
   <g clip-path="url(#langBarClip)">
     {"".join(seg_svg)}
@@ -456,7 +450,7 @@ def render_terminal_svg(
   {"".join(legend_svg)}
 
   <!-- Sync Footer -->
-  <text x="886" y="276" text-anchor="end" class="mono muted" font-size="10.5">Synced {sync_stamp}</text>
+  <text x="972" y="274" text-anchor="end" class="mono muted" font-size="10.5">Synced {sync_stamp}</text>
 </svg>
 '''
 
@@ -527,6 +521,16 @@ def render_readme(theme: dict[str, Any]) -> str:
   </a>
   <a href="mailto:hi@xiangjuzhu.com">
     <img src="https://img.shields.io/badge/Email-hi%40xiangjuzhu.com-{badge}?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" />
+  </a>
+</p>
+
+<!-- Plugin Recognition Badges -->
+<p>
+  <a href="https://github.com/biTQ-m/awesome-antigravity-plugins">
+    <img src="https://img.shields.io/badge/Awesome-Antigravity%20Plugins-6366f1?style=flat-square&logo=google&logoColor=white" alt="Mentioned in Awesome Antigravity Plugins" />
+  </a>
+  <a href="https://hol.org/registry/plugins/zxj0302%2Fscratchpad-plugin?utm_source=hol_marketplace&utm_medium=plugins_badge&utm_campaign=plugins&utm_content=zxj0302%2Fscratchpad-plugin&ref=plugin-author-d6bfda13">
+    <img src="https://img.shields.io/endpoint?style=flat-square&url=https%3A%2F%2Fhol.org%2Fapi%2Fregistry%2Fbadges%2Fplugin%3Fslug%3Dzxj0302%252Fscratchpad-plugin%26metric%3Drelease" alt="HOL Guard" />
   </a>
 </p>
 

@@ -35,6 +35,16 @@
   </a>
 </p>
 
+<!-- Plugin Recognition Badges -->
+<p>
+  <a href="https://github.com/biTQ-m/awesome-antigravity-plugins">
+    <img src="https://img.shields.io/badge/Awesome-Antigravity%20Plugins-6366f1?style=flat-square&logo=google&logoColor=white" alt="Mentioned in Awesome Antigravity Plugins" />
+  </a>
+  <a href="https://hol.org/registry/plugins/zxj0302%2Fscratchpad-plugin?utm_source=hol_marketplace&utm_medium=plugins_badge&utm_campaign=plugins&utm_content=zxj0302%2Fscratchpad-plugin&ref=plugin-author-d6bfda13">
+    <img src="https://img.shields.io/endpoint?style=flat-square&url=https%3A%2F%2Fhol.org%2Fapi%2Fregistry%2Fbadges%2Fplugin%3Fslug%3Dzxj0302%252Fscratchpad-plugin%26metric%3Drelease" alt="HOL Guard" />
+  </a>
+</p>
+
 <!-- Tech Stack (ProfileMe-style Individual Colored Devicon SVGs) -->
 <p>
   <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/cplusplus/cplusplus-original.svg" alt="C++" title="C++" width="36" height="36" />&nbsp;&nbsp;
