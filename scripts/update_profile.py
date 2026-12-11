@@ -268,7 +268,7 @@ def fetch_github_stats(username: str, token: str) -> dict[str, Any]:
     query($login: String!) {
       user(login: $login) {
         createdAt
-        allPublicRepos: repositories(privacy: PUBLIC, ownerAffiliations: OWNER) {
+        allPublicRepos: repositories(privacy: PUBLIC, ownerAffiliations: OWNER, isFork: false) {
           totalCount
         }
         repositories(first: 100, privacy: PUBLIC, ownerAffiliations: OWNER, isFork: false) {
@@ -614,6 +614,10 @@ def render_bento_bottom_svg(
     sync_stamp = now_hkt.strftime("%Y-%m-%d %H:%M HKT")
 
     icons_dir = ROOT / "assets" / "icons"
+    icon_sizes = {
+        "go": 54,
+        "cloudflare": 44,
+    }
     tiles_svg = []
     for idx, (slug, label) in enumerate(BENTO_SKILLS):
         col = idx % 4
@@ -622,9 +626,12 @@ def render_bento_bottom_svg(
         ty = 56 + row * 94
         svg_bytes = (icons_dir / f"{slug}.svg").read_bytes()
         b64_uri = "data:image/svg+xml;base64," + base64.b64encode(svg_bytes).decode("ascii")
+        isz = icon_sizes.get(slug, 38)
+        ix = tx + (84 - isz) / 2.0
+        iy = ty + 32.0 - isz / 2.0
         tiles_svg.append(
             f'<rect x="{tx}" y="{ty}" width="84" height="84" rx="11" fill="{p["tile_bg"]}" stroke="{p["divider"]}" stroke-opacity="{p["divider_op"]}" stroke-width="1"/>'
-            f'<image href="{b64_uri}" x="{tx + 23}" y="{ty + 13}" width="38" height="38"/>'
+            f'<image href="{b64_uri}" x="{ix:.1f}" y="{iy:.1f}" width="{isz}" height="{isz}"/>'
             f'<text x="{tx + 42}" y="{ty + 71}" text-anchor="middle" class="sans muted" font-size="11">{html.escape(label)}</text>'
         )
 
@@ -646,6 +653,8 @@ def render_bento_bottom_svg(
 
     eat_css_rules: list[str] = []
     cells_svg: list[str] = []
+    regrow_span = 34.0
+    empty_fill = grid_palette[0]
     for c in range(GRID_COLS):
         for r in range(GRID_ROWS):
             x = gx0 + c * pitch_x
@@ -656,16 +665,46 @@ def render_bento_bottom_svg(
             if lvl > 0 and (c, r) in eaten_at:
                 step = eaten_at[(c, r)]
                 t_hit = (step / n_steps) * 100.0
-                t_before = max(0.0, t_hit - 0.7)
-                t_after = min(97.5, t_hit + 0.7)
                 cname = f"ce_{c}_{r}"
                 cls = f' class="{cname}"'
+                if t_hit + regrow_span <= 103.5:
+                    t_before = max(0.0, t_hit - 0.6)
+                    t_regrow_end = min(99.8, t_hit + regrow_span)
+                    t_regrow_start = max(t_hit + 1.0, t_regrow_end - 3.5)
+                    t_eat = min(t_hit + 0.6, t_regrow_start - 0.4)
+                    start_kf = (
+                        f"0%{{fill:{fill};}}"
+                        if t_before <= 0.1
+                        else f"0%,{t_before:.2f}%{{fill:{fill};}}"
+                    )
+                    end_kf = (
+                        f"100%{{fill:{fill};}}"
+                        if t_regrow_end >= 99.75
+                        else f"{t_regrow_end:.2f}%,100%{{fill:{fill};}}"
+                    )
+                    kf_body = (
+                        f"{start_kf}"
+                        f"{t_eat:.2f}%,{t_regrow_start:.2f}%{{fill:{empty_fill};}}"
+                        f"{end_kf}"
+                    )
+                else:
+                    t_wrap_end = min(t_hit - 3.0, (t_hit + regrow_span) - 100.0)
+                    t_wrap_start = max(0.0, t_wrap_end - 3.5)
+                    t_before = t_hit - 0.6
+                    t_eat = min(99.5, t_hit + 0.6)
+                    start_kf = (
+                        f"0%{{fill:{empty_fill};}}"
+                        if t_wrap_start <= 0.1
+                        else f"0%,{t_wrap_start:.2f}%{{fill:{empty_fill};}}"
+                    )
+                    kf_body = (
+                        f"{start_kf}"
+                        f"{t_wrap_end:.2f}%,{t_before:.2f}%{{fill:{fill};}}"
+                        f"{t_eat:.2f}%,100%{{fill:{empty_fill};}}"
+                    )
                 eat_css_rules.append(
                     f".{cname}{{animation:k_{cname} {duration_s}s linear infinite;}}"
-                    f"@keyframes k_{cname}{{"
-                    f"0%,{t_before:.2f}%{{fill:{fill};}}"
-                    f"{t_after:.2f}%,97.8%{{fill:{grid_palette[0]};}}"
-                    f"100%{{fill:{fill};}}}}"
+                    f"@keyframes k_{cname}{{{kf_body}}}"
                 )
             cells_svg.append(
                 f'<rect x="{x:.1f}" y="{y:.1f}" width="{cell_w}" height="{cell_h}" rx="5" fill="{fill}"{cls}/>'
@@ -698,8 +737,8 @@ def render_bento_bottom_svg(
             snake_svg.append(
                 f'<g class="s0" transform="translate({init_x:.1f},{init_y:.1f})">'
                 f'<rect x="0" y="0" width="{cell_w}" height="{cell_h}" rx="5.5" fill="{p["snake_head"]}"/>'
-                f'<circle cx="17.5" cy="5.8" r="1.9" fill="#ffffff"/>'
-                f'<circle cx="17.5" cy="11.7" r="1.9" fill="#ffffff"/>'
+                f'<circle cx="8.6" cy="7.2" r="2.0" fill="#ffffff"/>'
+                f'<circle cx="15.4" cy="7.2" r="2.0" fill="#ffffff"/>'
                 f'</g>'
             )
         else:
@@ -732,7 +771,7 @@ def render_bento_bottom_svg(
   <g transform="translate(0, 12)">
   <!-- ==================== LEFT BENTO CARD: 法器阁 · TECH STACK (x=1..415) ==================== -->
   <rect x="1" y="1" width="414" height="258" rx="13" fill="{p["card_bg"]}" stroke="{p["card_border"]}" stroke-opacity="{p["card_border_op"]}" stroke-width="1"/>
-  <text x="24" y="34" class="sans pri" font-size="13" font-weight="700">&#9876; 法器阁 · TECH STACK</text>
+  <text x="24" y="34" class="sans pri" font-size="13" font-weight="700">&#10022; 法器阁 · TECH STACK</text>
   {"".join(tiles_svg)}
 
   <!-- ==================== RIGHT BENTO CARD: 灵蛇逐星 · CONTRIBUTION SNAKE (x=433..999) ==================== -->
@@ -778,8 +817,6 @@ def render_readme(theme: dict[str, Any], cache_ver: str) -> str:
   <img alt="Tech Stack &amp; Contribution Snake Bento" src="./assets/bento-bottom-dark.svg?v={cache_ver}" width="100%" />
 </picture>
 
-<br/><br/>
-
 <!-- Quick Links (Color-synced to Active Time-of-Day Guofeng Theme) -->
 <p>
   <a href="https://xiangjuzhu.com/cv">
@@ -809,8 +846,6 @@ def render_readme(theme: dict[str, Any], cache_ver: str) -> str:
   </a>
 </p>
 
-</div>
-
 <details>
 <summary><sub>✦ Preview all three daily rotating banner editions (Daylight · Twilight · Midnight · HKT)</sub></summary>
 
@@ -823,6 +858,8 @@ def render_readme(theme: dict[str, Any], cache_ver: str) -> str:
 | **Midnight** | `22:00 – 06:00` | <img src="./assets/banners/banner-xuanye.webp?v={cache_ver}" width="240" alt="Midnight Edition" /> |
 
 </details>
+
+</div>
 '''
 
 

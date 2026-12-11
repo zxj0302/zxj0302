@@ -2,20 +2,18 @@
 
 <!-- Daily Time-of-Day Rotating Guofeng Hero Banner (HKT: Daylight / Twilight / Midnight) -->
 <a href="https://xiangjuzhu.com/cv">
-  <img src="./assets/banners/banner-qionghua.webp?v=202612111013" alt="Xiangju Zhu — Guofeng Profile Banner" width="100%" />
+  <img src="./assets/banners/banner-qionghua.webp?v=202612111156" alt="Xiangju Zhu — Guofeng Profile Banner" width="100%" />
 </a>
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/bento-top-dark.svg?v=202612111013" />
-  <source media="(prefers-color-scheme: light)" srcset="./assets/bento-top-light.svg?v=202612111013" />
-  <img alt="Neofetch Terminal &amp; Profile Bento" src="./assets/bento-top-dark.svg?v=202612111013" width="100%" />
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/bento-top-dark.svg?v=202612111156" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/bento-top-light.svg?v=202612111156" />
+  <img alt="Neofetch Terminal &amp; Profile Bento" src="./assets/bento-top-dark.svg?v=202612111156" width="100%" />
 </picture>
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/bento-bottom-dark.svg?v=202612111013" />
-  <source media="(prefers-color-scheme: light)" srcset="./assets/bento-bottom-light.svg?v=202612111013" />
-  <img alt="Tech Stack &amp; Contribution Snake Bento" src="./assets/bento-bottom-dark.svg?v=202612111013" width="100%" />
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/bento-bottom-dark.svg?v=202612111156" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/bento-bottom-light.svg?v=202612111156" />
+  <img alt="Tech Stack &amp; Contribution Snake Bento" src="./assets/bento-bottom-dark.svg?v=202612111156" width="100%" />
 </picture>
-
-<br/><br/>
 
 <!-- Quick Links (Color-synced to Active Time-of-Day Guofeng Theme) -->
 <p>
@@ -46,8 +44,6 @@
   </a>
 </p>
 
-</div>
-
 <details>
 <summary><sub>✦ Preview all three daily rotating banner editions (Daylight · Twilight · Midnight · HKT)</sub></summary>
 
@@ -55,8 +51,10 @@
 
 | Edition | Active Hours (HKT / UTC+8) | Preview |
 | :--- | :--- | :---: |
-| **Daylight** | `06:00 – 18:00` | <img src="./assets/banners/banner-qionghua.webp?v=202612111013" width="240" alt="Daylight Edition" /> |
-| **Twilight** | `18:00 – 22:00` | <img src="./assets/banners/banner-zilan.webp?v=202612111013" width="240" alt="Twilight Edition" /> |
-| **Midnight** | `22:00 – 06:00` | <img src="./assets/banners/banner-xuanye.webp?v=202612111013" width="240" alt="Midnight Edition" /> |
+| **Daylight** | `06:00 – 18:00` | <img src="./assets/banners/banner-qionghua.webp?v=202612111156" width="240" alt="Daylight Edition" /> |
+| **Twilight** | `18:00 – 22:00` | <img src="./assets/banners/banner-zilan.webp?v=202612111156" width="240" alt="Twilight Edition" /> |
+| **Midnight** | `22:00 – 06:00` | <img src="./assets/banners/banner-xuanye.webp?v=202612111156" width="240" alt="Midnight Edition" /> |
 
 </details>
+
+</div>
