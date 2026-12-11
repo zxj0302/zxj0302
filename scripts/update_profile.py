@@ -888,7 +888,7 @@ def main() -> None:
         "public_repos": stats["public_repos"],
         "prs": stats["prs"],
         "years": stats["years"],
-        "languages": stats["languages"],
+        "languages": [list(x) for x in stats["languages"]],
         "weeks": stats["weeks"],
     }
     if not FORCE_UPDATE and THEME_OVERRIDE not in THEMES and state_file.exists():
