@@ -4,10 +4,13 @@ on:
   schedule:
     # Dark mode always uses Midnight Gold & Crimson.
     # Light mode rotates by Beijing / Hong Kong Time (UTC+8):
-    #   22:05 UTC = 06:05 HKT -> Light = Daylight Jade
-    #   10:05 UTC = 18:05 HKT -> Light = Twilight Orchid
-    - cron: "5 22 * * *"
-    - cron: "5 10 * * *"
+    # Off-peak minutes avoid GitHub's :00-:10 global cron burst:
+    #   22:17 UTC = 06:17 HKT -> Light = Daylight Jade
+    #   04:17 UTC = 12:17 HKT -> Midday stats & safety sync
+    #   10:17 UTC = 18:17 HKT -> Light = Twilight Orchid
+    - cron: "17 22 * * *"
+    - cron: "17 4 * * *"
+    - cron: "17 10 * * *"
   workflow_dispatch:
     inputs:
       light_theme_override:

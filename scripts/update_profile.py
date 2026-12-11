@@ -32,21 +32,24 @@ THEMES: dict[str, dict[str, Any]] = {
         "badge_hex": "B45309",
         "swatches": ["#0f172a", "#eab308", "#dc2626", "#fef3c7"],
         "palette": {
-            "term_bg": "#0b0f1b",
-            "term_header": "#121829",
-            "card_bg": "#111624",
-            "tile_bg": "#0c101b",
-            "border": "#6b4f1d",
-            "card_border": "#4a381b",
-            "divider": "#262b3d",
-            "fg": "#f5efe6",
-            "muted": "#9aa3b8",
+            "term_bg": "#0b0f1a",
+            "term_header": "#101524",
+            "card_bg": "#121622",
+            "tile_bg": "#0d111b",
+            "border": "#eab308",
+            "border_op": "0.34",
+            "card_border": "#eab308",
+            "card_border_op": "0.24",
+            "divider": "#94a3b8",
+            "divider_op": "0.18",
+            "fg": "#f1f5f9",
+            "muted": "#8b949e",
             "primary": "#eab308",
             "secondary": "#f87171",
             "tertiary": "#fde68a",
-            "pill_bg": "#2a1f16",
+            "pill_bg": "#251c12",
             "lang_colors": ["#eab308", "#f87171", "#fb923c", "#94a3b8"],
-            "grid": ["#181e2c", "#451a03", "#9a3412", "#d97706", "#facc15"],
+            "grid": ["#19202e", "#451a03", "#9a3412", "#d97706", "#facc15"],
             "snake_body": "#f59e0b",
             "snake_head": "#ef4444",
         },
@@ -57,23 +60,26 @@ THEMES: dict[str, dict[str, Any]] = {
         "swatches": ["#134e4a", "#0f766e", "#0284c7", "#99f6e4"],
         "palette": {
             "term_bg": "#0b1a20",
-            "term_header": "#11262e",
+            "term_header": "#10232b",
             "card_bg": "#f5fdfc",
             "tile_bg": "#ffffff",
-            "border": "#26827c",
-            "card_border": "#96d6ce",
-            "divider": "#cae9e4",
+            "border": "#0f766e",
+            "border_op": "0.42",
+            "card_border": "#0f766e",
+            "card_border_op": "0.22",
+            "divider": "#0f766e",
+            "divider_op": "0.15",
             "fg": "#0f292e",
-            "muted": "#4b6b70",
+            "muted": "#527176",
             "term_fg": "#e6f6f3",
             "term_muted": "#8eb2b8",
             "term_primary": "#2dd4bf",
             "term_secondary": "#7dd3fc",
-            "term_divider": "#1d3d46",
+            "term_divider": "#94a3b8",
             "primary": "#0f766e",
             "secondary": "#0284c7",
             "tertiary": "#115e59",
-            "pill_bg": "#d8f3ee",
+            "pill_bg": "#dff6f2",
             "lang_colors": ["#0f766e", "#0284c7", "#14b8a6", "#64748b"],
             "grid": ["#e6f2f0", "#99f6e4", "#2dd4bf", "#0d9488", "#0f766e"],
             "snake_body": "#14b8a6",
@@ -86,23 +92,26 @@ THEMES: dict[str, dict[str, Any]] = {
         "swatches": ["#3b0764", "#7e22ce", "#db2777", "#d97706"],
         "palette": {
             "term_bg": "#150f26",
-            "term_header": "#201738",
+            "term_header": "#1d1533",
             "card_bg": "#fcf8ff",
             "tile_bg": "#ffffff",
-            "border": "#7c45b8",
-            "card_border": "#d6b4fc",
-            "divider": "#e8d5fc",
+            "border": "#7e22ce",
+            "border_op": "0.40",
+            "card_border": "#7e22ce",
+            "card_border_op": "0.22",
+            "divider": "#7e22ce",
+            "divider_op": "0.14",
             "fg": "#24113b",
-            "muted": "#665080",
+            "muted": "#6a5585",
             "term_fg": "#f3ebff",
             "term_muted": "#a99ac7",
             "term_primary": "#c084fc",
             "term_secondary": "#f472b6",
-            "term_divider": "#312352",
+            "term_divider": "#94a3b8",
             "primary": "#7e22ce",
             "secondary": "#db2777",
             "tertiary": "#b45309",
-            "pill_bg": "#efe2ff",
+            "pill_bg": "#f3e8ff",
             "lang_colors": ["#7e22ce", "#db2777", "#d97706", "#64748b"],
             "grid": ["#f1e8fa", "#e9d5ff", "#c084fc", "#9333ea", "#db2777"],
             "snake_body": "#a855f7",
@@ -137,6 +146,9 @@ LEVEL_MAP = {
     "FOURTH_QUARTILE": 4,
 }
 
+GRID_COLS = 16
+GRID_ROWS = 7
+
 
 def get_hkt_now() -> dt.datetime:
     hkt = dt.timezone(dt.timedelta(hours=8))
@@ -158,9 +170,9 @@ def fetch_github_stats(username: str, token: str) -> dict[str, Any]:
         [1, 2, 3, 2, 1, 0, 1],
         [0, 1, 4, 3, 2, 1, 0],
         [2, 3, 2, 1, 0, 1, 2],
-    ] * 6
+    ] * 4
     fallback = {
-        "contributions": 625,
+        "contributions": 628,
         "public_repos": 16,
         "prs": 29,
         "years": max(1, get_hkt_now().year - 2020),
@@ -170,7 +182,7 @@ def fetch_github_stats(username: str, token: str) -> dict[str, Any]:
             ("C++", 8.8),
             ("Other", 12.8),
         ],
-        "weeks": fallback_grid[-22:],
+        "weeks": fallback_grid[-GRID_COLS:],
     }
 
     if not token:
@@ -262,13 +274,13 @@ def fetch_github_stats(username: str, token: str) -> dict[str, Any]:
 
         raw_weeks = cal.get("weeks", [])
         weeks: list[list[int]] = []
-        for wk in raw_weeks[-22:]:
+        for wk in raw_weeks[-GRID_COLS:]:
             days = [LEVEL_MAP.get(d["contributionLevel"], 0) for d in wk.get("contributionDays", [])]
-            while len(days) < 7:
+            while len(days) < GRID_ROWS:
                 days.append(0)
-            weeks.append(days[:7])
-        while len(weeks) < 22:
-            weeks.insert(0, [0] * 7)
+            weeks.append(days[:GRID_ROWS])
+        while len(weeks) < GRID_COLS:
+            weeks.insert(0, [0] * GRID_ROWS)
 
         return {
             "contributions": contributions,
@@ -297,7 +309,7 @@ def render_bento_top_svg(
     stats: dict[str, Any],
     now_hkt: dt.datetime,
 ) -> str:
-    """Render Row 1: Two separate rounded Bento cards (Neofetch Terminal + Profile Card)."""
+    """Render Row 1: Two glassy hairline Bento cards (Neofetch Terminal + airy Profile Card)."""
     p = theme["palette"]
     swatches = theme["swatches"]
     langs = stats["languages"]
@@ -310,10 +322,10 @@ def render_bento_top_svg(
     t_sec = p.get("term_secondary", p["secondary"])
     t_div = p.get("term_divider", p["divider"])
 
-    # Language bar in right Profile card (x=628..972, width=344)
-    bar_x = 628
-    bar_y = 204
-    bar_w = 344
+    # Sleek language bar in airy right Profile card (x=630..970, width=340)
+    bar_x = 630
+    bar_y = 178
+    bar_w = 340
     bar_h = 9
     seg_svg = []
     cur_x = float(bar_x)
@@ -328,38 +340,26 @@ def render_bento_top_svg(
         )
         cur_x += seg_w
 
-    legend_svg = []
-    for idx, (lname, pct) in enumerate(langs[:4]):
-        col = idx % 2
-        row = idx // 2
-        lx = 628 + col * 176
-        ly = 230 + row * 19
-        color = lang_colors[idx % len(lang_colors)]
-        legend_svg.append(
-            f'<circle cx="{lx + 4}" cy="{ly - 4}" r="3.6" fill="{color}"/>'
-            f'<text x="{lx + 14}" y="{ly}" class="mono muted" font-size="11.5">{html.escape(lname)}</text>'
-            f'<text x="{lx + 162}" y="{ly}" text-anchor="end" class="mono fg" font-size="11.5">{pct:.1f}%</text>'
-        )
-
     swatch_svg = []
     for idx, col_hex in enumerate(swatches):
         sx = 26 + idx * 24
         swatch_svg.append(
-            f'<rect x="{sx}" y="246" width="18" height="10" rx="2.5" fill="{col_hex}" stroke="{t_div}" stroke-width="0.6"/>'
+            f'<rect x="{sx}" y="236" width="18" height="10" rx="2.5" fill="{col_hex}" stroke="{t_div}" stroke-opacity="0.25" stroke-width="0.6"/>'
         )
 
-    top_langs_str = " / ".join(
-        {"TypeScript": "TS", "JavaScript": "JS"}.get(k, k) for k, _ in langs[:3]
+    short_map = {"TypeScript": "TS", "JavaScript": "JS"}
+    top_langs_summary = " · ".join(
+        f"{short_map.get(k, k)} {pct:.0f}%" for k, pct in langs[:3]
     )
 
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="512" viewBox="0 0 1000 320" role="img" aria-label="Xiangju Zhu Bento Terminal &amp; Profile">
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="488" viewBox="0 0 1000 305" role="img" aria-label="Xiangju Zhu Bento Terminal &amp; Profile">
   <defs>
     <clipPath id="langBarClip">
       <rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="{bar_h}" rx="4.5"/>
     </clipPath>
     <linearGradient id="termLine" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="{t_pri}" stop-opacity="0.9"/>
-      <stop offset="70%" stop-color="{t_sec}" stop-opacity="0.65"/>
+      <stop offset="0%" stop-color="{t_pri}" stop-opacity="0.85"/>
+      <stop offset="68%" stop-color="{t_sec}" stop-opacity="0.55"/>
       <stop offset="100%" stop-color="{t_sec}" stop-opacity="0"/>
     </linearGradient>
     <style>
@@ -382,138 +382,123 @@ def render_bento_top_svg(
   </defs>
 
   <!-- ==================== LEFT BENTO CARD: NEOFETCH TERMINAL (x=1..585) ==================== -->
-  <rect x="1" y="1" width="584" height="318" rx="14" fill="{p["term_bg"]}" stroke="{p["border"]}" stroke-width="1.5"/>
-  <path d="M15 1.75 H571 A13.25 13.25 0 0 1 584.25 15 V38 H1.75 V15 A13.25 13.25 0 0 1 15 1.75 Z" fill="{p["term_header"]}"/>
-  <line x1="1" y1="38" x2="585" y2="38" stroke="{t_div}" stroke-width="1"/>
+  <rect x="1" y="1" width="584" height="303" rx="13" fill="{p["term_bg"]}" stroke="{p["border"]}" stroke-opacity="{p["border_op"]}" stroke-width="1"/>
+  <path d="M14 1.5 H572 A12.5 12.5 0 0 1 584.5 14 V37 H1.5 V14 A12.5 12.5 0 0 1 14 1.5 Z" fill="{p["term_header"]}"/>
+  <line x1="1" y1="37" x2="585" y2="37" stroke="{t_div}" stroke-opacity="0.14" stroke-width="1"/>
 
-  <circle cx="23" cy="20" r="5.5" fill="#fb7185"/>
-  <circle cx="41" cy="20" r="5.5" fill="#fbbf24"/>
-  <circle cx="59" cy="20" r="5.5" fill="#34d399"/>
-  <text x="78" y="24" class="mono tpri" font-size="12.5" font-weight="600">zxj0302@hku-cs:~</text>
-  <text x="564" y="24" text-anchor="end" class="mono tsec" font-size="11" font-weight="600">AUTO-SYNC · SVG</text>
+  <circle cx="23" cy="19.5" r="5" fill="#fb7185"/>
+  <circle cx="40" cy="19.5" r="5" fill="#fbbf24"/>
+  <circle cx="57" cy="19.5" r="5" fill="#34d399"/>
+  <text x="76" y="23.5" class="mono tpri" font-size="12" font-weight="600">zxj0302@hku-cs:~</text>
+  <text x="564" y="23.5" text-anchor="end" class="mono tsec" font-size="11" font-weight="600">AUTO-SYNC · SVG</text>
 
-  <text x="26" y="66" class="mono" font-size="12.5">
+  <text x="26" y="64" class="mono" font-size="12">
     <tspan class="tsec" font-weight="700">&#10095;</tspan>
     <tspan class="tpri" font-weight="600"> neofetch</tspan>
     <tspan class="tmuted"> --user zxj0302</tspan>
   </text>
 
-  <text x="26" y="91" class="sans tfg" font-size="14" font-weight="700">Xiangju Zhu</text>
-  <text x="122" y="91" class="mono tmuted" font-size="12">// HKU Department of Computer Science</text>
-  <rect x="26" y="100" width="536" height="1.5" fill="url(#termLine)"/>
+  <text x="26" y="88" class="sans tfg" font-size="13.5" font-weight="700">Xiangju Zhu</text>
+  <text x="120" y="88" class="mono tmuted" font-size="11.5">// HKU Department of Computer Science</text>
+  <rect x="26" y="96" width="536" height="1" fill="url(#termLine)"/>
 
-  <text x="26" y="125" class="mono tpri" font-size="12" font-weight="600">宗门 · Advisor</text>
-  <text x="136" y="125" class="mono tpri" font-size="12" font-weight="600">:</text>
-  <text x="150" y="125" class="mono tfg" font-size="12">Prof. Reynold Cheng (CS, HKU)</text>
+  <text x="26" y="121" class="mono tpri" font-size="12" font-weight="600">宗门 · Advisor</text>
+  <text x="136" y="121" class="mono tpri" font-size="12" font-weight="600">:</text>
+  <text x="150" y="121" class="mono tfg" font-size="12">Prof. Reynold Cheng (CS, HKU)</text>
 
-  <text x="26" y="149" class="mono tpri" font-size="12" font-weight="600">历练 · Lab</text>
-  <text x="136" y="149" class="mono tpri" font-size="12" font-weight="600">:</text>
-  <text x="150" y="149" class="mono tfg" font-size="12">AI Framework and Data Lab (Prof. Gao Cong)</text>
+  <text x="26" y="144" class="mono tpri" font-size="12" font-weight="600">历练 · Lab</text>
+  <text x="136" y="144" class="mono tpri" font-size="12" font-weight="600">:</text>
+  <text x="150" y="144" class="mono tfg" font-size="12">AI Framework and Data Lab (Prof. Gao Cong)</text>
 
-  <text x="26" y="173" class="mono tpri" font-size="12" font-weight="600">主修 · Quest</text>
-  <text x="136" y="173" class="mono tpri" font-size="12" font-weight="600">:</text>
-  <text x="150" y="173" class="mono tfg" font-size="12">Dense &amp; Signed Subgraphs · Echo Chambers</text>
+  <text x="26" y="167" class="mono tpri" font-size="12" font-weight="600">主修 · Quest</text>
+  <text x="136" y="167" class="mono tpri" font-size="12" font-weight="600">:</text>
+  <text x="150" y="167" class="mono tfg" font-size="12">Dense &amp; Signed Subgraphs · Echo Chambers</text>
 
-  <text x="26" y="197" class="mono tpri" font-size="12" font-weight="600">造物 · Craft</text>
-  <text x="136" y="197" class="mono tpri" font-size="12" font-weight="600">:</text>
-  <text x="150" y="197" class="mono tfg" font-size="12">Agent Memory Compilers · Multi-Agent Swarm</text>
+  <text x="26" y="190" class="mono tpri" font-size="12" font-weight="600">造物 · Craft</text>
+  <text x="136" y="190" class="mono tpri" font-size="12" font-weight="600">:</text>
+  <text x="150" y="190" class="mono tfg" font-size="12">Agent Memory Compilers · Multi-Agent Swarm</text>
 
-  <text x="26" y="221" class="mono tpri" font-size="12" font-weight="600">战绩 · Stats</text>
-  <text x="136" y="221" class="mono tpri" font-size="12" font-weight="600">:</text>
-  <text x="150" y="221" class="mono tfg" font-size="12">{stats["contributions"]:,} commits/yr · {stats["public_repos"]} repos · {stats["prs"]} PRs</text>
+  <text x="26" y="213" class="mono tpri" font-size="12" font-weight="600">履历 · Path</text>
+  <text x="136" y="213" class="mono tpri" font-size="12" font-weight="600">:</text>
+  <text x="150" y="213" class="mono tfg" font-size="12">B.Eng. @ Tianjin Univ → Ph.D. @ HKU</text>
 
   {"".join(swatch_svg)}
-  <text x="132" y="255" class="mono tmuted" font-size="11.5">Hong Kong SAR · UTC+8</text>
+  <text x="132" y="245" class="mono tmuted" font-size="11.5">Hong Kong SAR · UTC+8</text>
 
-  <text x="26" y="293" class="mono" font-size="12">
+  <text x="26" y="279" class="mono" font-size="12">
     <tspan class="tsec" font-weight="700">&#10095;</tspan>
     <tspan class="tmuted"> ls ~/projects/ </tspan>
     <tspan class="tpri">agent-memory-audit/ Ludus/ dropguard/ PADS/</tspan>
   </text>
-  <rect x="466" y="281" width="7.5" height="14" rx="1.5" fill="{t_pri}" class="cursor"/>
+  <rect x="466" y="267" width="7.5" height="14" rx="1.5" fill="{t_pri}" class="cursor"/>
 
-  <!-- ==================== RIGHT BENTO CARD: 修行档案 · PROFILE (x=603..999) ==================== -->
-  <rect x="603" y="1" width="396" height="318" rx="14" fill="{p["card_bg"]}" stroke="{p["card_border"]}" stroke-width="1.5"/>
+  <!-- ==================== RIGHT BENTO CARD: AIRY 修行档案 · PROFILE (x=603..999) ==================== -->
+  <rect x="603" y="1" width="396" height="303" rx="13" fill="{p["card_bg"]}" stroke="{p["card_border"]}" stroke-opacity="{p["card_border_op"]}" stroke-width="1"/>
 
-  <text x="628" y="34" class="sans pri" font-size="13" font-weight="700">&#10022; 修行档案 · PROFILE</text>
-  <rect x="898" y="18" width="74" height="22" rx="11" fill="{p["pill_bg"]}" stroke="{p["card_border"]}" stroke-width="0.9"/>
+  <text x="630" y="34" class="sans pri" font-size="12.5" font-weight="700">&#10022; 修行档案 · PROFILE</text>
+  <rect x="900" y="18" width="70" height="22" rx="11" fill="{p["pill_bg"]}" stroke="{p["card_border"]}" stroke-opacity="0.28" stroke-width="1"/>
   <text x="935" y="33" text-anchor="middle" class="mono sec" font-size="11" font-weight="700">{rank}</text>
 
-  <!-- 2 Big Stat Boxes -->
-  <rect x="628" y="54" width="166" height="66" rx="10" fill="{p["tile_bg"]}" stroke="{p["divider"]}" stroke-width="1"/>
-  <text x="642" y="75" class="sans muted" font-size="11.5">年度贡献 · 1Y</text>
-  <text x="642" y="106" class="mono fg" font-size="23" font-weight="700">{stats["contributions"]:,}</text>
+  <!-- 2 Generous Airy Stat Boxes (Matches Picker Proportions) -->
+  <rect x="630" y="56" width="164" height="76" rx="10" fill="{p["tile_bg"]}" stroke="{p["divider"]}" stroke-opacity="{p["divider_op"]}" stroke-width="1"/>
+  <text x="646" y="79" class="sans muted" font-size="11.5">年度贡献</text>
+  <text x="646" y="114" class="mono fg" font-size="25" font-weight="700">{stats["contributions"]:,}</text>
 
-  <rect x="806" y="54" width="166" height="66" rx="10" fill="{p["tile_bg"]}" stroke="{p["divider"]}" stroke-width="1"/>
-  <text x="820" y="75" class="sans muted" font-size="11.5">公开项目 · Repos</text>
-  <text x="820" y="106" class="mono fg" font-size="23" font-weight="700">{stats["public_repos"]}</text>
+  <rect x="806" y="56" width="164" height="76" rx="10" fill="{p["tile_bg"]}" stroke="{p["divider"]}" stroke-opacity="{p["divider_op"]}" stroke-width="1"/>
+  <text x="822" y="79" class="sans muted" font-size="11.5">公开项目</text>
+  <text x="822" y="114" class="mono fg" font-size="25" font-weight="700">{stats["public_repos"]}</text>
 
-  <!-- Second Mini Stat Strip -->
-  <rect x="628" y="130" width="166" height="44" rx="9" fill="{p["tile_bg"]}" stroke="{p["divider"]}" stroke-width="1"/>
-  <text x="642" y="157" class="sans muted" font-size="11.5">PRs (1Y)</text>
-  <text x="780" y="158" text-anchor="end" class="mono fg" font-size="15" font-weight="700">{stats["prs"]}</text>
-
-  <rect x="806" y="130" width="166" height="44" rx="9" fill="{p["tile_bg"]}" stroke="{p["divider"]}" stroke-width="1"/>
-  <text x="820" y="157" class="sans muted" font-size="11.5">Tenure</text>
-  <text x="958" y="158" text-anchor="end" class="mono pri" font-size="15" font-weight="700">{stats["years"]}+ yrs</text>
-
-  <!-- Language Progress Bar -->
-  <text x="628" y="196" class="sans muted" font-size="11.5">主力法诀 · Languages</text>
-  <text x="972" y="196" text-anchor="end" class="mono pri" font-size="11.5" font-weight="600">{html.escape(top_langs_str)}</text>
-  <rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="{bar_h}" rx="4.5" fill="{p["divider"]}"/>
+  <!-- Clean Single-Line Language Bar (Airy Negative Space Like Picker) -->
+  <text x="630" y="166" class="sans muted" font-size="11.5">主力法诀 · Languages</text>
+  <text x="970" y="166" text-anchor="end" class="mono pri" font-size="11" font-weight="600">{html.escape(top_langs_summary)}</text>
+  <rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="{bar_h}" rx="4.5" fill="{p["divider"]}" fill-opacity="0.22"/>
   <g clip-path="url(#langBarClip)">
     {"".join(seg_svg)}
   </g>
-  {"".join(legend_svg)}
 
-  <!-- Bottom Divider & Clean Status Tags -->
-  <line x1="628" y1="268" x2="972" y2="268" stroke="{p["divider"]}" stroke-width="1"/>
-  <rect x="628" y="279" width="128" height="25" rx="7" fill="{p["tile_bg"]}" stroke="{p["divider"]}" stroke-width="1"/>
-  <text x="692" y="296" text-anchor="middle" class="mono fg" font-size="11">xiangjuzhu.com</text>
+  <!-- Subtle Bottom Divider & Clean Meta Pills -->
+  <line x1="630" y1="246" x2="970" y2="246" stroke="{p["divider"]}" stroke-opacity="{p["divider_op"]}" stroke-width="1"/>
 
-  <rect x="766" y="279" width="96" height="25" rx="7" fill="{p["tile_bg"]}" stroke="{p["divider"]}" stroke-width="1"/>
-  <text x="814" y="296" text-anchor="middle" class="mono fg" font-size="11">HKU · CS</text>
+  <rect x="630" y="260" width="124" height="27" rx="7" fill="{p["tile_bg"]}" stroke="{p["divider"]}" stroke-opacity="{p["divider_op"]}" stroke-width="1"/>
+  <text x="692" y="278" text-anchor="middle" class="mono fg" font-size="11">xiangjuzhu.com</text>
 
-  <rect x="872" y="279" width="100" height="25" rx="7" fill="{p["pill_bg"]}" stroke="{p["card_border"]}" stroke-width="1"/>
-  <text x="922" y="296" text-anchor="middle" class="mono pri" font-size="11" font-weight="600">✦ Active</text>
+  <rect x="764" y="260" width="98" height="27" rx="7" fill="{p["tile_bg"]}" stroke="{p["divider"]}" stroke-opacity="{p["divider_op"]}" stroke-width="1"/>
+  <text x="813" y="278" text-anchor="middle" class="mono fg" font-size="11">{stats["prs"]} PRs · 1Y</text>
+
+  <rect x="872" y="260" width="98" height="27" rx="7" fill="{p["pill_bg"]}" stroke="{p["card_border"]}" stroke-opacity="0.28" stroke-width="1"/>
+  <text x="921" y="278" text-anchor="middle" class="mono pri" font-size="11" font-weight="600">{stats["years"]}+ yrs</text>
 </svg>
 '''
 
 
-def build_snake_loop(weeks: list[list[int]], cols: int = 22, rows: int = 7) -> list[tuple[int, int]]:
-    """Build a smooth closed orthogonal path visiting active contribution cells."""
-    # Collect active cells prioritizing higher-level contributions, spread cleanly across columns
-    active = [
-        (c, r)
-        for c in range(cols)
-        for r in range(rows)
-        if weeks[c][r] > 0
-    ]
+def build_snake_loop(weeks: list[list[int]], cols: int = GRID_COLS, rows: int = GRID_ROWS) -> list[tuple[int, int]]:
+    """Build a brisk closed orthogonal path centered around active contribution columns."""
+    active_cols = [c for c in range(cols) if any(weeks[c][r] > 0 for r in range(rows))]
+    # Start near the leftmost active column (or col 2) so snake spends minimal time in empty void
+    start_c = max(0, min(active_cols) - 1) if active_cols else 1
 
-    # Pick waypoints: sweep left->right across active cells (or scenic mid-band if sparse)
-    waypoints: list[tuple[int, int]] = [(0, 2)]
-    if active:
-        # Sort by column then alternating row direction (boustrophedon) for smooth gliding
-        by_col: dict[int, list[int]] = {}
-        for c, r in active:
-            by_col.setdefault(c, []).append(r)
+    waypoints: list[tuple[int, int]] = [(start_c, 2)]
+    by_col: dict[int, list[int]] = {}
+    for c in range(cols):
+        for r in range(rows):
+            if weeks[c][r] > 0:
+                by_col.setdefault(c, []).append(r)
+
+    if by_col:
         flip = False
         for c in sorted(by_col.keys()):
             rs = sorted(by_col[c], reverse=flip)
-            # Take up to 2 points per column to keep loop brisk & snappy (~75-95 steps)
             chosen = rs if len(rs) <= 2 else [rs[0], rs[-1]]
             for r in chosen:
                 waypoints.append((c, r))
             flip = not flip
+        last_c = max(by_col.keys())
+        waypoints.append((last_c, 0))
+        waypoints.append((start_c, 0))
+        waypoints.append((start_c, 2))
     else:
-        waypoints.extend([(5, 2), (10, 4), (16, 1), (20, 4), (12, 5), (4, 4)])
+        waypoints.extend([(5, 2), (10, 4), (14, 1), (14, 5), (4, 5), (start_c, 2)])
 
-    # Add return waypoints along bottom/top edge so the loop closes smoothly without jumping
-    waypoints.append((cols - 1, 0))
-    waypoints.append((0, 0))
-    waypoints.append((0, 2))
-
-    # Connect consecutive waypoints via orthogonal 1-cell steps
     path: list[tuple[int, int]] = [waypoints[0]]
     for tc, tr in waypoints[1:]:
         cc, cr = path[-1]
@@ -524,7 +509,6 @@ def build_snake_loop(weeks: list[list[int]], cols: int = 22, rows: int = 7) -> l
             cr += 1 if tr > cr else -1
             path.append((cc, cr))
 
-    # Drop duplicate closing endpoint so path[0] is adjacent to path[-1]
     if len(path) > 1 and path[-1] == path[0]:
         path.pop()
     return path
@@ -535,13 +519,13 @@ def render_bento_bottom_svg(
     stats: dict[str, Any],
     now_hkt: dt.datetime,
 ) -> str:
-    """Render Row 2: Two separate rounded Bento cards (Tech Stack 4x2 + Animated Contribution Snake)."""
+    """Render Row 2: Two glassy hairline Bento cards (Official Devicons + 16-week Live Snake)."""
     p = theme["palette"]
     grid_palette = p["grid"]
     weeks = stats["weeks"]
     sync_stamp = now_hkt.strftime("%Y-%m-%d %H:%M HKT")
 
-    # Build Left Card: 4x2 Official Colored Devicon Tech Stack Tiles (card x=1..415, inner x=24..392)
+    # Left Card: 4x2 Official Colored Devicon Tech Stack Tiles
     icons_dir = ROOT / "assets" / "icons"
     tiles_svg = []
     for idx, (slug, label) in enumerate(BENTO_SKILLS):
@@ -552,33 +536,33 @@ def render_bento_bottom_svg(
         svg_bytes = (icons_dir / f"{slug}.svg").read_bytes()
         b64_uri = "data:image/svg+xml;base64," + base64.b64encode(svg_bytes).decode("ascii")
         tiles_svg.append(
-            f'<rect x="{tx}" y="{ty}" width="84" height="84" rx="11" fill="{p["tile_bg"]}" stroke="{p["divider"]}" stroke-width="1"/>'
+            f'<rect x="{tx}" y="{ty}" width="84" height="84" rx="11" fill="{p["tile_bg"]}" stroke="{p["divider"]}" stroke-opacity="{p["divider_op"]}" stroke-width="1"/>'
             f'<image href="{b64_uri}" x="{tx + 23}" y="{ty + 13}" width="38" height="38"/>'
             f'<text x="{tx + 42}" y="{ty + 71}" text-anchor="middle" class="sans muted" font-size="11">{html.escape(label)}</text>'
         )
 
-    # Build Right Card: Real 22x7 Contribution Grid + Live CSS-Animated Crawling & Eating Snake
-    gx0 = 462.0
+    # Right Card: Juicy 16x7 Contribution Grid (bigger, richer rounded tiles like Picker!)
+    # 16 cols spanning x=464..974 => 15 * 32.2 + 24 = 507px!
+    gx0 = 464.0
     gy0 = 56.0
-    pitch_x = 23.4
-    pitch_y = 22.5
-    cell = 16.5
+    pitch_x = 32.2
+    pitch_y = 22.8
+    cell_w = 24.0
+    cell_h = 17.5
 
-    path = build_snake_loop(weeks, 22, 7)
+    path = build_snake_loop(weeks, GRID_COLS, GRID_ROWS)
     n_steps = max(1, len(path))
-    duration_s = max(12.0, round(n_steps * 0.16, 1))
+    duration_s = max(10.0, round(n_steps * 0.17, 1))
 
-    # First step at which the snake head eats each visited cell
     eaten_at: dict[tuple[int, int], int] = {}
     for step_idx, coord in enumerate(path):
         if coord not in eaten_at:
             eaten_at[coord] = step_idx
 
-    # Cell rects + CSS eat animations for active cells on the snake path
     eat_css_rules: list[str] = []
     cells_svg: list[str] = []
-    for c in range(22):
-        for r in range(7):
+    for c in range(GRID_COLS):
+        for r in range(GRID_ROWS):
             x = gx0 + c * pitch_x
             y = gy0 + r * pitch_y
             lvl = weeks[c][r] if c < len(weeks) and r < len(weeks[c]) else 0
@@ -587,8 +571,8 @@ def render_bento_bottom_svg(
             if lvl > 0 and (c, r) in eaten_at:
                 step = eaten_at[(c, r)]
                 t_hit = (step / n_steps) * 100.0
-                t_before = max(0.0, t_hit - 0.6)
-                t_after = min(97.5, t_hit + 0.6)
+                t_before = max(0.0, t_hit - 0.7)
+                t_after = min(97.5, t_hit + 0.7)
                 cname = f"ce_{c}_{r}"
                 cls = f' class="{cname}"'
                 eat_css_rules.append(
@@ -599,15 +583,13 @@ def render_bento_bottom_svg(
                     f"100%{{fill:{fill};}}}}"
                 )
             cells_svg.append(
-                f'<rect x="{x:.1f}" y="{y:.1f}" width="{cell}" height="{cell}" rx="4.5" fill="{fill}"{cls}/>'
+                f'<rect x="{x:.1f}" y="{y:.1f}" width="{cell_w}" height="{cell_h}" rx="5" fill="{fill}"{cls}/>'
             )
 
-    # Build 7-segment gliding snake (s0 = head with eyes, s1..s6 = tapering glowing tail)
     snake_len = 7
     snake_css_rules: list[str] = []
     snake_svg: list[str] = []
 
-    # Shared path keyframes using CSS animation-delay per segment so CSS stays super compact!
     kf_frames = []
     for i, (c, r) in enumerate(path):
         pct = (i / n_steps) * 100.0
@@ -619,7 +601,6 @@ def render_bento_bottom_svg(
     snake_css_rules.append(f"@keyframes snakeMove{{{''.join(kf_frames)}}}")
 
     step_time = duration_s / n_steps
-    # Draw tail first so head always renders on top
     for seg in range(snake_len - 1, -1, -1):
         delay = -(duration_s - seg * step_time)
         init_c, init_r = path[(-seg) % n_steps]
@@ -631,19 +612,21 @@ def render_bento_bottom_svg(
         if seg == 0:
             snake_svg.append(
                 f'<g class="s0" transform="translate({init_x:.1f},{init_y:.1f})">'
-                f'<rect x="0" y="0" width="{cell}" height="{cell}" rx="5" fill="{p["snake_head"]}"/>'
-                f'<circle cx="11.5" cy="5.5" r="1.8" fill="#ffffff"/>'
-                f'<circle cx="11.5" cy="11.0" r="1.8" fill="#ffffff"/>'
+                f'<rect x="0" y="0" width="{cell_w}" height="{cell_h}" rx="5.5" fill="{p["snake_head"]}"/>'
+                f'<circle cx="17.5" cy="5.8" r="1.9" fill="#ffffff"/>'
+                f'<circle cx="17.5" cy="11.7" r="1.9" fill="#ffffff"/>'
                 f'</g>'
             )
         else:
-            inset = min(2.4, seg * 0.36)
-            size = cell - inset * 2
+            inset_x = min(3.0, seg * 0.44)
+            inset_y = min(2.2, seg * 0.34)
+            sw = cell_w - inset_x * 2
+            sh = cell_h - inset_y * 2
             opacity = max(0.38, 0.96 - seg * 0.09)
             fill = p["snake_body"] if seg <= 3 else grid_palette[4]
             snake_svg.append(
                 f'<g class="s{seg}" transform="translate({init_x:.1f},{init_y:.1f})">'
-                f'<rect x="{inset:.2f}" y="{inset:.2f}" width="{size:.2f}" height="{size:.2f}" rx="4.2" fill="{fill}" opacity="{opacity:.2f}"/>'
+                f'<rect x="{inset_x:.2f}" y="{inset_y:.2f}" width="{sw:.2f}" height="{sh:.2f}" rx="4.5" fill="{fill}" opacity="{opacity:.2f}"/>'
                 f'</g>'
             )
 
@@ -662,27 +645,27 @@ def render_bento_bottom_svg(
   </defs>
 
   <!-- ==================== LEFT BENTO CARD: 法器阁 · TECH STACK (x=1..415) ==================== -->
-  <rect x="1" y="1" width="414" height="258" rx="14" fill="{p["card_bg"]}" stroke="{p["card_border"]}" stroke-width="1.5"/>
-  <text x="24" y="34" class="sans pri" font-size="13" font-weight="700">&#9876; 法器阁 · TECH STACK</text>
+  <rect x="1" y="1" width="414" height="258" rx="13" fill="{p["card_bg"]}" stroke="{p["card_border"]}" stroke-opacity="{p["card_border_op"]}" stroke-width="1"/>
+  <text x="24" y="34" class="sans pri" font-size="12.5" font-weight="700">&#9876; 法器阁 · TECH STACK</text>
   {"".join(tiles_svg)}
 
   <!-- ==================== RIGHT BENTO CARD: 灵蛇逐星 · CONTRIBUTION SNAKE (x=433..999) ==================== -->
-  <rect x="433" y="1" width="566" height="258" rx="14" fill="{p["card_bg"]}" stroke="{p["card_border"]}" stroke-width="1.5"/>
-  <text x="462" y="34" class="sans sec" font-size="13" font-weight="700">&#10022; 灵蛇逐星 · CONTRIBUTION SNAKE</text>
-  <text x="974" y="34" text-anchor="end" class="mono muted" font-size="11">Live · Last 22 Weeks</text>
+  <rect x="433" y="1" width="566" height="258" rx="13" fill="{p["card_bg"]}" stroke="{p["card_border"]}" stroke-opacity="{p["card_border_op"]}" stroke-width="1"/>
+  <text x="464" y="34" class="sans sec" font-size="12.5" font-weight="700">&#10022; 灵蛇逐星 · CONTRIBUTION SNAKE</text>
+  <text x="971" y="34" text-anchor="end" class="mono muted" font-size="11">Live · Last {GRID_COLS} Weeks</text>
 
   {"".join(cells_svg)}
   {"".join(snake_svg)}
 
   <!-- Minimal Intensity Legend (Less -> More) -->
-  <text x="462" y="238" class="mono muted" font-size="11">Less</text>
-  <rect x="496" y="228" width="11" height="11" rx="2.5" fill="{grid_palette[0]}"/>
-  <rect x="511" y="228" width="11" height="11" rx="2.5" fill="{grid_palette[1]}"/>
-  <rect x="526" y="228" width="11" height="11" rx="2.5" fill="{grid_palette[2]}"/>
-  <rect x="541" y="228" width="11" height="11" rx="2.5" fill="{grid_palette[3]}"/>
-  <rect x="556" y="228" width="11" height="11" rx="2.5" fill="{grid_palette[4]}"/>
-  <text x="574" y="238" class="mono muted" font-size="11">More</text>
-  <text x="974" y="238" text-anchor="end" class="mono pri" font-size="11">Synced {sync_stamp}</text>
+  <text x="464" y="238" class="mono muted" font-size="11">Less</text>
+  <rect x="498" y="228" width="11" height="11" rx="2.5" fill="{grid_palette[0]}"/>
+  <rect x="513" y="228" width="11" height="11" rx="2.5" fill="{grid_palette[1]}"/>
+  <rect x="528" y="228" width="11" height="11" rx="2.5" fill="{grid_palette[2]}"/>
+  <rect x="543" y="228" width="11" height="11" rx="2.5" fill="{grid_palette[3]}"/>
+  <rect x="558" y="228" width="11" height="11" rx="2.5" fill="{grid_palette[4]}"/>
+  <text x="576" y="238" class="mono muted" font-size="11">More</text>
+  <text x="971" y="238" text-anchor="end" class="mono pri" font-size="11">Synced {sync_stamp}</text>
 </svg>
 '''
 
@@ -803,7 +786,7 @@ def main() -> None:
     (ROOT / "README.md").write_text(render_readme(dark_theme, light_theme, cache_ver), encoding="utf-8")
 
     print(
-        f"Updated 4-card Bento profile for {USERNAME}: dark={dark_theme['id']}, light={light_theme['id']} "
+        f"Updated glassy 4-card Bento profile for {USERNAME}: dark={dark_theme['id']}, light={light_theme['id']} "
         f"({now_hkt.strftime('%Y-%m-%d %H:%M HKT')}), "
         f"contributions={stats['contributions']}, repos={stats['public_repos']}"
     )
