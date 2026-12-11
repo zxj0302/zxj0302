@@ -2,11 +2,13 @@
 """
 Auto-updates zxj0302's 4-card Guofeng Bento GitHub Profile README & SVGs.
 
-Adaptive Pairing:
-  - GitHub Dark Mode  -> Midnight Gold & Crimson (assets/banners/banner-xuanye.jpg)
-  - GitHub Light Mode -> Rotates by HKT (UTC+8):
-      * 06:00 - 17:59 : Daylight Celestial Jade  (assets/banners/banner-qionghua.jpg)
-      * 18:00 - 05:59 : Twilight Orchid & Peach  (assets/banners/banner-zilan.jpg)
+Daily Rotation Schedule by Beijing / Hong Kong Time (UTC+8):
+  - 06:00 - 17:59 : qionghua (Daylight · Celestial Jade & Moonlight)
+  - 18:00 - 21:59 : zilan    (Twilight · Orchid Purple & Peach Blossom)
+  - 22:00 - 05:59 : xuanye   (Midnight · Obsidian Indigo, Gold & Crimson)
+
+Every theme ships full dark-mode (primary, matching GitHub Dark) and light-mode
+fallback SVGs so the active theme rotates smoothly throughout the day.
 """
 
 from __future__ import annotations
@@ -24,47 +26,42 @@ from typing import Any
 ROOT = Path(__file__).resolve().parent.parent
 USERNAME = os.environ.get("GH_USERNAME", "zxj0302")
 GITHUB_TOKEN = os.environ.get("GITHUB_TOKEN", "")
-LIGHT_THEME_OVERRIDE = os.environ.get("LIGHT_THEME_OVERRIDE", "").strip().lower()
+THEME_OVERRIDE = os.environ.get("THEME_OVERRIDE", "").strip().lower()
 
 THEMES: dict[str, dict[str, Any]] = {
-    "xuanye": {
-        "id": "xuanye",
-        "badge_hex": "B45309",
-        "swatches": ["#0f172a", "#eab308", "#dc2626", "#fef3c7"],
-        "palette": {
-            "term_bg": "#0b0f1a",
-            "term_header": "#101524",
-            "card_bg": "#121622",
-            "tile_bg": "#0d111b",
-            "border": "#eab308",
-            "border_op": "0.34",
-            "card_border": "#eab308",
-            "card_border_op": "0.24",
-            "divider": "#94a3b8",
-            "divider_op": "0.18",
-            "fg": "#f1f5f9",
-            "muted": "#8b949e",
-            "primary": "#eab308",
-            "secondary": "#f87171",
-            "tertiary": "#fde68a",
-            "pill_bg": "#251c12",
-            "lang_colors": ["#eab308", "#f87171", "#fb923c", "#94a3b8"],
-            "grid": ["#19202e", "#451a03", "#9a3412", "#d97706", "#facc15"],
-            "snake_body": "#f59e0b",
-            "snake_head": "#ef4444",
-        },
-    },
     "qionghua": {
         "id": "qionghua",
         "badge_hex": "0F766E",
-        "swatches": ["#134e4a", "#0f766e", "#0284c7", "#99f6e4"],
-        "palette": {
+        "swatches": ["#134e4a", "#2dd4bf", "#7dd3fc", "#fef08a"],
+        "dark": {
+            "term_bg": "#09151a",
+            "term_header": "#0d1f26",
+            "card_bg": "#0f1c22",
+            "tile_bg": "#0a1419",
+            "border": "#2dd4bf",
+            "border_op": "0.34",
+            "card_border": "#2dd4bf",
+            "card_border_op": "0.24",
+            "divider": "#94a3b8",
+            "divider_op": "0.18",
+            "fg": "#ecfeff",
+            "muted": "#8eb2b8",
+            "primary": "#2dd4bf",
+            "secondary": "#7dd3fc",
+            "gold": "#fef08a",
+            "pill_bg": "#112b30",
+            "lang_colors": ["#2dd4bf", "#38bdf8", "#a7f3d0", "#94a3b8"],
+            "grid": ["#162229", "#134e4a", "#0f766e", "#14b8a6", "#5eead4"],
+            "snake_body": "#2dd4bf",
+            "snake_head": "#38bdf8",
+        },
+        "light": {
             "term_bg": "#0b1a20",
             "term_header": "#10232b",
             "card_bg": "#f5fdfc",
             "tile_bg": "#ffffff",
             "border": "#0f766e",
-            "border_op": "0.42",
+            "border_op": "0.40",
             "card_border": "#0f766e",
             "card_border_op": "0.22",
             "divider": "#0f766e",
@@ -75,11 +72,10 @@ THEMES: dict[str, dict[str, Any]] = {
             "term_muted": "#8eb2b8",
             "term_primary": "#2dd4bf",
             "term_secondary": "#7dd3fc",
-            "term_gold": "#fef08a",
             "term_divider": "#94a3b8",
             "primary": "#0f766e",
             "secondary": "#0284c7",
-            "tertiary": "#115e59",
+            "gold": "#fef08a",
             "pill_bg": "#dff6f2",
             "lang_colors": ["#0f766e", "#0284c7", "#14b8a6", "#64748b"],
             "grid": ["#e6f2f0", "#99f6e4", "#2dd4bf", "#0d9488", "#0f766e"],
@@ -90,8 +86,30 @@ THEMES: dict[str, dict[str, Any]] = {
     "zilan": {
         "id": "zilan",
         "badge_hex": "7E22CE",
-        "swatches": ["#3b0764", "#7e22ce", "#db2777", "#d97706"],
-        "palette": {
+        "swatches": ["#2e1065", "#c084fc", "#f472b6", "#fde68a"],
+        "dark": {
+            "term_bg": "#110d1f",
+            "term_header": "#19132d",
+            "card_bg": "#171326",
+            "tile_bg": "#110d1e",
+            "border": "#c084fc",
+            "border_op": "0.34",
+            "card_border": "#c084fc",
+            "card_border_op": "0.24",
+            "divider": "#a78bfa",
+            "divider_op": "0.18",
+            "fg": "#f5f0ff",
+            "muted": "#a799c4",
+            "primary": "#c084fc",
+            "secondary": "#f472b6",
+            "gold": "#fde68a",
+            "pill_bg": "#271c42",
+            "lang_colors": ["#c084fc", "#f472b6", "#fbbf24", "#94a3b8"],
+            "grid": ["#1d1830", "#3b0764", "#6b21a8", "#a855f7", "#f472b6"],
+            "snake_body": "#c084fc",
+            "snake_head": "#fbbf24",
+        },
+        "light": {
             "term_bg": "#150f26",
             "term_header": "#1d1533",
             "card_bg": "#fcf8ff",
@@ -108,16 +126,69 @@ THEMES: dict[str, dict[str, Any]] = {
             "term_muted": "#a99ac7",
             "term_primary": "#c084fc",
             "term_secondary": "#f472b6",
-            "term_gold": "#fde68a",
             "term_divider": "#94a3b8",
             "primary": "#7e22ce",
             "secondary": "#db2777",
-            "tertiary": "#b45309",
+            "gold": "#fde68a",
             "pill_bg": "#f3e8ff",
             "lang_colors": ["#7e22ce", "#db2777", "#d97706", "#64748b"],
             "grid": ["#f1e8fa", "#e9d5ff", "#c084fc", "#9333ea", "#db2777"],
             "snake_body": "#a855f7",
             "snake_head": "#d97706",
+        },
+    },
+    "xuanye": {
+        "id": "xuanye",
+        "badge_hex": "B45309",
+        "swatches": ["#0f172a", "#eab308", "#dc2626", "#fef3c7"],
+        "dark": {
+            "term_bg": "#0b0f1a",
+            "term_header": "#101524",
+            "card_bg": "#121622",
+            "tile_bg": "#0d111b",
+            "border": "#eab308",
+            "border_op": "0.34",
+            "card_border": "#eab308",
+            "card_border_op": "0.24",
+            "divider": "#94a3b8",
+            "divider_op": "0.18",
+            "fg": "#f1f5f9",
+            "muted": "#8b949e",
+            "primary": "#eab308",
+            "secondary": "#f87171",
+            "gold": "#fde68a",
+            "pill_bg": "#251c12",
+            "lang_colors": ["#eab308", "#f87171", "#fb923c", "#94a3b8"],
+            "grid": ["#19202e", "#451a03", "#9a3412", "#d97706", "#facc15"],
+            "snake_body": "#f59e0b",
+            "snake_head": "#ef4444",
+        },
+        "light": {
+            "term_bg": "#0e1320",
+            "term_header": "#151c2e",
+            "card_bg": "#fffdf7",
+            "tile_bg": "#ffffff",
+            "border": "#b45309",
+            "border_op": "0.40",
+            "card_border": "#b45309",
+            "card_border_op": "0.22",
+            "divider": "#b45309",
+            "divider_op": "0.15",
+            "fg": "#1e1b18",
+            "muted": "#6b6257",
+            "term_fg": "#f5efe6",
+            "term_muted": "#9aa3b8",
+            "term_primary": "#eab308",
+            "term_secondary": "#f87171",
+            "term_divider": "#94a3b8",
+            "primary": "#b45309",
+            "secondary": "#be123c",
+            "gold": "#fde68a",
+            "pill_bg": "#fef3c7",
+            "lang_colors": ["#b45309", "#be123c", "#d97706", "#64748b"],
+            "grid": ["#f3efe6", "#fde68a", "#f59e0b", "#d97706", "#b91c1c"],
+            "snake_body": "#d97706",
+            "snake_head": "#991b1b",
         },
     },
 }
@@ -157,12 +228,15 @@ def get_hkt_now() -> dt.datetime:
     return dt.datetime.now(dt.timezone.utc).astimezone(hkt)
 
 
-def pick_light_theme(now_hkt: dt.datetime) -> dict[str, Any]:
-    if LIGHT_THEME_OVERRIDE in {"qionghua", "zilan"}:
-        return THEMES[LIGHT_THEME_OVERRIDE]
-    if 6 <= now_hkt.hour < 18:
+def pick_theme(now_hkt: dt.datetime) -> dict[str, Any]:
+    if THEME_OVERRIDE in THEMES:
+        return THEMES[THEME_OVERRIDE]
+    hour = now_hkt.hour
+    if 6 <= hour < 18:
         return THEMES["qionghua"]
-    return THEMES["zilan"]
+    if 18 <= hour < 22:
+        return THEMES["zilan"]
+    return THEMES["xuanye"]
 
 
 def fetch_github_stats(username: str, token: str) -> dict[str, Any]:
@@ -174,7 +248,7 @@ def fetch_github_stats(username: str, token: str) -> dict[str, Any]:
         [2, 3, 2, 1, 0, 1, 2],
     ] * 4
     fallback = {
-        "contributions": 628,
+        "contributions": 630,
         "public_repos": 16,
         "prs": 29,
         "years": max(1, get_hkt_now().year - 2020),
@@ -308,11 +382,12 @@ def compute_rank(contributions: int) -> str:
 
 def render_bento_top_svg(
     theme: dict[str, Any],
+    mode: str,
     stats: dict[str, Any],
     now_hkt: dt.datetime,
 ) -> str:
-    """Render Row 1: Two glassy hairline Bento cards (Neofetch Terminal + airy Profile Card)."""
-    p = theme["palette"]
+    """Render Row 1: Spacious 368px-tall Terminal + 4-stat Profile Bento cards."""
+    p = theme[mode]
     swatches = theme["swatches"]
     langs = stats["languages"]
     lang_colors = p["lang_colors"]
@@ -322,14 +397,14 @@ def render_bento_top_svg(
     t_muted = p.get("term_muted", p["muted"])
     t_pri = p.get("term_primary", p["primary"])
     t_sec = p.get("term_secondary", p["secondary"])
-    t_gold = p.get("term_gold", p["tertiary"])
+    t_gold = p["gold"]
     t_div = p.get("term_divider", p["divider"])
 
-    # Sleek language bar in airy right Profile card (x=630..970, width=340)
+    # Language bar in right Profile card (x=630..970, width=340)
     bar_x = 630
-    bar_y = 178
+    bar_y = 258
     bar_w = 340
-    bar_h = 9
+    bar_h = 10
     seg_svg = []
     cur_x = float(bar_x)
     total_pct = sum(pct for _, pct in langs) or 100.0
@@ -345,9 +420,9 @@ def render_bento_top_svg(
 
     swatch_svg = []
     for idx, col_hex in enumerate(swatches):
-        sx = 26 + idx * 24
+        sx = 28 + idx * 26
         swatch_svg.append(
-            f'<rect x="{sx}" y="236" width="18" height="10" rx="2.5" fill="{col_hex}" stroke="{t_div}" stroke-opacity="0.25" stroke-width="0.6"/>'
+            f'<rect x="{sx}" y="294" width="20" height="11" rx="2.5" fill="{col_hex}" stroke="{t_div}" stroke-opacity="0.25" stroke-width="0.6"/>'
         )
 
     short_map = {"TypeScript": "TS", "JavaScript": "JS"}
@@ -355,10 +430,10 @@ def render_bento_top_svg(
         f"{short_map.get(k, k)} {pct:.0f}%" for k, pct in langs[:3]
     )
 
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="507" viewBox="0 0 1000 317" role="img" aria-label="Xiangju Zhu Bento Terminal &amp; Profile">
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="611" viewBox="0 0 1000 382" role="img" aria-label="Xiangju Zhu Bento Terminal &amp; Profile">
   <defs>
     <clipPath id="langBarClip">
-      <rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="{bar_h}" rx="4.5"/>
+      <rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="{bar_h}" rx="5"/>
     </clipPath>
     <linearGradient id="termLine" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0%" stop-color="{t_gold}" stop-opacity="0.9"/>
@@ -386,91 +461,99 @@ def render_bento_top_svg(
   </defs>
 
   <g transform="translate(0, 12)">
-  <!-- ==================== LEFT BENTO CARD: NEOFETCH TERMINAL (x=1..585) ==================== -->
-  <rect x="1" y="1" width="584" height="303" rx="13" fill="{p["term_bg"]}" stroke="{p["border"]}" stroke-opacity="{p["border_op"]}" stroke-width="1"/>
-  <path d="M14 1.5 H572 A12.5 12.5 0 0 1 584.5 14 V37 H1.5 V14 A12.5 12.5 0 0 1 14 1.5 Z" fill="{p["term_header"]}"/>
-  <line x1="1" y1="37" x2="585" y2="37" stroke="{t_div}" stroke-opacity="0.14" stroke-width="1"/>
+  <!-- ==================== LEFT BENTO CARD: TALLER NEOFETCH TERMINAL (x=1..585, h=368) ==================== -->
+  <rect x="1" y="1" width="584" height="368" rx="13" fill="{p["term_bg"]}" stroke="{p["border"]}" stroke-opacity="{p["border_op"]}" stroke-width="1"/>
+  <path d="M14 1.5 H572 A12.5 12.5 0 0 1 584.5 14 V42 H1.5 V14 A12.5 12.5 0 0 1 14 1.5 Z" fill="{p["term_header"]}"/>
+  <line x1="1" y1="42" x2="585" y2="42" stroke="{t_div}" stroke-opacity="0.14" stroke-width="1"/>
 
-  <circle cx="23" cy="19.5" r="5" fill="#fb7185"/>
-  <circle cx="40" cy="19.5" r="5" fill="#fbbf24"/>
-  <circle cx="57" cy="19.5" r="5" fill="#34d399"/>
-  <text x="76" y="23.5" class="mono tpri" font-size="12" font-weight="600">zxj0302@hku-cs:~</text>
-  <text x="564" y="23.5" text-anchor="end" class="mono tsec" font-size="11" font-weight="600">AUTO-SYNC · SVG</text>
+  <circle cx="24" cy="22" r="5.5" fill="#fb7185"/>
+  <circle cx="43" cy="22" r="5.5" fill="#fbbf24"/>
+  <circle cx="62" cy="22" r="5.5" fill="#34d399"/>
+  <text x="82" y="26.5" class="mono tpri" font-size="13" font-weight="600">zxj0302@hku-cs:~</text>
+  <text x="562" y="26.5" text-anchor="end" class="mono tsec" font-size="11.5" font-weight="600">AUTO-SYNC · SVG</text>
 
-  <text x="26" y="64" class="mono" font-size="12">
+  <text x="28" y="74" class="mono" font-size="13">
     <tspan class="tsec" font-weight="700">&#10095;</tspan>
     <tspan class="tpri" font-weight="600"> neofetch</tspan>
     <tspan class="tmuted"> --user zxj0302</tspan>
   </text>
 
-  <text x="26" y="88" class="mono tgold" font-size="12.5" font-weight="700">Xiangju Zhu // HKU Department of Computer Science</text>
-  <rect x="26" y="96" width="536" height="1" fill="url(#termLine)"/>
+  <text x="28" y="102" class="mono tgold" font-size="13.5" font-weight="700">Xiangju Zhu // HKU Department of Computer Science</text>
+  <rect x="28" y="113" width="532" height="1.2" fill="url(#termLine)"/>
 
-  <text x="26" y="121" class="mono tpri" font-size="12" font-weight="600">宗门 · Advisor</text>
-  <text x="136" y="121" class="mono tpri" font-size="12" font-weight="600">:</text>
-  <text x="150" y="121" class="mono tfg" font-size="12">Prof. Reynold Cheng (CS, HKU)</text>
+  <text x="28" y="144" class="mono tpri" font-size="13" font-weight="600">宗门 · Advisor</text>
+  <text x="148" y="144" class="mono tpri" font-size="13" font-weight="600">:</text>
+  <text x="163" y="144" class="mono tfg" font-size="13">Prof. Reynold Cheng (CS, HKU)</text>
 
-  <text x="26" y="144" class="mono tpri" font-size="12" font-weight="600">历练 · Lab</text>
-  <text x="136" y="144" class="mono tpri" font-size="12" font-weight="600">:</text>
-  <text x="150" y="144" class="mono tfg" font-size="12">AI Framework and Data Lab (Prof. Gao Cong)</text>
+  <text x="28" y="174" class="mono tpri" font-size="13" font-weight="600">历练 · Lab</text>
+  <text x="148" y="174" class="mono tpri" font-size="13" font-weight="600">:</text>
+  <text x="163" y="174" class="mono tfg" font-size="13">AI Framework and Data Lab (Prof. Gao Cong)</text>
 
-  <text x="26" y="167" class="mono tpri" font-size="12" font-weight="600">主修 · Quest</text>
-  <text x="136" y="167" class="mono tpri" font-size="12" font-weight="600">:</text>
-  <text x="150" y="167" class="mono tfg" font-size="12">Dense &amp; Signed Subgraphs · Echo Chambers</text>
+  <text x="28" y="204" class="mono tpri" font-size="13" font-weight="600">主修 · Quest</text>
+  <text x="148" y="204" class="mono tpri" font-size="13" font-weight="600">:</text>
+  <text x="163" y="204" class="mono tfg" font-size="13">Dense &amp; Signed Subgraphs · Echo Chambers</text>
 
-  <text x="26" y="190" class="mono tpri" font-size="12" font-weight="600">造物 · Craft</text>
-  <text x="136" y="190" class="mono tpri" font-size="12" font-weight="600">:</text>
-  <text x="150" y="190" class="mono tfg" font-size="12">Agent Memory Compilers · Multi-Agent Swarm</text>
+  <text x="28" y="234" class="mono tpri" font-size="13" font-weight="600">造物 · Craft</text>
+  <text x="148" y="234" class="mono tpri" font-size="13" font-weight="600">:</text>
+  <text x="163" y="234" class="mono tfg" font-size="13">Agent Memory Compilers · Multi-Agent Swarm</text>
 
-  <text x="26" y="213" class="mono tpri" font-size="12" font-weight="600">履历 · Path</text>
-  <text x="136" y="213" class="mono tpri" font-size="12" font-weight="600">:</text>
-  <text x="150" y="213" class="mono tfg" font-size="12">B.Eng. @ Tianjin Univ → Ph.D. @ HKU</text>
+  <text x="28" y="264" class="mono tpri" font-size="13" font-weight="600">履历 · Path</text>
+  <text x="148" y="264" class="mono tpri" font-size="13" font-weight="600">:</text>
+  <text x="163" y="264" class="mono tfg" font-size="13">B.Eng. @ Tianjin Univ → Ph.D. @ HKU</text>
 
   {"".join(swatch_svg)}
-  <text x="132" y="245" class="mono tmuted" font-size="11.5">Hong Kong SAR · UTC+8</text>
+  <text x="142" y="304" class="mono tmuted" font-size="12">Hong Kong SAR · UTC+8</text>
 
-  <text x="26" y="279" class="mono" font-size="12">
+  <text x="28" y="342" class="mono" font-size="13">
     <tspan class="tsec" font-weight="700">&#10095;</tspan>
     <tspan class="tmuted"> ls ~/projects/ </tspan>
     <tspan class="tpri">agent-memory-audit/ Ludus/ dropguard/ PADS/</tspan>
   </text>
-  <rect x="466" y="267" width="7.5" height="14" rx="1.5" fill="{t_pri}" class="cursor"/>
+  <rect x="504" y="329" width="8" height="15.5" rx="1.5" fill="{t_pri}" class="cursor"/>
 
-  <!-- ==================== RIGHT BENTO CARD: AIRY 修行档案 · PROFILE (x=603..999) ==================== -->
-  <rect x="603" y="1" width="396" height="303" rx="13" fill="{p["card_bg"]}" stroke="{p["card_border"]}" stroke-opacity="{p["card_border_op"]}" stroke-width="1"/>
+  <!-- ==================== RIGHT BENTO CARD: 4-STAT 修行档案 · PROFILE (x=603..999, h=368) ==================== -->
+  <rect x="603" y="1" width="396" height="368" rx="13" fill="{p["card_bg"]}" stroke="{p["card_border"]}" stroke-opacity="{p["card_border_op"]}" stroke-width="1"/>
 
-  <text x="630" y="34" class="sans pri" font-size="12.5" font-weight="700">&#10022; 修行档案 · PROFILE</text>
-  <rect x="900" y="18" width="70" height="22" rx="11" fill="{p["pill_bg"]}" stroke="{p["card_border"]}" stroke-opacity="0.28" stroke-width="1"/>
-  <text x="935" y="33" text-anchor="middle" class="mono sec" font-size="11" font-weight="700">{rank}</text>
+  <text x="630" y="36" class="sans pri" font-size="13.5" font-weight="700">&#10022; 修行档案 · PROFILE</text>
+  <rect x="898" y="19" width="72" height="24" rx="12" fill="{p["pill_bg"]}" stroke="{p["card_border"]}" stroke-opacity="0.30" stroke-width="1"/>
+  <text x="934" y="35" text-anchor="middle" class="mono sec" font-size="11.5" font-weight="700">{rank}</text>
 
-  <!-- 2 Generous Airy Stat Boxes (Matches Picker Proportions) -->
-  <rect x="630" y="56" width="164" height="76" rx="10" fill="{p["tile_bg"]}" stroke="{p["divider"]}" stroke-opacity="{p["divider_op"]}" stroke-width="1"/>
-  <text x="646" y="79" class="sans muted" font-size="11.5">年度贡献</text>
-  <text x="646" y="114" class="mono fg" font-size="25" font-weight="700">{stats["contributions"]:,}</text>
+  <!-- 2x2 Generous Stat Boxes (All 4 Numbers Restored with Luxury Spacing) -->
+  <rect x="630" y="60" width="164" height="72" rx="10" fill="{p["tile_bg"]}" stroke="{p["divider"]}" stroke-opacity="{p["divider_op"]}" stroke-width="1"/>
+  <text x="646" y="83" class="sans muted" font-size="11.5">年度贡献 · 1Y</text>
+  <text x="646" y="117" class="mono fg" font-size="24" font-weight="700">{stats["contributions"]:,}</text>
 
-  <rect x="806" y="56" width="164" height="76" rx="10" fill="{p["tile_bg"]}" stroke="{p["divider"]}" stroke-opacity="{p["divider_op"]}" stroke-width="1"/>
-  <text x="822" y="79" class="sans muted" font-size="11.5">公开项目</text>
-  <text x="822" y="114" class="mono fg" font-size="25" font-weight="700">{stats["public_repos"]}</text>
+  <rect x="806" y="60" width="164" height="72" rx="10" fill="{p["tile_bg"]}" stroke="{p["divider"]}" stroke-opacity="{p["divider_op"]}" stroke-width="1"/>
+  <text x="822" y="83" class="sans muted" font-size="11.5">公开项目 · Repos</text>
+  <text x="822" y="117" class="mono fg" font-size="24" font-weight="700">{stats["public_repos"]}</text>
 
-  <!-- Clean Single-Line Language Bar (Airy Negative Space Like Picker) -->
-  <text x="630" y="166" class="sans muted" font-size="11.5">主力法诀 · Languages</text>
-  <text x="970" y="166" text-anchor="end" class="mono pri" font-size="11" font-weight="600">{html.escape(top_langs_summary)}</text>
-  <rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="{bar_h}" rx="4.5" fill="{p["divider"]}" fill-opacity="0.22"/>
+  <rect x="630" y="144" width="164" height="72" rx="10" fill="{p["tile_bg"]}" stroke="{p["divider"]}" stroke-opacity="{p["divider_op"]}" stroke-width="1"/>
+  <text x="646" y="167" class="sans muted" font-size="11.5">合并请求 · PRs</text>
+  <text x="646" y="201" class="mono fg" font-size="24" font-weight="700">{stats["prs"]}</text>
+
+  <rect x="806" y="144" width="164" height="72" rx="10" fill="{p["tile_bg"]}" stroke="{p["divider"]}" stroke-opacity="{p["divider_op"]}" stroke-width="1"/>
+  <text x="822" y="167" class="sans muted" font-size="11.5">开源年资 · Tenure</text>
+  <text x="822" y="201" class="mono pri" font-size="24" font-weight="700">{stats["years"]}+ yrs</text>
+
+  <!-- Clean Single-Line Language Bar -->
+  <text x="630" y="246" class="sans muted" font-size="12">主力法诀 · Languages</text>
+  <text x="970" y="246" text-anchor="end" class="mono pri" font-size="11.5" font-weight="600">{html.escape(top_langs_summary)}</text>
+  <rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="{bar_h}" rx="5" fill="{p["divider"]}" fill-opacity="0.22"/>
   <g clip-path="url(#langBarClip)">
     {"".join(seg_svg)}
   </g>
 
   <!-- Subtle Bottom Divider & Clean Meta Pills -->
-  <line x1="630" y1="246" x2="970" y2="246" stroke="{p["divider"]}" stroke-opacity="{p["divider_op"]}" stroke-width="1"/>
+  <line x1="630" y1="302" x2="970" y2="302" stroke="{p["divider"]}" stroke-opacity="{p["divider_op"]}" stroke-width="1"/>
 
-  <rect x="630" y="260" width="124" height="27" rx="7" fill="{p["tile_bg"]}" stroke="{p["divider"]}" stroke-opacity="{p["divider_op"]}" stroke-width="1"/>
-  <text x="692" y="278" text-anchor="middle" class="mono fg" font-size="11">xiangjuzhu.com</text>
+  <rect x="630" y="319" width="132" height="29" rx="8" fill="{p["tile_bg"]}" stroke="{p["divider"]}" stroke-opacity="{p["divider_op"]}" stroke-width="1"/>
+  <text x="696" y="338" text-anchor="middle" class="mono fg" font-size="11.5">xiangjuzhu.com</text>
 
-  <rect x="764" y="260" width="98" height="27" rx="7" fill="{p["tile_bg"]}" stroke="{p["divider"]}" stroke-opacity="{p["divider_op"]}" stroke-width="1"/>
-  <text x="813" y="278" text-anchor="middle" class="mono fg" font-size="11">{stats["prs"]} PRs · 1Y</text>
+  <rect x="772" y="319" width="94" height="29" rx="8" fill="{p["tile_bg"]}" stroke="{p["divider"]}" stroke-opacity="{p["divider_op"]}" stroke-width="1"/>
+  <text x="819" y="338" text-anchor="middle" class="mono fg" font-size="11.5">HKU · CS</text>
 
-  <rect x="872" y="260" width="98" height="27" rx="7" fill="{p["pill_bg"]}" stroke="{p["card_border"]}" stroke-opacity="0.28" stroke-width="1"/>
-  <text x="921" y="278" text-anchor="middle" class="mono pri" font-size="11" font-weight="600">{stats["years"]}+ yrs</text>
+  <rect x="876" y="319" width="94" height="29" rx="8" fill="{p["pill_bg"]}" stroke="{p["card_border"]}" stroke-opacity="0.30" stroke-width="1"/>
+  <text x="923" y="338" text-anchor="middle" class="mono pri" font-size="11.5" font-weight="600">✦ Active</text>
   </g>
 </svg>
 '''
@@ -479,7 +562,6 @@ def render_bento_top_svg(
 def build_snake_loop(weeks: list[list[int]], cols: int = GRID_COLS, rows: int = GRID_ROWS) -> list[tuple[int, int]]:
     """Build a brisk closed orthogonal path centered around active contribution columns."""
     active_cols = [c for c in range(cols) if any(weeks[c][r] > 0 for r in range(rows))]
-    # Start near the leftmost active column (or col 2) so snake spends minimal time in empty void
     start_c = max(0, min(active_cols) - 1) if active_cols else 1
 
     waypoints: list[tuple[int, int]] = [(start_c, 2)]
@@ -521,16 +603,16 @@ def build_snake_loop(weeks: list[list[int]], cols: int = GRID_COLS, rows: int = 
 
 def render_bento_bottom_svg(
     theme: dict[str, Any],
+    mode: str,
     stats: dict[str, Any],
     now_hkt: dt.datetime,
 ) -> str:
     """Render Row 2: Two glassy hairline Bento cards (Official Devicons + 16-week Live Snake)."""
-    p = theme["palette"]
+    p = theme[mode]
     grid_palette = p["grid"]
     weeks = stats["weeks"]
     sync_stamp = now_hkt.strftime("%Y-%m-%d %H:%M HKT")
 
-    # Left Card: 4x2 Official Colored Devicon Tech Stack Tiles
     icons_dir = ROOT / "assets" / "icons"
     tiles_svg = []
     for idx, (slug, label) in enumerate(BENTO_SKILLS):
@@ -546,8 +628,6 @@ def render_bento_bottom_svg(
             f'<text x="{tx + 42}" y="{ty + 71}" text-anchor="middle" class="sans muted" font-size="11">{html.escape(label)}</text>'
         )
 
-    # Right Card: Juicy 16x7 Contribution Grid (bigger, richer rounded tiles like Picker!)
-    # 16 cols spanning x=464..974 => 15 * 32.2 + 24 = 507px!
     gx0 = 464.0
     gy0 = 56.0
     pitch_x = 32.2
@@ -652,12 +732,12 @@ def render_bento_bottom_svg(
   <g transform="translate(0, 12)">
   <!-- ==================== LEFT BENTO CARD: 法器阁 · TECH STACK (x=1..415) ==================== -->
   <rect x="1" y="1" width="414" height="258" rx="13" fill="{p["card_bg"]}" stroke="{p["card_border"]}" stroke-opacity="{p["card_border_op"]}" stroke-width="1"/>
-  <text x="24" y="34" class="sans pri" font-size="12.5" font-weight="700">&#9876; 法器阁 · TECH STACK</text>
+  <text x="24" y="34" class="sans pri" font-size="13" font-weight="700">&#9876; 法器阁 · TECH STACK</text>
   {"".join(tiles_svg)}
 
   <!-- ==================== RIGHT BENTO CARD: 灵蛇逐星 · CONTRIBUTION SNAKE (x=433..999) ==================== -->
   <rect x="433" y="1" width="566" height="258" rx="13" fill="{p["card_bg"]}" stroke="{p["card_border"]}" stroke-opacity="{p["card_border_op"]}" stroke-width="1"/>
-  <text x="464" y="34" class="sans sec" font-size="12.5" font-weight="700">&#10022; 灵蛇逐星 · CONTRIBUTION SNAKE</text>
+  <text x="464" y="34" class="sans sec" font-size="13" font-weight="700">&#10022; 灵蛇逐星 · CONTRIBUTION SNAKE</text>
   <text x="971" y="34" text-anchor="end" class="mono muted" font-size="11">Live · Last {GRID_COLS} Weeks</text>
 
   {"".join(cells_svg)}
@@ -677,43 +757,15 @@ def render_bento_bottom_svg(
 '''
 
 
-def adaptive_badge(href: str, alt: str, label: str, message: str, logo_param: str, dark_hex: str, light_hex: str) -> str:
-    dark_url = f"https://img.shields.io/badge/{label}-{message}-{dark_hex}?style=for-the-badge&{logo_param}"
-    light_url = f"https://img.shields.io/badge/{label}-{message}-{light_hex}?style=for-the-badge&{logo_param}"
-    return (
-        f'  <a href="{href}">\n'
-        f'    <picture>\n'
-        f'      <source media="(prefers-color-scheme: dark)" srcset="{dark_url}" />\n'
-        f'      <source media="(prefers-color-scheme: light)" srcset="{light_url}" />\n'
-        f'      <img src="{dark_url}" alt="{alt}" />\n'
-        f'    </picture>\n'
-        f'  </a>'
-    )
-
-
-def render_readme(dark_theme: dict[str, Any], light_theme: dict[str, Any], cache_ver: str) -> str:
-    d_id = dark_theme["id"]
-    l_id = light_theme["id"]
-    d_hex = dark_theme["badge_hex"]
-    l_hex = light_theme["badge_hex"]
-
-    badges_html = "\n".join([
-        adaptive_badge("https://xiangjuzhu.com/cv", "Homepage & CV", "Homepage_%26_CV", "xiangjuzhu.com", "logo=safari&logoColor=white", d_hex, l_hex),
-        adaptive_badge("https://scholar.google.com/citations?hl=en&user=5hF0Dc8AAAAJ", "Google Scholar", "Google_Scholar", "Profile", "logo=googlescholar&logoColor=white", d_hex, l_hex),
-        adaptive_badge("https://www.linkedin.com/in/xiangju-zhu-027891307", "LinkedIn", "LinkedIn", "Xiangju_Zhu", f"logo={LINKEDIN_LOGO}", d_hex, l_hex),
-        adaptive_badge("https://xiangjuzhu.com/Resume.pdf", "Resume PDF", "Resume", "PDF", f"logo={PDF_LOGO}", d_hex, l_hex),
-        adaptive_badge("mailto:hi@xiangjuzhu.com", "Email", "Email", "hi%40xiangjuzhu.com", "logo=gmail&logoColor=white", d_hex, l_hex),
-    ])
+def render_readme(theme: dict[str, Any], cache_ver: str) -> str:
+    tid = theme["id"]
+    badge = theme["badge_hex"]
 
     return f'''<div align="center">
 
-<!-- Adaptive Rounded Guofeng Hero Banner: Dark -> Midnight | Light -> Daylight / Twilight -->
+<!-- Daily Time-of-Day Rotating Guofeng Hero Banner (HKT: Daylight / Twilight / Midnight) -->
 <a href="https://xiangjuzhu.com/cv">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/banners/banner-{d_id}.webp?v={cache_ver}" />
-    <source media="(prefers-color-scheme: light)" srcset="./assets/banners/banner-{l_id}.webp?v={cache_ver}" />
-    <img src="./assets/banners/banner-{d_id}.webp?v={cache_ver}" alt="Xiangju Zhu — Guofeng Profile Banner" width="100%" />
-  </picture>
+  <img src="./assets/banners/banner-{tid}.webp?v={cache_ver}" alt="Xiangju Zhu — Guofeng Profile Banner" width="100%" />
 </a>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/bento-top-dark.svg?v={cache_ver}" />
@@ -728,9 +780,23 @@ def render_readme(dark_theme: dict[str, Any], light_theme: dict[str, Any], cache
 
 <br/><br/>
 
-<!-- Quick Links (Color-synced to Active Dark/Light Guofeng Theme) -->
+<!-- Quick Links (Color-synced to Active Time-of-Day Guofeng Theme) -->
 <p>
-{badges_html}
+  <a href="https://xiangjuzhu.com/cv">
+    <img src="https://img.shields.io/badge/Homepage_%26_CV-xiangjuzhu.com-{badge}?style=for-the-badge&logo=safari&logoColor=white" alt="Homepage & CV" />
+  </a>
+  <a href="https://scholar.google.com/citations?user=5hF0Dc8AAAAJ">
+    <img src="https://img.shields.io/badge/Google_Scholar-Profile-{badge}?style=for-the-badge&logo=googlescholar&logoColor=white" alt="Google Scholar" />
+  </a>
+  <a href="https://www.linkedin.com/in/xiangju-zhu-027891307">
+    <img src="https://img.shields.io/badge/LinkedIn-Xiangju_Zhu-{badge}?style=for-the-badge&logo={LINKEDIN_LOGO}" alt="LinkedIn" />
+  </a>
+  <a href="https://xiangjuzhu.com/Resume.pdf">
+    <img src="https://img.shields.io/badge/Resume-PDF-{badge}?style=for-the-badge&logo={PDF_LOGO}" alt="Resume PDF" />
+  </a>
+  <a href="mailto:hi@xiangjuzhu.com">
+    <img src="https://img.shields.io/badge/Email-hi%40xiangjuzhu.com-{badge}?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" />
+  </a>
 </p>
 
 <!-- Plugin Recognition Badges -->
@@ -746,15 +812,15 @@ def render_readme(dark_theme: dict[str, Any], light_theme: dict[str, Any], cache
 </div>
 
 <details>
-<summary><sub>✦ Preview all three adaptive banner editions (Dark · Daylight · Twilight)</sub></summary>
+<summary><sub>✦ Preview all three daily rotating banner editions (Daylight · Twilight · Midnight · HKT)</sub></summary>
 
 <br/>
 
-| Mode | Schedule (HKT) | Preview |
+| Edition | Active Hours (HKT / UTC+8) | Preview |
 | :--- | :--- | :---: |
-| **Dark Mode** | Always active in GitHub Dark | <img src="./assets/banners/banner-xuanye.webp?v={cache_ver}" width="240" alt="Dark Edition" /> |
-| **Light · Daylight** | `06:00 – 18:00` | <img src="./assets/banners/banner-qionghua.webp?v={cache_ver}" width="240" alt="Daylight Edition" /> |
-| **Light · Twilight** | `18:00 – 06:00` | <img src="./assets/banners/banner-zilan.webp?v={cache_ver}" width="240" alt="Twilight Edition" /> |
+| **Daylight** | `06:00 – 18:00` | <img src="./assets/banners/banner-qionghua.webp?v={cache_ver}" width="240" alt="Daylight Edition" /> |
+| **Twilight** | `18:00 – 22:00` | <img src="./assets/banners/banner-zilan.webp?v={cache_ver}" width="240" alt="Twilight Edition" /> |
+| **Midnight** | `22:00 – 06:00` | <img src="./assets/banners/banner-xuanye.webp?v={cache_ver}" width="240" alt="Midnight Edition" /> |
 
 </details>
 '''
@@ -762,8 +828,7 @@ def render_readme(dark_theme: dict[str, Any], light_theme: dict[str, Any], cache
 
 def main() -> None:
     now_hkt = get_hkt_now()
-    dark_theme = THEMES["xuanye"]
-    light_theme = pick_light_theme(now_hkt)
+    theme = pick_theme(now_hkt)
     stats = fetch_github_stats(USERNAME, GITHUB_TOKEN)
     cache_ver = now_hkt.strftime("%Y%m%d%H%M")
 
@@ -771,21 +836,21 @@ def main() -> None:
     assets_dir.mkdir(parents=True, exist_ok=True)
 
     (assets_dir / "bento-top-dark.svg").write_text(
-        render_bento_top_svg(dark_theme, stats, now_hkt), encoding="utf-8"
+        render_bento_top_svg(theme, "dark", stats, now_hkt), encoding="utf-8"
     )
     (assets_dir / "bento-top-light.svg").write_text(
-        render_bento_top_svg(light_theme, stats, now_hkt), encoding="utf-8"
+        render_bento_top_svg(theme, "light", stats, now_hkt), encoding="utf-8"
     )
     (assets_dir / "bento-bottom-dark.svg").write_text(
-        render_bento_bottom_svg(dark_theme, stats, now_hkt), encoding="utf-8"
+        render_bento_bottom_svg(theme, "dark", stats, now_hkt), encoding="utf-8"
     )
     (assets_dir / "bento-bottom-light.svg").write_text(
-        render_bento_bottom_svg(light_theme, stats, now_hkt), encoding="utf-8"
+        render_bento_bottom_svg(theme, "light", stats, now_hkt), encoding="utf-8"
     )
-    (ROOT / "README.md").write_text(render_readme(dark_theme, light_theme, cache_ver), encoding="utf-8")
+    (ROOT / "README.md").write_text(render_readme(theme, cache_ver), encoding="utf-8")
 
     print(
-        f"Updated glassy 4-card Bento profile for {USERNAME}: dark={dark_theme['id']}, light={light_theme['id']} "
+        f"Updated daily rotating Bento profile for {USERNAME}: active={theme['id']} "
         f"({now_hkt.strftime('%Y-%m-%d %H:%M HKT')}), "
         f"contributions={stats['contributions']}, repos={stats['public_repos']}"
     )

@@ -2,25 +2,26 @@ name: Update Guofeng Profile
 
 on:
   schedule:
-    # Dark mode always uses Midnight Gold & Crimson.
-    # Light mode rotates by Beijing / Hong Kong Time (UTC+8):
-    # Off-peak minutes avoid GitHub's :00-:10 global cron burst:
-    #   22:17 UTC = 06:17 HKT -> Light = Daylight Jade
-    #   04:17 UTC = 12:17 HKT -> Midday stats & safety sync
-    #   10:17 UTC = 18:17 HKT -> Light = Twilight Orchid
+    # Daily 3-slot rotation by Beijing / Hong Kong Time (UTC+8), off-peak minutes:
+    #   22:17 UTC = 06:17 HKT -> Daylight Jade
+    #   04:17 UTC = 12:17 HKT -> Midday stats & safety refresh
+    #   10:17 UTC = 18:17 HKT -> Twilight Orchid
+    #   14:17 UTC = 22:17 HKT -> Midnight Gold & Crimson
     - cron: "17 22 * * *"
     - cron: "17 4 * * *"
     - cron: "17 10 * * *"
+    - cron: "17 14 * * *"
   workflow_dispatch:
     inputs:
-      light_theme_override:
-        description: "Optional Light-mode theme override (Dark mode is always Midnight)"
+      theme_override:
+        description: "Optional manual theme override (leave blank for automatic HKT rotation)"
         required: false
         type: choice
         options:
           - ""
           - "qionghua"
           - "zilan"
+          - "xuanye"
 
 permissions:
   contents: write
@@ -36,7 +37,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_USERNAME: ${{ github.repository_owner }}
-          LIGHT_THEME_OVERRIDE: ${{ inputs.light_theme_override }}
+          THEME_OVERRIDE: ${{ inputs.theme_override }}
         run: python3 scripts/update_profile.py
 
       - name: Commit and push updated profile assets
@@ -47,6 +48,6 @@ jobs:
           if git diff --cached --quiet; then
             echo "No changes to commit."
           else
-            git commit -m "chore: sync 4-card Guofeng Bento profile & live metrics"
+            git commit -m "chore: rotate daily Guofeng profile theme & sync live metrics"
             git push
           fi
