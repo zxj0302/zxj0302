@@ -3,17 +3,17 @@
 <!-- Daily Time-of-Day Rotating Guofeng Hero Banner (HKT: Daylight / Twilight / Midnight) -->
 <p>
   <a href="https://xiangjuzhu.com/cv">
-    <img src="./assets/banners/banner-qionghua.webp?v=202612111159" alt="Xiangju Zhu — Guofeng Profile Banner" width="100%" />
+    <img src="./assets/banners/banner-qionghua.webp?v=202612111219" alt="Xiangju Zhu — Guofeng Profile Banner" width="100%" />
   </a>
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/bento-top-dark.svg?v=202612111159" />
-    <source media="(prefers-color-scheme: light)" srcset="./assets/bento-top-light.svg?v=202612111159" />
-    <img alt="Neofetch Terminal &amp; Profile Bento" src="./assets/bento-top-dark.svg?v=202612111159" width="100%" />
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/bento-top-dark.svg?v=202612111219" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/bento-top-light.svg?v=202612111219" />
+    <img alt="Neofetch Terminal &amp; Profile Bento" src="./assets/bento-top-dark.svg?v=202612111219" width="100%" />
   </picture>
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/bento-bottom-dark.svg?v=202612111159" />
-    <source media="(prefers-color-scheme: light)" srcset="./assets/bento-bottom-light.svg?v=202612111159" />
-    <img alt="Tech Stack &amp; Contribution Snake Bento" src="./assets/bento-bottom-dark.svg?v=202612111159" width="100%" />
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/bento-bottom-dark.svg?v=202612111219" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/bento-bottom-light.svg?v=202612111219" />
+    <img alt="Tech Stack &amp; Contribution Snake Bento" src="./assets/bento-bottom-dark.svg?v=202612111219" width="100%" />
   </picture>
 </p>
 
@@ -34,6 +34,9 @@
   <a href="mailto:hi@xiangjuzhu.com">
     <img src="https://img.shields.io/badge/Email-hi%40xiangjuzhu.com-0F766E?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" />
   </a>
+  <a href="https://zxj0302.github.io/Ludus/">
+    <img src="https://img.shields.io/badge/Play_Ludus-Online-0F766E?style=for-the-badge&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0id2hpdGUiPjxwYXRoIGQ9Ik0yMSA2SDNjLTEuMSAwLTIgLjktMiAydjhjMCAxLjEuOSAyIDIgMmgxOGMxLjEgMCAyLS45IDItMlY4YzAtMS4xLS45LTItMi0yem0tMTAgN0g4djNINnYtM0gzdi0yaDNWOGgydjNoM3Yyem00LjUgMmMtLjgzIDAtMS41LS42Ny0xLjUtMS41cy42Ny0xLjUgMS41LTEuNSAxLjUuNjcgMS41IDEuNS0uNjcgMS41LTEuNSAxLjV6bTQtM2MtLjgzIDAtMS41LS42Ny0xLjUtMS41UzE4LjY3IDkgMTkuNSA5czEuNS42NyAxLjUgMS41LS42NyAxLjUtMS41IDEuNXoiLz48L3N2Zz4%3D" alt="Play Ludus Online" />
+  </a>
 </p>
 
 <!-- Plugin Recognition Badges -->
@@ -53,9 +56,9 @@
 
 | Edition | Active Hours (HKT / UTC+8) | Preview |
 | :--- | :--- | :---: |
-| **Daylight** | `06:00 – 18:00` | <img src="./assets/banners/banner-qionghua.webp?v=202612111159" width="240" alt="Daylight Edition" /> |
-| **Twilight** | `18:00 – 22:00` | <img src="./assets/banners/banner-zilan.webp?v=202612111159" width="240" alt="Twilight Edition" /> |
-| **Midnight** | `22:00 – 06:00` | <img src="./assets/banners/banner-xuanye.webp?v=202612111159" width="240" alt="Midnight Edition" /> |
+| **Daylight** | `06:00 – 18:00` | <img src="./assets/banners/banner-qionghua.webp?v=202612111219" width="240" alt="Daylight Edition" /> |
+| **Twilight** | `18:00 – 22:00` | <img src="./assets/banners/banner-zilan.webp?v=202612111219" width="240" alt="Twilight Edition" /> |
+| **Midnight** | `22:00 – 06:00` | <img src="./assets/banners/banner-xuanye.webp?v=202612111219" width="240" alt="Midnight Edition" /> |
 
 </details>
 
