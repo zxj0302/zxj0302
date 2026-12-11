@@ -97,7 +97,7 @@
 
   <rect x="630" y="144" width="164" height="72" rx="10" fill="#ffffff" stroke="#b45309" stroke-opacity="0.15" stroke-width="1"/>
   <text x="646" y="167" class="sans muted" font-size="11.5">合并请求 · PRs</text>
-  <text x="646" y="201" class="mono fg" font-size="24" font-weight="700">32</text>
+  <text x="646" y="201" class="mono fg" font-size="24" font-weight="700">34</text>
 
   <rect x="806" y="144" width="164" height="72" rx="10" fill="#ffffff" stroke="#b45309" stroke-opacity="0.15" stroke-width="1"/>
   <text x="822" y="167" class="sans muted" font-size="11.5">开源年资 · Tenure</text>

@@ -27,6 +27,7 @@ ROOT = Path(__file__).resolve().parent.parent
 USERNAME = os.environ.get("GH_USERNAME", "zxj0302")
 GITHUB_TOKEN = os.environ.get("GITHUB_TOKEN", "")
 THEME_OVERRIDE = os.environ.get("THEME_OVERRIDE", "").strip().lower()
+FORCE_UPDATE = os.environ.get("FORCE_UPDATE", "").strip().lower() in {"1", "true", "yes"}
 
 THEMES: dict[str, dict[str, Any]] = {
     "qionghua": {
@@ -879,6 +880,28 @@ def main() -> None:
 
     assets_dir = ROOT / "assets"
     assets_dir.mkdir(parents=True, exist_ok=True)
+    state_file = assets_dir / ".profile-state.json"
+
+    cur_state = {
+        "theme": theme["id"],
+        "contributions": stats["contributions"],
+        "public_repos": stats["public_repos"],
+        "prs": stats["prs"],
+        "years": stats["years"],
+        "languages": stats["languages"],
+        "weeks": stats["weeks"],
+    }
+    if not FORCE_UPDATE and THEME_OVERRIDE not in THEMES and state_file.exists():
+        try:
+            prev_state = json.loads(state_file.read_text(encoding="utf-8"))
+            if prev_state == cur_state:
+                print(
+                    f"No theme or stats change for {USERNAME} "
+                    f"(active={theme['id']}, {now_hkt.strftime('%Y-%m-%d %H:%M HKT')}); skipping rewrite."
+                )
+                return
+        except (ValueError, OSError):
+            pass
 
     (assets_dir / "bento-top-dark.svg").write_text(
         render_bento_top_svg(theme, "dark", stats, now_hkt), encoding="utf-8"
@@ -893,6 +916,7 @@ def main() -> None:
         render_bento_bottom_svg(theme, "light", stats, now_hkt), encoding="utf-8"
     )
     (ROOT / "README.md").write_text(render_readme(theme, cache_ver), encoding="utf-8")
+    state_file.write_text(json.dumps(cur_state, indent=2) + "\n", encoding="utf-8")
 
     print(
         f"Updated daily rotating Bento profile for {USERNAME}: active={theme['id']} "
