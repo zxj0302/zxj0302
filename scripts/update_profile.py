@@ -803,19 +803,21 @@ def render_readme(theme: dict[str, Any], cache_ver: str) -> str:
     return f'''<div align="center">
 
 <!-- Daily Time-of-Day Rotating Guofeng Hero Banner (HKT: Daylight / Twilight / Midnight) -->
-<a href="https://xiangjuzhu.com/cv">
-  <img src="./assets/banners/banner-{tid}.webp?v={cache_ver}" alt="Xiangju Zhu — Guofeng Profile Banner" width="100%" />
-</a>
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/bento-top-dark.svg?v={cache_ver}" />
-  <source media="(prefers-color-scheme: light)" srcset="./assets/bento-top-light.svg?v={cache_ver}" />
-  <img alt="Neofetch Terminal &amp; Profile Bento" src="./assets/bento-top-dark.svg?v={cache_ver}" width="100%" />
-</picture>
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/bento-bottom-dark.svg?v={cache_ver}" />
-  <source media="(prefers-color-scheme: light)" srcset="./assets/bento-bottom-light.svg?v={cache_ver}" />
-  <img alt="Tech Stack &amp; Contribution Snake Bento" src="./assets/bento-bottom-dark.svg?v={cache_ver}" width="100%" />
-</picture>
+<p>
+  <a href="https://xiangjuzhu.com/cv">
+    <img src="./assets/banners/banner-{tid}.webp?v={cache_ver}" alt="Xiangju Zhu — Guofeng Profile Banner" width="100%" />
+  </a>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/bento-top-dark.svg?v={cache_ver}" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/bento-top-light.svg?v={cache_ver}" />
+    <img alt="Neofetch Terminal &amp; Profile Bento" src="./assets/bento-top-dark.svg?v={cache_ver}" width="100%" />
+  </picture>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/bento-bottom-dark.svg?v={cache_ver}" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/bento-bottom-light.svg?v={cache_ver}" />
+    <img alt="Tech Stack &amp; Contribution Snake Bento" src="./assets/bento-bottom-dark.svg?v={cache_ver}" width="100%" />
+  </picture>
+</p>
 
 <!-- Quick Links (Color-synced to Active Time-of-Day Guofeng Theme) -->
 <p>
