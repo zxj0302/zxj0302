@@ -75,6 +75,7 @@ THEMES: dict[str, dict[str, Any]] = {
             "term_muted": "#8eb2b8",
             "term_primary": "#2dd4bf",
             "term_secondary": "#7dd3fc",
+            "term_gold": "#fef08a",
             "term_divider": "#94a3b8",
             "primary": "#0f766e",
             "secondary": "#0284c7",
@@ -107,6 +108,7 @@ THEMES: dict[str, dict[str, Any]] = {
             "term_muted": "#a99ac7",
             "term_primary": "#c084fc",
             "term_secondary": "#f472b6",
+            "term_gold": "#fde68a",
             "term_divider": "#94a3b8",
             "primary": "#7e22ce",
             "secondary": "#db2777",
@@ -320,6 +322,7 @@ def render_bento_top_svg(
     t_muted = p.get("term_muted", p["muted"])
     t_pri = p.get("term_primary", p["primary"])
     t_sec = p.get("term_secondary", p["secondary"])
+    t_gold = p.get("term_gold", p["tertiary"])
     t_div = p.get("term_divider", p["divider"])
 
     # Sleek language bar in airy right Profile card (x=630..970, width=340)
@@ -352,14 +355,14 @@ def render_bento_top_svg(
         f"{short_map.get(k, k)} {pct:.0f}%" for k, pct in langs[:3]
     )
 
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="488" viewBox="0 0 1000 305" role="img" aria-label="Xiangju Zhu Bento Terminal &amp; Profile">
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="507" viewBox="0 0 1000 317" role="img" aria-label="Xiangju Zhu Bento Terminal &amp; Profile">
   <defs>
     <clipPath id="langBarClip">
       <rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="{bar_h}" rx="4.5"/>
     </clipPath>
     <linearGradient id="termLine" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="{t_pri}" stop-opacity="0.85"/>
-      <stop offset="68%" stop-color="{t_sec}" stop-opacity="0.55"/>
+      <stop offset="0%" stop-color="{t_gold}" stop-opacity="0.9"/>
+      <stop offset="55%" stop-color="{t_pri}" stop-opacity="0.7"/>
       <stop offset="100%" stop-color="{t_sec}" stop-opacity="0"/>
     </linearGradient>
     <style>
@@ -373,6 +376,7 @@ def render_bento_top_svg(
       .tmuted {{ fill: {t_muted}; }}
       .tpri {{ fill: {t_pri}; }}
       .tsec {{ fill: {t_sec}; }}
+      .tgold {{ fill: {t_gold}; }}
       @keyframes blink {{
         0%, 49% {{ opacity: 1; }}
         50%, 100% {{ opacity: 0; }}
@@ -381,6 +385,7 @@ def render_bento_top_svg(
     </style>
   </defs>
 
+  <g transform="translate(0, 12)">
   <!-- ==================== LEFT BENTO CARD: NEOFETCH TERMINAL (x=1..585) ==================== -->
   <rect x="1" y="1" width="584" height="303" rx="13" fill="{p["term_bg"]}" stroke="{p["border"]}" stroke-opacity="{p["border_op"]}" stroke-width="1"/>
   <path d="M14 1.5 H572 A12.5 12.5 0 0 1 584.5 14 V37 H1.5 V14 A12.5 12.5 0 0 1 14 1.5 Z" fill="{p["term_header"]}"/>
@@ -398,8 +403,7 @@ def render_bento_top_svg(
     <tspan class="tmuted"> --user zxj0302</tspan>
   </text>
 
-  <text x="26" y="88" class="sans tfg" font-size="13.5" font-weight="700">Xiangju Zhu</text>
-  <text x="120" y="88" class="mono tmuted" font-size="11.5">// HKU Department of Computer Science</text>
+  <text x="26" y="88" class="mono tgold" font-size="12.5" font-weight="700">Xiangju Zhu // HKU Department of Computer Science</text>
   <rect x="26" y="96" width="536" height="1" fill="url(#termLine)"/>
 
   <text x="26" y="121" class="mono tpri" font-size="12" font-weight="600">宗门 · Advisor</text>
@@ -467,6 +471,7 @@ def render_bento_top_svg(
 
   <rect x="872" y="260" width="98" height="27" rx="7" fill="{p["pill_bg"]}" stroke="{p["card_border"]}" stroke-opacity="0.28" stroke-width="1"/>
   <text x="921" y="278" text-anchor="middle" class="mono pri" font-size="11" font-weight="600">{stats["years"]}+ yrs</text>
+  </g>
 </svg>
 '''
 
@@ -630,7 +635,7 @@ def render_bento_bottom_svg(
                 f'</g>'
             )
 
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="416" viewBox="0 0 1000 260" role="img" aria-label="Xiangju Zhu Tech Stack &amp; Animated Contribution Snake Bento">
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="435" viewBox="0 0 1000 272" role="img" aria-label="Xiangju Zhu Tech Stack &amp; Animated Contribution Snake Bento">
   <defs>
     <style>
       .mono {{ font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", monospace; }}
@@ -644,6 +649,7 @@ def render_bento_bottom_svg(
     </style>
   </defs>
 
+  <g transform="translate(0, 12)">
   <!-- ==================== LEFT BENTO CARD: 法器阁 · TECH STACK (x=1..415) ==================== -->
   <rect x="1" y="1" width="414" height="258" rx="13" fill="{p["card_bg"]}" stroke="{p["card_border"]}" stroke-opacity="{p["card_border_op"]}" stroke-width="1"/>
   <text x="24" y="34" class="sans pri" font-size="12.5" font-weight="700">&#9876; 法器阁 · TECH STACK</text>
@@ -666,6 +672,7 @@ def render_bento_bottom_svg(
   <rect x="558" y="228" width="11" height="11" rx="2.5" fill="{grid_palette[4]}"/>
   <text x="576" y="238" class="mono muted" font-size="11">More</text>
   <text x="971" y="238" text-anchor="end" class="mono pri" font-size="11">Synced {sync_stamp}</text>
+  </g>
 </svg>
 '''
 
@@ -700,27 +707,19 @@ def render_readme(dark_theme: dict[str, Any], light_theme: dict[str, Any], cache
 
     return f'''<div align="center">
 
-<!-- Adaptive Guofeng Hero Banner: Dark -> Midnight | Light -> Daylight / Twilight -->
+<!-- Adaptive Rounded Guofeng Hero Banner: Dark -> Midnight | Light -> Daylight / Twilight -->
 <a href="https://xiangjuzhu.com/cv">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/banners/banner-{d_id}.jpg?v={cache_ver}" />
-    <source media="(prefers-color-scheme: light)" srcset="./assets/banners/banner-{l_id}.jpg?v={cache_ver}" />
-    <img src="./assets/banners/banner-{d_id}.jpg?v={cache_ver}" alt="Xiangju Zhu — Guofeng Profile Banner" width="100%" />
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/banners/banner-{d_id}.webp?v={cache_ver}" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/banners/banner-{l_id}.webp?v={cache_ver}" />
+    <img src="./assets/banners/banner-{d_id}.webp?v={cache_ver}" alt="Xiangju Zhu — Guofeng Profile Banner" width="100%" />
   </picture>
 </a>
-
-<br/>
-
-<!-- Bento Row 1: Neofetch Terminal + 修行档案 Profile -->
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/bento-top-dark.svg?v={cache_ver}" />
   <source media="(prefers-color-scheme: light)" srcset="./assets/bento-top-light.svg?v={cache_ver}" />
   <img alt="Neofetch Terminal &amp; Profile Bento" src="./assets/bento-top-dark.svg?v={cache_ver}" width="100%" />
 </picture>
-
-<br/>
-
-<!-- Bento Row 2: 法器阁 Tech Stack + 灵蛇逐星 Contribution Snake -->
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/bento-bottom-dark.svg?v={cache_ver}" />
   <source media="(prefers-color-scheme: light)" srcset="./assets/bento-bottom-light.svg?v={cache_ver}" />
@@ -753,9 +752,9 @@ def render_readme(dark_theme: dict[str, Any], light_theme: dict[str, Any], cache
 
 | Mode | Schedule (HKT) | Preview |
 | :--- | :--- | :---: |
-| **Dark Mode** | Always active in GitHub Dark | <img src="./assets/banners/banner-xuanye.jpg?v={cache_ver}" width="240" alt="Dark Edition" /> |
-| **Light · Daylight** | `06:00 – 18:00` | <img src="./assets/banners/banner-qionghua.jpg?v={cache_ver}" width="240" alt="Daylight Edition" /> |
-| **Light · Twilight** | `18:00 – 06:00` | <img src="./assets/banners/banner-zilan.jpg?v={cache_ver}" width="240" alt="Twilight Edition" /> |
+| **Dark Mode** | Always active in GitHub Dark | <img src="./assets/banners/banner-xuanye.webp?v={cache_ver}" width="240" alt="Dark Edition" /> |
+| **Light · Daylight** | `06:00 – 18:00` | <img src="./assets/banners/banner-qionghua.webp?v={cache_ver}" width="240" alt="Daylight Edition" /> |
+| **Light · Twilight** | `18:00 – 06:00` | <img src="./assets/banners/banner-zilan.webp?v={cache_ver}" width="240" alt="Twilight Edition" /> |
 
 </details>
 '''

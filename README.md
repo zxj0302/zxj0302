@@ -1,30 +1,22 @@
 <div align="center">
 
-<!-- Adaptive Guofeng Hero Banner: Dark -> Midnight | Light -> Daylight / Twilight -->
+<!-- Adaptive Rounded Guofeng Hero Banner: Dark -> Midnight | Light -> Daylight / Twilight -->
 <a href="https://xiangjuzhu.com/cv">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/banners/banner-xuanye.jpg?v=202612110846" />
-    <source media="(prefers-color-scheme: light)" srcset="./assets/banners/banner-qionghua.jpg?v=202612110846" />
-    <img src="./assets/banners/banner-xuanye.jpg?v=202612110846" alt="Xiangju Zhu — Guofeng Profile Banner" width="100%" />
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/banners/banner-xuanye.webp?v=202612110906" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/banners/banner-qionghua.webp?v=202612110906" />
+    <img src="./assets/banners/banner-xuanye.webp?v=202612110906" alt="Xiangju Zhu — Guofeng Profile Banner" width="100%" />
   </picture>
 </a>
-
-<br/>
-
-<!-- Bento Row 1: Neofetch Terminal + 修行档案 Profile -->
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/bento-top-dark.svg?v=202612110846" />
-  <source media="(prefers-color-scheme: light)" srcset="./assets/bento-top-light.svg?v=202612110846" />
-  <img alt="Neofetch Terminal &amp; Profile Bento" src="./assets/bento-top-dark.svg?v=202612110846" width="100%" />
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/bento-top-dark.svg?v=202612110906" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/bento-top-light.svg?v=202612110906" />
+  <img alt="Neofetch Terminal &amp; Profile Bento" src="./assets/bento-top-dark.svg?v=202612110906" width="100%" />
 </picture>
-
-<br/>
-
-<!-- Bento Row 2: 法器阁 Tech Stack + 灵蛇逐星 Contribution Snake -->
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/bento-bottom-dark.svg?v=202612110846" />
-  <source media="(prefers-color-scheme: light)" srcset="./assets/bento-bottom-light.svg?v=202612110846" />
-  <img alt="Tech Stack &amp; Contribution Snake Bento" src="./assets/bento-bottom-dark.svg?v=202612110846" width="100%" />
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/bento-bottom-dark.svg?v=202612110906" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/bento-bottom-light.svg?v=202612110906" />
+  <img alt="Tech Stack &amp; Contribution Snake Bento" src="./assets/bento-bottom-dark.svg?v=202612110906" width="100%" />
 </picture>
 
 <br/><br/>
@@ -87,8 +79,8 @@
 
 | Mode | Schedule (HKT) | Preview |
 | :--- | :--- | :---: |
-| **Dark Mode** | Always active in GitHub Dark | <img src="./assets/banners/banner-xuanye.jpg?v=202612110846" width="240" alt="Dark Edition" /> |
-| **Light · Daylight** | `06:00 – 18:00` | <img src="./assets/banners/banner-qionghua.jpg?v=202612110846" width="240" alt="Daylight Edition" /> |
-| **Light · Twilight** | `18:00 – 06:00` | <img src="./assets/banners/banner-zilan.jpg?v=202612110846" width="240" alt="Twilight Edition" /> |
+| **Dark Mode** | Always active in GitHub Dark | <img src="./assets/banners/banner-xuanye.webp?v=202612110906" width="240" alt="Dark Edition" /> |
+| **Light · Daylight** | `06:00 – 18:00` | <img src="./assets/banners/banner-qionghua.webp?v=202612110906" width="240" alt="Daylight Edition" /> |
+| **Light · Twilight** | `18:00 – 06:00` | <img src="./assets/banners/banner-zilan.webp?v=202612110906" width="240" alt="Twilight Edition" /> |
 
 </details>
