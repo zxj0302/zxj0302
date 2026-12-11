@@ -4,22 +4,22 @@
       <rect x="630" y="258" width="340" height="10" rx="5"/>
     </clipPath>
     <linearGradient id="termLine" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#fef08a" stop-opacity="0.9"/>
-      <stop offset="55%" stop-color="#2dd4bf" stop-opacity="0.7"/>
-      <stop offset="100%" stop-color="#7dd3fc" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#fde68a" stop-opacity="0.9"/>
+      <stop offset="55%" stop-color="#eab308" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#f87171" stop-opacity="0"/>
     </linearGradient>
     <style>
       .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", monospace; }
       .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif; }
-      .fg { fill: #ecfeff; }
-      .muted { fill: #8eb2b8; }
-      .pri { fill: #2dd4bf; }
-      .sec { fill: #7dd3fc; }
-      .tfg { fill: #ecfeff; }
-      .tmuted { fill: #8eb2b8; }
-      .tpri { fill: #2dd4bf; }
-      .tsec { fill: #7dd3fc; }
-      .tgold { fill: #fef08a; }
+      .fg { fill: #f1f5f9; }
+      .muted { fill: #8b949e; }
+      .pri { fill: #eab308; }
+      .sec { fill: #f87171; }
+      .tfg { fill: #f1f5f9; }
+      .tmuted { fill: #8b949e; }
+      .tpri { fill: #eab308; }
+      .tsec { fill: #f87171; }
+      .tgold { fill: #fde68a; }
       @keyframes blink {
         0%, 49% { opacity: 1; }
         50%, 100% { opacity: 0; }
@@ -30,8 +30,8 @@
 
   <g transform="translate(0, 12)">
   <!-- ==================== LEFT BENTO CARD: TALLER NEOFETCH TERMINAL (x=1..585, h=368) ==================== -->
-  <rect x="1" y="1" width="584" height="368" rx="13" fill="#09151a" stroke="#2dd4bf" stroke-opacity="0.34" stroke-width="1"/>
-  <path d="M14 1.5 H572 A12.5 12.5 0 0 1 584.5 14 V42 H1.5 V14 A12.5 12.5 0 0 1 14 1.5 Z" fill="#0d1f26"/>
+  <rect x="1" y="1" width="584" height="368" rx="13" fill="#0b0f1a" stroke="#eab308" stroke-opacity="0.34" stroke-width="1"/>
+  <path d="M14 1.5 H572 A12.5 12.5 0 0 1 584.5 14 V42 H1.5 V14 A12.5 12.5 0 0 1 14 1.5 Z" fill="#101524"/>
   <line x1="1" y1="42" x2="585" y2="42" stroke="#94a3b8" stroke-opacity="0.14" stroke-width="1"/>
 
   <circle cx="24" cy="22" r="5.5" fill="#fb7185"/>
@@ -69,7 +69,7 @@
   <text x="148" y="264" class="mono tpri" font-size="13" font-weight="600">:</text>
   <text x="163" y="264" class="mono tfg" font-size="13">B.Eng. @ Tianjin Univ → Ph.D. @ HKU</text>
 
-  <rect x="28" y="294" width="20" height="11" rx="2.5" fill="#134e4a" stroke="#94a3b8" stroke-opacity="0.25" stroke-width="0.6"/><rect x="54" y="294" width="20" height="11" rx="2.5" fill="#2dd4bf" stroke="#94a3b8" stroke-opacity="0.25" stroke-width="0.6"/><rect x="80" y="294" width="20" height="11" rx="2.5" fill="#7dd3fc" stroke="#94a3b8" stroke-opacity="0.25" stroke-width="0.6"/><rect x="106" y="294" width="20" height="11" rx="2.5" fill="#fef08a" stroke="#94a3b8" stroke-opacity="0.25" stroke-width="0.6"/>
+  <rect x="28" y="294" width="20" height="11" rx="2.5" fill="#0f172a" stroke="#94a3b8" stroke-opacity="0.25" stroke-width="0.6"/><rect x="54" y="294" width="20" height="11" rx="2.5" fill="#eab308" stroke="#94a3b8" stroke-opacity="0.25" stroke-width="0.6"/><rect x="80" y="294" width="20" height="11" rx="2.5" fill="#dc2626" stroke="#94a3b8" stroke-opacity="0.25" stroke-width="0.6"/><rect x="106" y="294" width="20" height="11" rx="2.5" fill="#fef3c7" stroke="#94a3b8" stroke-opacity="0.25" stroke-width="0.6"/>
   <text x="142" y="304" class="mono tmuted" font-size="12">Hong Kong SAR · UTC+8</text>
 
   <text x="28" y="342" class="mono" font-size="13">
@@ -77,29 +77,29 @@
     <tspan class="tmuted"> ls ~/projects/ </tspan>
     <tspan class="tpri">agent-memory-audit/ Ludus/ dropguard/ PADS/</tspan>
   </text>
-  <rect x="504" y="329" width="8" height="15.5" rx="1.5" fill="#2dd4bf" class="cursor"/>
+  <rect x="504" y="329" width="8" height="15.5" rx="1.5" fill="#eab308" class="cursor"/>
 
   <!-- ==================== RIGHT BENTO CARD: 4-STAT 修行档案 · PROFILE (x=603..999, h=368) ==================== -->
-  <rect x="603" y="1" width="396" height="368" rx="13" fill="#0f1c22" stroke="#2dd4bf" stroke-opacity="0.24" stroke-width="1"/>
+  <rect x="603" y="1" width="396" height="368" rx="13" fill="#121622" stroke="#eab308" stroke-opacity="0.24" stroke-width="1"/>
 
   <text x="630" y="36" class="sans pri" font-size="13.5" font-weight="700">&#10022; 修行档案 · PROFILE</text>
-  <rect x="898" y="19" width="72" height="24" rx="12" fill="#112b30" stroke="#2dd4bf" stroke-opacity="0.30" stroke-width="1"/>
+  <rect x="898" y="19" width="72" height="24" rx="12" fill="#251c12" stroke="#eab308" stroke-opacity="0.30" stroke-width="1"/>
   <text x="934" y="35" text-anchor="middle" class="mono sec" font-size="11.5" font-weight="700">RANK S</text>
 
   <!-- 2x2 Generous Stat Boxes (All 4 Numbers Restored with Luxury Spacing) -->
-  <rect x="630" y="60" width="164" height="72" rx="10" fill="#0a1419" stroke="#94a3b8" stroke-opacity="0.18" stroke-width="1"/>
+  <rect x="630" y="60" width="164" height="72" rx="10" fill="#0d111b" stroke="#94a3b8" stroke-opacity="0.18" stroke-width="1"/>
   <text x="646" y="83" class="sans muted" font-size="11.5">年度贡献 · 1Y</text>
-  <text x="646" y="117" class="mono fg" font-size="24" font-weight="700">650</text>
+  <text x="646" y="117" class="mono fg" font-size="24" font-weight="700">709</text>
 
-  <rect x="806" y="60" width="164" height="72" rx="10" fill="#0a1419" stroke="#94a3b8" stroke-opacity="0.18" stroke-width="1"/>
+  <rect x="806" y="60" width="164" height="72" rx="10" fill="#0d111b" stroke="#94a3b8" stroke-opacity="0.18" stroke-width="1"/>
   <text x="822" y="83" class="sans muted" font-size="11.5">公开项目 · Repos</text>
   <text x="822" y="117" class="mono fg" font-size="24" font-weight="700">8</text>
 
-  <rect x="630" y="144" width="164" height="72" rx="10" fill="#0a1419" stroke="#94a3b8" stroke-opacity="0.18" stroke-width="1"/>
+  <rect x="630" y="144" width="164" height="72" rx="10" fill="#0d111b" stroke="#94a3b8" stroke-opacity="0.18" stroke-width="1"/>
   <text x="646" y="167" class="sans muted" font-size="11.5">合并请求 · PRs</text>
   <text x="646" y="201" class="mono fg" font-size="24" font-weight="700">32</text>
 
-  <rect x="806" y="144" width="164" height="72" rx="10" fill="#0a1419" stroke="#94a3b8" stroke-opacity="0.18" stroke-width="1"/>
+  <rect x="806" y="144" width="164" height="72" rx="10" fill="#0d111b" stroke="#94a3b8" stroke-opacity="0.18" stroke-width="1"/>
   <text x="822" y="167" class="sans muted" font-size="11.5">开源年资 · Tenure</text>
   <text x="822" y="201" class="mono pri" font-size="24" font-weight="700">6+ yrs</text>
 
@@ -108,19 +108,19 @@
   <text x="970" y="246" text-anchor="end" class="mono pri" font-size="11.5" font-weight="600">Python 45% · TS 34% · C++ 9%</text>
   <rect x="630" y="258" width="340" height="10" rx="5" fill="#94a3b8" fill-opacity="0.22"/>
   <g clip-path="url(#langBarClip)">
-    <rect x="630.0" y="258" width="152.3" height="10" fill="#2dd4bf"/><rect x="782.3" y="258" width="114.2" height="10" fill="#38bdf8"/><rect x="896.6" y="258" width="29.9" height="10" fill="#a7f3d0"/><rect x="926.5" y="258" width="43.5" height="10" fill="#94a3b8"/>
+    <rect x="630.0" y="258" width="152.3" height="10" fill="#eab308"/><rect x="782.3" y="258" width="114.2" height="10" fill="#f87171"/><rect x="896.6" y="258" width="29.9" height="10" fill="#fb923c"/><rect x="926.5" y="258" width="43.5" height="10" fill="#94a3b8"/>
   </g>
 
   <!-- Subtle Bottom Divider & Clean Meta Pills -->
   <line x1="630" y1="302" x2="970" y2="302" stroke="#94a3b8" stroke-opacity="0.18" stroke-width="1"/>
 
-  <rect x="630" y="319" width="132" height="29" rx="8" fill="#0a1419" stroke="#94a3b8" stroke-opacity="0.18" stroke-width="1"/>
+  <rect x="630" y="319" width="132" height="29" rx="8" fill="#0d111b" stroke="#94a3b8" stroke-opacity="0.18" stroke-width="1"/>
   <text x="696" y="338" text-anchor="middle" class="mono fg" font-size="11.5">xiangjuzhu.com</text>
 
-  <rect x="772" y="319" width="94" height="29" rx="8" fill="#0a1419" stroke="#94a3b8" stroke-opacity="0.18" stroke-width="1"/>
+  <rect x="772" y="319" width="94" height="29" rx="8" fill="#0d111b" stroke="#94a3b8" stroke-opacity="0.18" stroke-width="1"/>
   <text x="819" y="338" text-anchor="middle" class="mono fg" font-size="11.5">HKU · CS</text>
 
-  <rect x="876" y="319" width="94" height="29" rx="8" fill="#112b30" stroke="#2dd4bf" stroke-opacity="0.30" stroke-width="1"/>
+  <rect x="876" y="319" width="94" height="29" rx="8" fill="#251c12" stroke="#eab308" stroke-opacity="0.30" stroke-width="1"/>
   <text x="923" y="338" text-anchor="middle" class="mono pri" font-size="11.5" font-weight="600">✦ Active</text>
   </g>
 </svg>
