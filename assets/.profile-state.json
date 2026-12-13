@@ -1,6 +1,6 @@
 {
-  "theme": "xuanye",
-  "contributions": 716,
+  "theme": "qionghua",
+  "contributions": 717,
   "public_repos": 8,
   "prs": 32,
   "years": 6,
@@ -23,15 +23,6 @@
     ]
   ],
   "weeks": [
-    [
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
-    ],
     [
       0,
       0,
@@ -166,6 +157,15 @@
       4,
       2,
       1
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
     ]
   ]
 }
