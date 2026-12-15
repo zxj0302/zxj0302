@@ -1,8 +1,8 @@
 {
   "theme": "xuanye",
-  "contributions": 721,
+  "contributions": 744,
   "public_repos": 8,
-  "prs": 32,
+  "prs": 40,
   "years": 6,
   "languages": [
     [
@@ -160,8 +160,8 @@
     ],
     [
       1,
-      0,
-      0,
+      1,
+      1,
       0,
       0,
       0,
