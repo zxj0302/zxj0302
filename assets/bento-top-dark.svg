@@ -89,7 +89,7 @@
   <!-- 2x2 Generous Stat Boxes (All 4 Numbers Restored with Luxury Spacing) -->
   <rect x="630" y="60" width="164" height="72" rx="10" fill="#0a1419" stroke="#94a3b8" stroke-opacity="0.18" stroke-width="1"/>
   <text x="646" y="83" class="sans muted" font-size="11.5">年度贡献 · 1Y</text>
-  <text x="646" y="117" class="mono fg" font-size="24" font-weight="700">764</text>
+  <text x="646" y="117" class="mono fg" font-size="24" font-weight="700">790</text>
 
   <rect x="806" y="60" width="164" height="72" rx="10" fill="#0a1419" stroke="#94a3b8" stroke-opacity="0.18" stroke-width="1"/>
   <text x="822" y="83" class="sans muted" font-size="11.5">公开项目 · Repos</text>
@@ -97,7 +97,7 @@
 
   <rect x="630" y="144" width="164" height="72" rx="10" fill="#0a1419" stroke="#94a3b8" stroke-opacity="0.18" stroke-width="1"/>
   <text x="646" y="167" class="sans muted" font-size="11.5">合并请求 · PRs</text>
-  <text x="646" y="201" class="mono fg" font-size="24" font-weight="700">41</text>
+  <text x="646" y="201" class="mono fg" font-size="24" font-weight="700">42</text>
 
   <rect x="806" y="144" width="164" height="72" rx="10" fill="#0a1419" stroke="#94a3b8" stroke-opacity="0.18" stroke-width="1"/>
   <text x="822" y="167" class="sans muted" font-size="11.5">开源年资 · Tenure</text>
@@ -105,10 +105,10 @@
 
   <!-- Clean Single-Line Language Bar -->
   <text x="630" y="246" class="sans muted" font-size="12">主力法诀 · Languages</text>
-  <text x="970" y="246" text-anchor="end" class="mono pri" font-size="11.5" font-weight="600">Python 44% · TS 33% · C++ 9%</text>
+  <text x="970" y="246" text-anchor="end" class="mono pri" font-size="11.5" font-weight="600">Python 44% · TS 33% · JS 9%</text>
   <rect x="630" y="258" width="340" height="10" rx="5" fill="#94a3b8" fill-opacity="0.22"/>
   <g clip-path="url(#langBarClip)">
-    <rect x="630.0" y="258" width="151.0" height="10" fill="#2dd4bf"/><rect x="781.0" y="258" width="113.2" height="10" fill="#38bdf8"/><rect x="894.2" y="258" width="29.6" height="10" fill="#a7f3d0"/><rect x="923.8" y="258" width="46.2" height="10" fill="#94a3b8"/>
+    <rect x="630.0" y="258" width="149.6" height="10" fill="#2dd4bf"/><rect x="779.6" y="258" width="112.2" height="10" fill="#38bdf8"/><rect x="891.8" y="258" width="29.6" height="10" fill="#a7f3d0"/><rect x="921.4" y="258" width="48.6" height="10" fill="#94a3b8"/>
   </g>
 
   <!-- Subtle Bottom Divider & Clean Meta Pills -->
