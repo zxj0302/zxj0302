@@ -37,6 +37,9 @@
   <a href="https://zxj0302.github.io/Ludus/">
     <img src="https://img.shields.io/badge/Play_Ludus-Online-0F766E?style=for-the-badge&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0id2hpdGUiPjxwYXRoIGQ9Ik0yMSA2SDNjLTEuMSAwLTIgLjktMiAydjhjMCAxLjEuOSAyIDIgMmgxOGMxLjEgMCAyLS45IDItMlY4YzAtMS4xLS45LTItMi0yem0tMTAgN0g4djNINnYtM0gzdi0yaDNWOGgydjNoM3Yyem00LjUgMmMtLjgzIDAtMS41LS42Ny0xLjUtMS41cy42Ny0xLjUgMS41LTEuNSAxLjUuNjcgMS41IDEuNS0uNjcgMS41LTEuNSAxLjV6bTQtM2MtLjgzIDAtMS41LS42Ny0xLjUtMS41UzE4LjY3IDkgMTkuNSA5czEuNS42NyAxLjUgMS41LS42NyAxLjUtMS41IDEuNXoiLz48L3N2Zz4%3D" alt="Play Ludus Online" />
   </a>
+  <a href="https://geoseotest.com/en">
+    <img src="https://img.shields.io/badge/GeoSeoTest-geoseotest.com-0F766E?style=for-the-badge&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgZmlsbD0id2hpdGUiPjxwYXRoIGQ9Ik0xMCAyMUExMCAxMCAwIDEgMSAzMCAyMUMzMCAzNSAyMyA0NCAxMiA0OEwxMCA0MkMxNiAzOSAxOSAzNSAxOS41IDMxQTEwIDEwIDAgMCAxIDEwIDIxWiIvPjxwYXRoIGQ9Ik01NCA0M0ExMCAxMCAwIDEgMSAzNCA0M0MzNCAyOSA0MSAyMCA1MiAxNkw1NCAyMkM0OCAyNSA0NSAyOSA0NC41IDMzQTEwIDEwIDAgMCAxIDU0IDQzWiIgb3BhY2l0eT0iMC44NSIvPjwvc3ZnPg%3D%3D" alt="GeoSeoTest" />
+  </a>
 </p>
 
 <!-- Plugin Recognition Badges -->
