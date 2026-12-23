@@ -1,7 +1,7 @@
 {
-  "theme": "zilan",
-  "contributions": 1079,
-  "public_repos": 9,
+  "theme": "xuanye",
+  "contributions": 1083,
+  "public_repos": 10,
   "prs": 47,
   "years": 6,
   "languages": [
@@ -15,11 +15,11 @@
     ],
     [
       "JavaScript",
-      8.7
+      8.8
     ],
     [
       "Other",
-      14.5
+      14.4
     ]
   ],
   "weeks": [
@@ -162,7 +162,7 @@
       2,
       4,
       4,
-      2,
+      3,
       0,
       0,
       0
