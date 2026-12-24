@@ -6,14 +6,14 @@
     <img src="https://raw.githubusercontent.com/zxj0302/zxj0302/main/assets/banners/banner-qionghua.webp" alt="Xiangju Zhu — Guofeng Profile Banner" width="100%" />
   </a>
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/zxj0302/zxj0302/main/assets/bento-top-dark.svg?v=202612240831" />
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/zxj0302/zxj0302/main/assets/bento-top-light.svg?v=202612240831" />
-    <img alt="Neofetch Terminal &amp; Profile Bento" src="https://raw.githubusercontent.com/zxj0302/zxj0302/main/assets/bento-top-dark.svg?v=202612240831" width="100%" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/zxj0302/zxj0302/main/assets/bento-top-dark.svg?v=202612241700" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/zxj0302/zxj0302/main/assets/bento-top-light.svg?v=202612241700" />
+    <img alt="Neofetch Terminal &amp; Profile Bento" src="https://raw.githubusercontent.com/zxj0302/zxj0302/main/assets/bento-top-dark.svg?v=202612241700" width="100%" />
   </picture>
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/zxj0302/zxj0302/main/assets/bento-bottom-dark.svg?v=202612240831" />
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/zxj0302/zxj0302/main/assets/bento-bottom-light.svg?v=202612240831" />
-    <img alt="Tech Stack &amp; Contribution Snake Bento" src="https://raw.githubusercontent.com/zxj0302/zxj0302/main/assets/bento-bottom-dark.svg?v=202612240831" width="100%" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/zxj0302/zxj0302/main/assets/bento-bottom-dark.svg?v=202612241700" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/zxj0302/zxj0302/main/assets/bento-bottom-light.svg?v=202612241700" />
+    <img alt="Tech Stack &amp; Contribution Snake Bento" src="https://raw.githubusercontent.com/zxj0302/zxj0302/main/assets/bento-bottom-dark.svg?v=202612241700" width="100%" />
   </picture>
 </p>
 
