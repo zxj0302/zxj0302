@@ -1,25 +1,25 @@
 {
   "theme": "qionghua",
-  "contributions": 1118,
+  "contributions": 1126,
   "public_repos": 10,
   "prs": 49,
   "years": 6,
   "languages": [
     [
       "Python",
-      38.4
+      37.2
     ],
     [
       "TypeScript",
-      35.3
+      36.9
     ],
     [
       "JavaScript",
-      11.9
+      11.6
     ],
     [
       "Other",
-      14.4
+      14.3
     ]
   ],
   "weeks": [
@@ -159,7 +159,7 @@
       1
     ],
     [
-      0,
+      1,
       0,
       0,
       0,
